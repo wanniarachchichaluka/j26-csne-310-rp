@@ -1,0 +1,342 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Oct  9 2026 10:01:08
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=32a4ch (207436)                                                                                                                                   map
+I (160) esp_image: segment 1: paddr=00042a74 vaddr=3ffb0000 size=02d28h ( 11560)                                                                                                                                   load
+I (165) esp_image: segment 2: paddr=000457a4 vaddr=40080000 size=0a874h ( 43124)                                                                                                                                   load
+I (183) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=7d3a8h (512936)                                                                                                                                   map
+I (366) esp_image: segment 4: paddr=000cd3d0 vaddr=4008a874 size=02090h (  8336)                                                                                                                                   load
+I (369) esp_image: segment 5: paddr=000cf468 vaddr=50000000 size=00028h (    40)                                                                                                                                   load
+I (376) boot: Loaded app from partition at offset 0x10000
+I (376) boot: Disabling RNG early entropy source...
+I (391) cpu_start: Multicore app
+I (399) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (400) cpu_start: Pro cpu start user code
+I (400) cpu_start: cpu freq: 160000000 Hz
+I (402) app_init: Application information:
+I (405) app_init: Project name:     esp32_ppp_cellular
+I (410) app_init: App version:      676d69e-dirty
+I (415) app_init: Compile time:     Nov 22 2026 06:45:08
+I (420) app_init: ELF file SHA256:  6e315a96a...
+I (424) app_init: ESP-IDF:          v6.1
+I (428) efuse_init: Min chip rev:     v0.0
+I (432) efuse_init: Max chip rev:     v3.99
+I (436) efuse_init: Chip rev:         v3.1
+I (440) heap_init: Initializing. RAM available for dynamic allocation:
+I (446) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (451) heap_init: At 3FFB5700 len 0002A900 (170 KiB): DRAM
+I (456) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (461) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (467) heap_init: At 4008C904 len 000136FC (77 KiB): IRAM
+I (474) spi_flash: detected chip: generic
+I (476) spi_flash: flash io: dio
+W (479) spi_flash: Detected size(4096k) larger than the size in the binary image                                                                                                                                   header(2048k). Using the size in the binary image header.
+I (493) main_task: Started on CPU0
+I (493) main_task: Calling app_main()
+I (493) APP: ==============================================
+I (503) APP: ESP32 PPP Cellular Project
+I (503) APP: Phase 1 / Stage 6.3: Command Validation
+I (503) APP: ==============================================
+I (513) STATE_STORE: Initialising NVS.
+I (553) STATE_STORE: NVS initialised.
+I (553) STATE_STORE: Namespace: solar_state
+I (553) STATE_STORE: Boot count: 18
+I (553) APP: Persistent boot count: 18
+I (553) CMD_MANAGER: Initialising Stage 6.3 command manager.
+I (553) ACTUATOR_HAL: Mock actuator initialised.
+I (563) ACTUATOR_HAL: Initial mock actuator state: ON
+W (563) ACTUATOR_HAL: No physical SSR GPIO is configured.
+I (573) SENSOR_HAL: Mock sensor initialised.
+I (573) SENSOR_HAL: Mock grid voltage: 230.0 V
+I (583) CMD_MANAGER: Command processing task started.
+I (583) CMD_MANAGER: Mock actuator and sensor are ready.
+I (593) CMD_MANAGER: Command message queue created.
+I (593) CMD_MANAGER: Command processing task created.
+I (603) CMD_MANAGER: Physical GPIO and ADC assignments are not configured.
+W (603) CMD_MANAGER: Mock debug topic option: ENABLED
+I (613) APP: Stage 6 mock interfaces initialised.
+I (613) NET: ==================================================
+I (623) NET: Phase 1 / Stage 3: PPP over UART
+I (623) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (633) NET: ==================================================
+I (643) uart: queue free spaces: 30
+I (643) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (643) NET: Connect attempt (rung 1, failed cycles 0)
+I (653) NET: State: INIT -> MODEM_CHECK
+I (653) APP: Network manager started.
+I (653) APP: Waiting for PPP IP acquisition...
+I (663) APP: Stage 6 setup task created.
+I (663) main_task: Returned from app_main()
+W (1153) NET: AT sync attempt 1 failed at 496 ms: ESP_ERR_TIMEOUT
+W (2653) NET: AT sync attempt 2 failed at 1996 ms: ESP_ERR_TIMEOUT
+W (4153) NET: AT sync attempt 3 failed at 3496 ms: ESP_ERR_TIMEOUT
+W (4153) NET: No AT answer - sending +++ escape sequence
+I (6353) NET: AT sync OK on attempt 4 (5697 ms)
+I (6363) NET: AT> AT+CFUN=1 | ESP_OK |
+I (8393) NET: SIM ready
+I (8393) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN:                                                                                                                                   READY
+I (8393) NET: State: MODEM_CHECK -> REGISTERING
+I (8403) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (10423) NET: Registration: CEREG=-1 CREG=1 (1=home, 5=roaming)
+I (10423) NET: Signal: CSQ=18 BER=99
+I (10443) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (10443) NET: State: REGISTERING -> DIALING
+I (10443) NET: Entering PPP data mode...
+I (10523) NET: PPP up: IP 10.189.207.49  GW 10.64.64.64  mask 255.255.255.255
+I (10523) esp-netif_lwip-ppp: ppp: Connected
+I (10533) NET: DNS main:   202.69.205.1
+I (10533) NET: DNS backup: 202.69.205.2
+I (10533) APP: PPP is UP.
+I (10533) NET: NET UP via rung 1 after 9891 ms
+I (10533) APP: Running the existing network and HTTPS self-test.
+I (10543) NET: State: DIALING -> UP
+I (10543) SELFTEST: ==================================================
+I (10553) SELFTEST: STAGE 3.5 + 3.6: NETWORK AND HTTPS TESTS
+I (10563) SELFTEST: Transport: lwIP sockets / esp_http_client over PPP
+I (10563) SELFTEST: CSV columns follow each test's log entry
+I (10573) SELFTEST: ==================================================
+I (10633) SELFTEST: [PASS] DNS www.google.com -> 142.251.153.119 (54 ms)
+I (10633) SELFTEST: CSV,dns,www.google.com,PASS,54,142.251.153.119
+I (10663) SELFTEST: [PASS] DNS example.com -> 172.66.147.243 (32 ms)
+I (10663) SELFTEST: CSV,dns,example.com,PASS,32,172.66.147.243
+I (11023) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=0 ms first-byt                                                                                                                                  e=295 ms
+I (11023) SELFTEST: CSV,http,www.google.com,PASS,200,0,295
+I (13473) SELFTEST: [PASS] SNTP clock synchronised: 2026-11-22 01:16:54 UTC
+I (13473) SELFTEST: CSV,sntp,PASS,1795310214
+I (13473) SELFTEST: Application time trust established.
+I (16603) esp-x509-crt-bundle: Certificate validated
+I (18063) SELFTEST: HTTPS response status: 200
+I (18063) SELFTEST: HTTPS content length: -1
+I (18063) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=4583                                                                                                                                   ms
+I (18063) SELFTEST: HTTPS total includes DNS/TCP/TLS/HTTP; it is not TLS-handsha                                                                                                                                  ke-only timing.
+I (18073) SELFTEST: Heap bytes: before=233008 after=231572 minimum-before=228284                                                                                                                                   minimum-after=187700
+I (18083) SELFTEST: CSV,https,https://example.com/,PASS,200,4583,233008,231572,2                                                                                                                                  28284,187700
+I (18093) SELFTEST: ==================================================
+I (18093) SELFTEST: NETWORK/HTTPS RESULT: 5 / 5 passed
+I (18103) SELFTEST: ==================================================
+I (18113) APP: NETWORK AND HTTPS SELF-TEST PASSED
+I (18113) APP: DNS, HTTP, SNTP and HTTPS checks passed.
+I (18113) APP: Trusted UTC time available: 1795310219
+I (18123) APP: Starting the continuous MQTT link service.
+I (18133) MQTT_LINK: Broker: mqtt://52.66.253.254:1883
+I (18133) MQTT_LINK: MQTT username: device-001
+I (18133) MQTT_LINK: MQTT client ID: 8857212f1440
+I (18143) MQTT_LINK: MQTT topic prefix: solar/v1/8857212f1440
+I (18143) MQTT_LINK: MQTT input topic: solar/v1/8857212f1440/in
+I (18153) MQTT_LINK: MQTT output topic: solar/v1/8857212f1440/out
+I (18153) MQTT_LINK: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (18163) MQTT_LINK: MQTT status topic: solar/v1/8857212f1440/status
+I (18173) MQTT_LINK: MQTT keepalive: 60 seconds
+I (18173) MQTT_LINK: MQTT protocol: 5.0
+I (18173) MQTT_LINK: MQTT session: persistent, expiry=3600 seconds
+I (18183) MQTT_LINK: MQTT service task started
+I (18183) MQTT_LINK: PPP is up; creating MQTT client
+I (18193) APP: MQTT service started.
+I (18193) MQTT_LINK: Starting MQTT client
+I (18193) CMD_MANAGER: Command subscription registered: solar/v1/8857212f1440/cm                                                                                                                                  d
+W (18203) CMD_MANAGER: Mock debug subscription registered: solar/v1/8857212f1440                                                                                                                                  /debug
+I (18213) APP: Stage 6.3 command subscriptions registered.
+I (18223) APP: Device ID: 8857212f1440
+I (18223) APP: Topic prefix: solar/v1/8857212f1440
+I (18223) APP: MQTT input topic: solar/v1/8857212f1440/in
+I (18233) APP: MQTT output topic: solar/v1/8857212f1440/out
+I (18243) APP: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (18243) APP: MQTT retained status topic: solar/v1/8857212f1440/status
+I (18253) APP: MQTT Last Will: retained 'offline', QoS 1; connected status: reta                                                                                                                                  ined 'online', QoS 1
+I (18263) APP: ==============================================
+I (18263) APP: STAGE 6.3 COMMAND VALIDATION READY
+I (18273) APP: Command processing is validation-only.
+I (18273) APP: No actuator switching is permitted.
+I (18273) APP: Existing Stage 5 MQTT behavior remains enabled.
+I (18283) APP: ==============================================
+I (18363) MQTT_LINK: Connected to broker; connection count=1
+I (18373) MQTT_LINK: Retained status publish queued: solar/v1/8857212f1440/statu                                                                                                                                  s=online, msg_id=20467
+I (18373) MQTT_LINK: Subscribe requested: solar/v1/8857212f1440/in (QoS 1)
+I (18383) MQTT_LINK: Extra subscribe requested: solar/v1/8857212f1440/cmd (QoS 1                                                                                                                                  )
+I (18383) MQTT_LINK: Extra subscribe requested: solar/v1/8857212f1440/debug (QoS                                                                                                                                   1)
+I (18443) MQTT_LINK: Publish acknowledged; message ID=20467
+I (18523) MQTT_LINK: SUBACK received; message ID=49504
+I (18533) MQTT_LINK: SUBACK received; message ID=51851
+I (18543) MQTT_LINK: SUBACK received; message ID=14306
+I (33083) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=83 payload={
+  "desired_state": "OFF",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (33083) APP: ==============================================
+I (33093) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (33093) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (33093) APP: Payload length: 83 bytes
+I (33103) APP: Received data : {
+  "desired_state": "OFF",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (33113) APP: ==============================================
+W (33123) CMD_MANAGER: COMMAND REJECTED | id=unavailable | reason=missing_comman                                                                                                                                  d_id | rejected_total=1
+I (33123) CMD_MANAGER: Actuator unchanged after rejection: ON
+I (48203) MQTT_LINK: Heartbeat queued: msg_id=58705 count=1 payload={"uptime_s":                                                                                                                                  47,"csq":18,"rssi_dbm":-77,"heap_free":223060,"heap_min":187700,"ppp_up":true,"n                                                                                                                                  et_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0                                                                                                                                  }
+I (48213) MQTT_LINK: CSV,uptime_s,47,heap_free,221104,heap_min,187700,ppp_up,1,n                                                                                                                                  et_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_cou                                                                                                                                  nt,0,heartbeat_count,1
+I (48303) MQTT_LINK: Publish acknowledged; message ID=58705
+I (53543) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=83 payload={
+  "desired_state": "OFF",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (53543) APP: ==============================================
+I (53553) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (53553) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (53553) APP: Payload length: 83 bytes
+I (53563) APP: Received data : {
+  "desired_state": "OFF",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (53573) APP: ==============================================
+W (53573) CMD_MANAGER: COMMAND REJECTED | id=unavailable | reason=missing_comman                                                                                                                                  d_id | rejected_total=2
+I (53583) CMD_MANAGER: Actuator unchanged after rejection: ON
+I (78233) MQTT_LINK: Heartbeat queued: msg_id=38573 count=2 payload={"uptime_s":                                                                                                                                  77,"csq":18,"rssi_dbm":-77,"heap_free":222508,"heap_min":187700,"ppp_up":true,"n                                                                                                                                  et_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0                                                                                                                                  }
+I (78243) MQTT_LINK: CSV,uptime_s,77,heap_free,220680,heap_min,187700,ppp_up,1,n                                                                                                                                  et_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_cou                                                                                                                                  nt,0,heartbeat_count,2
+I (78333) MQTT_LINK: Publish acknowledged; message ID=38573
+I (108253) MQTT_LINK: Heartbeat queued: msg_id=50749 count=3 payload={"uptime_s"                                                                                                                                  :107,"csq":18,"rssi_dbm":-77,"heap_free":222296,"heap_min":187700,"ppp_up":true,                                                                                                                                  "net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count"                                                                                                                                  :0}
+I (108263) MQTT_LINK: CSV,uptime_s,107,heap_free,220468,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,3
+I (108353) MQTT_LINK: Publish acknowledged; message ID=50749
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ (138283) MQTT_L                                                                                                                                  INK: Heartbeat queued: msg_id=35563 count=4 payload={"uptime_s":137,"csq":18,"rs                                                                                                                                  si_dbm":-77,"heap_free":222084,"heap_min":187700,"ppp_up":true,"net_state":"UP",                                                                                                                                  "net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (138293) MQTT_LINK: CSV,uptime_s,137,heap_free,220256,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,4
+I (138383) MQTT_LINK: Publish acknowledged; message ID=35563
+I (145063) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=109 payload                                                                                                                                  ={
+  "command_id": "bad/id",
+  "desired_state": "OFF",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (145063) APP: ==============================================
+I (145073) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (145073) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (145083) APP: Payload length: 109 bytes
+I (145083) APP: Received data : {
+  "command_id": "bad/id",
+  "desired_state": "OFF",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (145103) APP: ==============================================
+W (145103) CMD_MANAGER: COMMAND REJECTED | id=bad/id | reason=invalid_command_id                                                                                                                                   | rejected_total=3
+I (145113) CMD_MANAGER: Actuator unchanged after rejection: ON
+I (168313) MQTT_LINK: Heartbeat queued: msg_id=15714 count=5 payload={"uptime_s"                                                                                                                                  :167,"csq":18,"rssi_dbm":-77,"heap_free":222084,"heap_min":187700,"ppp_up":true,                                                                                                                                  "net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count"                                                                                                                                  :0}
+I (168323) MQTT_LINK: CSV,uptime_s,167,heap_free,220256,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,5
+I (168413) MQTT_LINK: Publish acknowledged; message ID=15714
+I (190743) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=93 payload=                                                                                                                                  {
+  "command_id": "missing-state-01",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (190743) APP: ==============================================
+I (190753) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (190753) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (190763) APP: Payload length: 93 bytes
+I (190763) APP: Received data : {
+  "command_id": "missing-state-01",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (190773) APP: ==============================================
+W (190783) CMD_MANAGER: COMMAND REJECTED | id=missing-state-01 | reason=missing_                                                                                                                                  desired_state | rejected_total=4
+I (190793) CMD_MANAGER: Actuator unchanged after rejection: ON
+I (198343) MQTT_LINK: Heartbeat queued: msg_id=42033 count=6 payload={"uptime_s"                                                                                                                                  :197,"csq":18,"rssi_dbm":-77,"heap_free":222084,"heap_min":187700,"ppp_up":true,                                                                                                                                  "net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count"                                                                                                                                  :0}
+I (198353) MQTT_LINK: CSV,uptime_s,197,heap_free,220256,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,6
+I (198443) MQTT_LINK: Publish acknowledged; message ID=42033
+I (228373) MQTT_LINK: Heartbeat queued: msg_id=13321 count=7 payload={"uptime_s"                                                                                                                                  :227,"csq":18,"rssi_dbm":-77,"heap_free":222084,"heap_min":187700,"ppp_up":true,                                                                                                                                  "net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count"                                                                                                                                  :0}
+I (228383) MQTT_LINK: CSV,uptime_s,227,heap_free,220256,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,7
+I (228473) MQTT_LINK: Publish acknowledged; message ID=13321
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒(249573) MQTT_LI                                                                                                                                  NK: RX topic=solar/v1/8857212f1440/cmd payload_len=117 payload={
+  "command_id": "bad-state-01",
+  "desired_state": "MAYBE",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (249573) APP: ==============================================
+I (249583) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (249583) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (249593) APP: Payload length: 117 bytes
+I (249593) APP: Received data : {
+  "command_id": "bad-state-01",
+  "desired_state": "MAYBE",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (249603) APP: ==============================================
+W (249613) CMD_MANAGER: COMMAND REJECTED | id=bad-state-01 | reason=invalid_desi                                                                                                                                  red_state | rejected_total=5
+I (249623) CMD_MANAGER: Actuator unchanged after rejection: ON
+I (258403) MQTT_LINK: Heartbeat queued: msg_id=2179 count=8 payload={"uptime_s":                                                                                                                                  257,"csq":18,"rssi_dbm":-77,"heap_free":222084,"heap_min":187700,"ppp_up":true,"                                                                                                                                  net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":                                                                                                                                  0}
+I (258413) MQTT_LINK: CSV,uptime_s,257,heap_free,220256,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,8
+I (258503) MQTT_LINK: Publish acknowledged; message ID=2179
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒(288433) MQTT_LI                                                                                                                                  NK: Heartbeat queued: msg_id=30632 count=9 payload={"uptime_s":287,"csq":18,"rss                                                                                                                                  i_dbm":-77,"heap_free":222084,"heap_min":187700,"ppp_up":true,"net_state":"UP","                                                                                                                                  net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (288443) MQTT_LINK: CSV,uptime_s,287,heap_free,220256,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,9
+I (288533) MQTT_LINK: Publish acknowledged; message ID=30632
+I (289703) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=120 payload                                                                                                                                  ={
+  "command_id": "bad-time-order-01",
+  "desired_state": "OFF",
+  "issued_at": 1795283600,
+  "expires_at": 1795280000
+}
+I (289713) APP: ==============================================
+I (289713) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (289723) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (289723) APP: Payload length: 120 bytes
+I (289723) APP: Received data : {
+  "command_id": "bad-time-order-01",
+  "desired_state": "OFF",
+  "issued_at": 1795283600,
+  "expires_at": 1795280000
+}
+I (289743) APP: ==============================================
+W (289753) CMD_MANAGER: COMMAND REJECTED | id=bad-time-order-01 | reason=invalid                                                                                                                                  _timestamp_order | rejected_total=6
+I (289753) CMD_MANAGER: Actuator unchanged after rejection: ON
+I (316563) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=113 payload                                                                                                                                  ={
+  "command_id": "expired-01",
+  "desired_state": "OFF",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (316563) APP: ==============================================
+I (316573) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (316573) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (316583) APP: Payload length: 113 bytes
+I (316583) APP: Received data : {
+  "command_id": "expired-01",
+  "desired_state": "OFF",
+  "issued_at": 1795280000,
+  "expires_at": 1795283600
+}
+I (316603) APP: ==============================================
+W (316603) CMD_MANAGER: COMMAND REJECTED | id=expired-01 | reason=command_expire                                                                                                                                  d | rejected_total=7
+I (316613) CMD_MANAGER: Actuator unchanged after rejection: ON
+I (318463) MQTT_LINK: Heartbeat queued: msg_id=48695 count=10 payload={"uptime_s                                                                                                                                  ":317,"csq":18,"rssi_dbm":-77,"heap_free":222108,"heap_min":187700,"ppp_up":true                                                                                                                                  ,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count                                                                                                                                  ":0}
+I (318473) MQTT_LINK: CSV,uptime_s,318,heap_free,220276,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,10
+I (318563) MQTT_LINK: Publish acknowledged; message ID=48695
+I (348493) MQTT_LINK: Heartbeat queued: msg_id=65439 count=11 payload={"uptime_s                                                                                                                                  ":348,"csq":18,"rssi_dbm":-77,"heap_free":222108,"heap_min":187700,"ppp_up":true                                                                                                                                  ,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count                                                                                                                                  ":0}
+I (348503) MQTT_LINK: CSV,uptime_s,348,heap_free,220276,heap_min,187700,ppp_up,1                                                                                                                                  ,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_c                                                                                                                                  ount,0,heartbeat_count,11
+I (348583) MQTT_LINK: Publish acknowledged; message ID=65439
+

@@ -1,0 +1,9 @@
+idf_component_register(
+    SRCS
+        "actuator_hal.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        esp_common
+        log
+)

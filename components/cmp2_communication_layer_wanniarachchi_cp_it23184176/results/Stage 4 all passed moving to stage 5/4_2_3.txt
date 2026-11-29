@@ -1,0 +1,212 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Oct  9 2026 10:01:08
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=315ech (202220)                                                                                                                                   map
+I (158) esp_image: segment 1: paddr=00041614 vaddr=3ffb0000 size=02c48h ( 11336)                                                                                                                                   load
+I (163) esp_image: segment 2: paddr=00044264 vaddr=40080000 size=0bdb4h ( 48564)                                                                                                                                   load
+I (183) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=79464h (496740)                                                                                                                                   map
+I (360) esp_image: segment 4: paddr=000c948c vaddr=4008bdb4 size=0030ch (   780)                                                                                                                                   load
+I (361) esp_image: segment 5: paddr=000c97a0 vaddr=50000000 size=00028h (    40)                                                                                                                                   load
+I (370) boot: Loaded app from partition at offset 0x10000
+I (370) boot: Disabling RNG early entropy source...
+I (386) cpu_start: Multicore app
+I (394) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (394) cpu_start: Pro cpu start user code
+I (394) cpu_start: cpu freq: 160000000 Hz
+I (396) app_init: Application information:
+I (400) app_init: Project name:     esp32_ppp_cellular
+I (405) app_init: App version:      7c5a4ac-dirty
+I (409) app_init: Compile time:     Oct 17 2026 19:40:58
+I (414) app_init: ELF file SHA256:  a05ddd8a6...
+I (419) app_init: ESP-IDF:          v6.1
+I (422) efuse_init: Min chip rev:     v0.0
+I (426) efuse_init: Max chip rev:     v3.99
+I (430) efuse_init: Chip rev:         v3.1
+I (434) heap_init: Initializing. RAM available for dynamic allocation:
+I (440) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (445) heap_init: At 3FFB53F8 len 0002AC08 (171 KiB): DRAM
+I (451) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (456) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (461) heap_init: At 4008C0C0 len 00013F40 (79 KiB): IRAM
+I (468) spi_flash: detected chip: generic
+I (470) spi_flash: flash io: dio
+W (473) spi_flash: Detected size(4096k) larger than the size in the binary image                                                                                                                                   header(2048k). Using the size in the binary image header.
+I (487) main_task: Started on CPU0
+I (487) main_task: Calling app_main()
+I (487) APP: ==============================================
+I (497) APP: ESP32 PPP Cellular Project
+I (497) APP: Stage 3: Network and HTTPS verification
+I (497) APP: Stage 4: Continuous MQTT service
+I (507) APP: ==============================================
+I (507) NET: ==================================================
+I (517) NET: Phase 1 / Stage 3: PPP over UART
+I (517) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (527) NET: ==================================================
+I (537) uart: queue free spaces: 30
+I (537) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (537) NET: Connect attempt (rung 1, failed cycles 0)
+I (547) NET: State: INIT -> MODEM_CHECK
+I (547) APP: Network manager started.
+I (547) APP: Waiting for PPP IP acquisition...
+I (557) APP: Stage 4 setup task created.
+I (557) NET: AT sync OK on attempt 1 (9 ms)
+I (567) main_task: Returned from app_main()
+I (597) NET: AT> AT+CFUN=1 | ESP_OK |
+I (607) NET: SIM ready
+I (617) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK |
+I (617) NET: State: MODEM_CHECK -> REGISTERING
+I (637) NET: Registration: CEREG=1 CREG=1 (1=home, 5=roaming)
+I (647) NET: Signal: CSQ=17 BER=99
+I (657) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (657) NET: State: REGISTERING -> DIALING
+I (657) NET: Entering PPP data mode...
+I (747) NET: PPP up: IP 100.109.163.170  GW 10.64.64.64  mask 255.255.255.255
+I (747) esp-netif_lwip-ppp: ppp: Connected
+I (747) NET: DNS main:   202.69.205.2
+I (757) NET: DNS backup: 202.69.205.1
+I (757) APP: PPP is UP.
+I (757) NET: NET UP via rung 1 after 219 ms
+I (757) APP: Running the existing network and HTTPS self-test.
+I (767) NET: State: DIALING -> UP
+I (767) SELFTEST: ==================================================
+I (777) SELFTEST: STAGE 3.5 + 3.6: NETWORK AND HTTPS TESTS
+I (787) SELFTEST: Transport: lwIP sockets / esp_http_client over PPP
+I (787) SELFTEST: CSV columns follow each test's log entry
+I (797) SELFTEST: ==================================================
+I (957) SELFTEST: [PASS] DNS www.google.com -> 142.251.152.119 (156 ms)
+I (957) SELFTEST: CSV,dns,www.google.com,PASS,156,142.251.152.119
+I (1007) SELFTEST: [PASS] DNS example.com -> 104.20.23.154 (45 ms)
+I (1007) SELFTEST: CSV,dns,example.com,PASS,45,104.20.23.154
+I (1397) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=1 ms first-byte                                                                                                                                  =334 ms
+I (1397) SELFTEST: CSV,http,www.google.com,PASS,200,1,334
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒(5977) SELFTEST: [PASS] SNTP clock synchronised: 2026-10-17 15:00:57 UTC
+I (5977) SELFTEST: CSV,sntp,PASS,1792249257
+I (10497) esp-x509-crt-bundle: Certificate validated
+I (11997) SELFTEST: HTTPS response status: 200
+I (11997) SELFTEST: HTTPS content length: -1
+I (12007) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=6018 ms
+I (12007) SELFTEST: HTTPS total includes DNS/TCP/TLS/HTTP; it is not TLS-handshake-only timing.
+I (12017) SELFTEST: Heap bytes: before=250808 after=249380 minimum-before=246068 minimum-after=205492
+I (12017) SELFTEST: CSV,https,https://example.com/,PASS,200,6018,250808,249380,246068,205492
+I (12027) SELFTEST: ==================================================
+I (12037) SELFTEST: NETWORK/HTTPS RESULT: 5 / 5 passed
+I (12037) SELFTEST: ==================================================
+I (12047) APP: NETWORK AND HTTPS SELF-TEST PASSED
+I (12047) APP: DNS, HTTP, SNTP and HTTPS checks all passed.
+I (12057) APP: Starting the continuous MQTT link service.
+I (12057) MQTT_LINK: Broker: mqtt://broker.emqx.io:1883
+I (12067) MQTT_LINK: MQTT client ID: esp32-ppp-8857212F1440
+I (12067) MQTT_LINK: MQTT topic prefix: esp32_ppp_cellular/8857212F1440
+I (12077) MQTT_LINK: MQTT input topic: esp32_ppp_cellular/8857212F1440/in
+I (12087) MQTT_LINK: MQTT output topic: esp32_ppp_cellular/8857212F1440/out
+I (12087) MQTT_LINK: MQTT heartbeat topic: esp32_ppp_cellular/8857212F1440/hb
+I (12097) MQTT_LINK: MQTT protocol: 5.0
+I (12097) MQTT_LINK: MQTT service task started
+I (12107) APP: MQTT service started.
+I (12107) MQTT_LINK: PPP is up; creating MQTT client
+I (12107) APP: MQTTX input topic: esp32_ppp_cellular/8857212F1440/in
+I (12117) MQTT_LINK: Starting MQTT client
+I (12117) APP: MQTTX output topic: esp32_ppp_cellular/8857212F1440/out
+I (12127) APP: MQTTX heartbeat topic: esp32_ppp_cellular/8857212F1440/hb
+I (12137) APP: Stage 4 service is running in the background.
+I (13587) MQTT_LINK: Connected to broker; connection count=1
+I (13597) MQTT_LINK: Subscribe requested: esp32_ppp_cellular/8857212F1440/in (QoS 1)
+I (13887) MQTT_LINK: SUBACK received; message ID=32765
+I (42127) MQTT_LINK: Heartbeat queued: msg_id=43046 count=1 payload={"uptime_s":41,"rssi_dbm":17,"heap_free":240688,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (42137) MQTT_LINK: CSV,uptime_s,41,heap_free,239124,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,1
+I (42397) MQTT_LINK: Publish acknowledged; message ID=43046
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒72147) MQTT_LINK: Heartbeat queued: msg_id=37965 count=2 payload={"uptime_s":71,"rssi_dbm":17,"heap_free":240344,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (72157) MQTT_LINK: CSV,uptime_s,71,heap_free,238912,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,2
+I (72397) MQTT_LINK: Publish acknowledged; message ID=37965
+I (87197) MQTT_LINK: RX topic=esp32_ppp_cellular/8857212F1440/in payload_len=51 payload={
+  "test": "mqtt5-verification",
+  "sequence": 3
+}
+I (87197) APP: Application received message: topic=esp32_ppp_cellular/8857212F1440/in length=51
+I (87207) MQTT_LINK: Publish queued: topic=esp32_ppp_cellular/8857212F1440/out qos=1 msg_id=56943
+I (87217) APP: Echo queued to esp32_ppp_cellular/8857212F1440/out, msg_id=56943
+I (87507) MQTT_LINK: Publish acknowledged; message ID=56943
+I (102167) MQTT_LINK: Heartbeat queued: msg_id=52253 count=3 payload={"uptime_s":101,"rssi_dbm":17,"heap_free":239920,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (102177) MQTT_LINK: CSV,uptime_s,101,heap_free,238488,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,3
+I (102617) MQTT_LINK: Publish acknowledged; message ID=52253
+I (132187) MQTT_LINK: Heartbeat queued: msg_id=49081 count=4 payload={"uptime_s":131,"rssi_dbm":17,"heap_free":239708,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (132197) MQTT_LINK: CSV,uptime_s,131,heap_free,238276,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,4
+I (132427) MQTT_LINK: Publish acknowledged; message ID=49081
+I (162207) MQTT_LINK: Heartbeat queued: msg_id=5557 count=5 payload={"uptime_s":161,"rssi_dbm":17,"heap_free":239920,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (162217) MQTT_LINK: CSV,uptime_s,161,heap_free,238488,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,5
+I (162707) MQTT_LINK: Publish acknowledged; message ID=5557
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒2227) MQTT_LINK: Heartbeat queued: msg_id=34571 count=6 payload={"uptime_s":191,"rssi_dbm":17,"heap_free":239920,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (192237) MQTT_LINK: CSV,uptime_s,191,heap_free,238488,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,6
+I (192477) MQTT_LINK: Publish acknowledged; message ID=34571
+I (222247) MQTT_LINK: Heartbeat queued: msg_id=42728 count=7 payload={"uptime_s":221,"rssi_dbm":17,"heap_free":239920,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (222257) MQTT_LINK: CSV,uptime_s,221,heap_free,238488,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,7
+I (222547) MQTT_LINK: Publish acknowledged; message ID=42728
+I (252267) MQTT_LINK: Heartbeat queued: msg_id=46516 count=8 payload={"uptime_s":251,"rssi_dbm":17,"heap_free":239920,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (252277) MQTT_LINK: CSV,uptime_s,251,heap_free,238488,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,8
+I (252547) MQTT_LINK: Publish acknowledged; message ID=46516
+I (282287) MQTT_LINK: Heartbeat queued: msg_id=50537 count=9 payload={"uptime_s":281,"rssi_dbm":17,"heap_free":239920,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (282297) MQTT_LINK: CSV,uptime_s,281,heap_free,238488,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,9
+I (282707) MQTT_LINK: Publish acknowledged; message ID=50537
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ (312307) MQTT_LINK: Heartbeat queued: msg_id=2841 count=10 payload={"uptime_s":311,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (312317) MQTT_LINK: CSV,uptime_s,311,heap_free,238508,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,10
+I (312777) MQTT_LINK: Publish acknowledged; message ID=2841
+I (342327) MQTT_LINK: Heartbeat queued: msg_id=39621 count=11 payload={"uptime_s":341,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (342337) MQTT_LINK: CSV,uptime_s,341,heap_free,238500,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,11
+I (342767) MQTT_LINK: Publish acknowledged; message ID=39621
+I (372347) MQTT_LINK: Heartbeat queued: msg_id=57967 count=12 payload={"uptime_s":371,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (372357) MQTT_LINK: CSV,uptime_s,371,heap_free,238180,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,12
+I (372627) MQTT_LINK: Publish acknowledged; message ID=57967
+I (402367) MQTT_LINK: Heartbeat queued: msg_id=63189 count=13 payload={"uptime_s":401,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (402377) MQTT_LINK: CSV,uptime_s,401,heap_free,238116,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,13
+I (402707) MQTT_LINK: Publish acknowledged; message ID=63189
+I (432387) MQTT_LINK: Heartbeat queued: msg_id=59234 count=14 payload={"uptime_s":431,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (432397) MQTT_LINK: CSV,uptime_s,431,heap_free,238116,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,14
+I (432627) MQTT_LINK: Publish acknowledged; message ID=59234
+I (462407) MQTT_LINK: Heartbeat queued: msg_id=42620 count=15 payload={"uptime_s":461,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (462417) MQTT_LINK: CSV,uptime_s,461,heap_free,238116,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,15
+I (462777) MQTT_LINK: Publish acknowledged; message ID=42620
+I (492427) MQTT_LINK: Heartbeat queued: msg_id=48019 count=16 payload={"uptime_s":491,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (492437) MQTT_LINK: CSV,uptime_s,491,heap_free,238116,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,16
+I (492777) MQTT_LINK: Publish acknowledged; message ID=48019
+I (522447) MQTT_LINK: Heartbeat queued: msg_id=60015 count=17 payload={"uptime_s":521,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (522457) MQTT_LINK: CSV,uptime_s,521,heap_free,238116,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,17
+I (522707) MQTT_LINK: Publish acknowledged; message ID=60015
+I (552467) MQTT_LINK: Heartbeat queued: msg_id=60593 count=18 payload={"uptime_s":552,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (552477) MQTT_LINK: CSV,uptime_s,552,heap_free,238116,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,18
+I (552777) MQTT_LINK: Publish acknowledged; message ID=60593
+I (582487) MQTT_LINK: Heartbeat queued: msg_id=9613 count=19 payload={"uptime_s":582,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (582497) MQTT_LINK: CSV,uptime_s,582,heap_free,238124,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,19
+I (582777) MQTT_LINK: Publish acknowledged; message ID=9613
+I (612507) MQTT_LINK: Heartbeat queued: msg_id=19445 count=20 payload={"uptime_s":612,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (612517) MQTT_LINK: CSV,uptime_s,612,heap_free,238124,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,20
+I (612777) MQTT_LINK: Publish acknowledged; message ID=19445
+I (642527) MQTT_LINK: Heartbeat queued: msg_id=42722 count=21 payload={"uptime_s":642,"rssi_dbm":17,"heap_free":239944,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (642537) MQTT_LINK: CSV,uptime_s,642,heap_free,238124,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,21
+I (642777) MQTT_LINK: Publish acknowledged; message ID=42722
+I (672547) MQTT_LINK: Heartbeat queued: msg_id=40367 count=22 payload={"uptime_s":672,"rssi_dbm":17,"heap_free":239964,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (672557) MQTT_LINK: CSV,uptime_s,672,heap_free,238124,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,22
+I (672777) MQTT_LINK: Publish acknowledged; message ID=40367
+I (702567) MQTT_LINK: Heartbeat queued: msg_id=35732 count=23 payload={"uptime_s":702,"rssi_dbm":17,"heap_free":239964,"heap_min":205492,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (702577) MQTT_LINK: CSV,uptime_s,702,heap_free,238124,heap_min,205492,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,23
+I (702817) MQTT_LINK: Publish acknowledged; message ID=35732

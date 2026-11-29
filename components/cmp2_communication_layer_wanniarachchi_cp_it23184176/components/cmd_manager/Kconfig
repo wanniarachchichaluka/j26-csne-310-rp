@@ -1,0 +1,10 @@
+menu "Solar command manager"
+
+    config CMD_DEBUG_TOPIC
+        bool "Enable mock command debug topic"
+        default y
+        help
+            Enables the mock-only debug topic for Stage 6 testing.
+            Disable this option for production hardware builds.
+
+endmenu

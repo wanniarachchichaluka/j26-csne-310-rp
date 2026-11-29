@@ -1,0 +1,351 @@
+▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒x▒xx▒▒▒x▒x▒x▒x▒x▒xs Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Oct  9 2026 10:01:08
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=32f3ch (208700) map
+I (160) esp_image: segment 1: paddr=00042f64 vaddr=3ffb0000 size=02d28h ( 11560) load
+I (165) esp_image: segment 2: paddr=00045c94 vaddr=40080000 size=0a384h ( 41860) load
+I (183) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=7e378h (516984) map
+I (367) esp_image: segment 4: paddr=000ce3a0 vaddr=4008a384 size=02580h (  9600) load
+I (371) esp_image: segment 5: paddr=000d0928 vaddr=50000000 size=00028h (    40) load
+I (378) boot: Loaded app from partition at offset 0x10000
+I (378) boot: Disabling RNG early entropy source...
+I (393) cpu_start: Multicore app
+I (401) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (401) cpu_start: Pro cpu start user code
+I (401) cpu_start: cpu freq: 160000000 Hz
+I (403) app_init: Application information:
+I (407) app_init: Project name:     esp32_ppp_cellular
+I (412) app_init: App version:      a9f9e74-dirty
+I (416) app_init: Compile time:     Nov 22 2026 08:41:49
+I (421) app_init: ELF file SHA256:  c89ca1b7b...
+I (425) app_init: ESP-IDF:          v6.1
+I (429) efuse_init: Min chip rev:     v0.0
+I (433) efuse_init: Max chip rev:     v3.99
+I (437) efuse_init: Chip rev:         v3.1
+I (441) heap_init: Initializing. RAM available for dynamic allocation:
+I (447) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (452) heap_init: At 3FFB57A0 len 0002A860 (170 KiB): DRAM
+I (457) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (463) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (468) heap_init: At 4008C904 len 000136FC (77 KiB): IRAM
+I (475) spi_flash: detected chip: generic
+I (477) spi_flash: flash io: dio
+W (480) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (494) main_task: Started on CPU0
+I (494) main_task: Calling app_main()
+I (494) APP: ==============================================
+I (504) APP: ESP32 PPP Cellular Project
+I (504) APP: Phase 1 / Stage 6.3: Command Validation
+I (504) APP: ==============================================
+I (514) STATE_STORE: Initialising NVS.
+I (554) STATE_STORE: NVS initialised.
+I (554) STATE_STORE: Namespace: solar_state
+I (554) STATE_STORE: Boot count: 24
+I (554) APP: Persistent boot count: 24
+I (554) CMD_MANAGER: Initialising Stage 6.5 command manager.
+I (564) ACTUATOR_HAL: Mock actuator initialised.
+I (564) ACTUATOR_HAL: Initial mock actuator state: ON
+W (564) ACTUATOR_HAL: No physical SSR GPIO is configured.
+I (574) SENSOR_HAL: Mock sensor initialised.
+I (574) SENSOR_HAL: Mock grid voltage: 230.0 V
+I (584) CMD_MANAGER: Command processing task started.
+I (584) CMD_MANAGER: Mock actuator and sensor are ready.
+I (594) CMD_MANAGER: Command message queue created.
+I (594) CMD_MANAGER: Command processing task created.
+I (604) CMD_MANAGER: Physical GPIO and ADC assignments are not configured.
+W (604) CMD_MANAGER: Mock debug topic option: ENABLED
+I (614) APP: Stage 6 mock interfaces initialised.
+I (614) NET: ==================================================
+I (624) NET: Phase 1 / Stage 3: PPP over UART
+I (624) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (634) NET: ==================================================
+I (644) uart: queue free spaces: 30
+I (644) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (644) NET: Connect attempt (rung 1, failed cycles 0)
+I (654) NET: State: INIT -> MODEM_CHECK
+I (654) APP: Network manager started.
+I (654) APP: Waiting for PPP IP acquisition...
+I (664) APP: Stage 6 setup task created.
+I (664) main_task: Returned from app_main()
+W (1154) NET: AT sync attempt 1 failed at 496 ms: ESP_ERR_TIMEOUT
+W (2654) NET: AT sync attempt 2 failed at 1996 ms: ESP_ERR_TIMEOUT
+W (4154) NET: AT sync attempt 3 failed at 3496 ms: ESP_ERR_TIMEOUT
+W (4154) NET: No AT answer - sending +++ escape sequence
+I (6354) NET: AT sync OK on attempt 4 (5697 ms)
+I (6364) NET: AT> AT+CFUN=1 | ESP_OK |
+I (8394) NET: SIM ready
+I (8394) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN: READY
+I (8394) NET: State: MODEM_CHECK -> REGISTERING
+I (8404) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (10424) NET: Registration: CEREG=-1 CREG=1 (1=home, 5=roaming)
+I (10434) NET: Signal: CSQ=18 BER=99
+I (10444) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (10444) NET: State: REGISTERING -> DIALING
+I (10444) NET: Entering PPP data mode...
+I (10534) NET: PPP up: IP 10.229.104.217  GW 10.64.64.64  mask 255.255.255.255
+I (10534) esp-netif_lwip-ppp: ppp: Connected
+I (10534) NET: DNS main:   202.69.205.1
+I (10534) NET: DNS backup: 202.69.205.2
+I (10534) NET: NET UP via rung 1 after 9893 ms
+I (10534) APP: PPP is UP.
+I (10544) NET: State: DIALING -> UP
+I (10544) APP: Running the existing network and HTTPS self-test.
+I (10554) SELFTEST: ==================================================
+I (10564) SELFTEST: STAGE 3.5 + 3.6: NETWORK AND HTTPS TESTS
+I (10564) SELFTEST: Transport: lwIP sockets / esp_http_client over PPP
+I (10574) SELFTEST: CSV columns follow each test's log entry
+I (10574) SELFTEST: ==================================================
+I (10634) SELFTEST: [PASS] DNS www.google.com -> 142.251.150.119 (52 ms)
+I (10634) SELFTEST: CSV,dns,www.google.com,PASS,52,142.251.150.119
+I (10674) SELFTEST: [PASS] DNS example.com -> 172.66.147.243 (39 ms)
+I (10674) SELFTEST: CSV,dns,example.com,PASS,39,172.66.147.243
+I (11584) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=1 ms first-byte=842 ms
+I (11584) SELFTEST: CSV,http,www.google.com,PASS,200,1,842
+I (14754) SELFTEST: [PASS] SNTP clock synchronised: 2026-11-22 03:13:51 UTC
+I (14754) SELFTEST: CSV,sntp,PASS,1795317231
+I (14754) SELFTEST: Application time trust established.
+I (17734) esp-x509-crt-bundle: Certificate validated
+I (19104) SELFTEST: HTTPS response status: 200
+I (19104) SELFTEST: HTTPS content length: -1
+I (19104) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=4347 ms
+I (19104) SELFTEST: HTTPS total includes DNS/TCP/TLS/HTTP; it is not TLS-handshake-only timing.
+I (19114) SELFTEST: Heap bytes: before=232704 after=231272 minimum-before=227992 minimum-after=186000
+I (19124) SELFTEST: CSV,https,https://example.com/,PASS,200,4347,232704,231272,227992,186000
+I (19134) SELFTEST: ==================================================
+I (19134) SELFTEST: NETWORK/HTTPS RESULT: 5 / 5 passed
+I (19144) SELFTEST: ==================================================
+I (19154) APP: NETWORK AND HTTPS SELF-TEST PASSED
+I (19154) APP: DNS, HTTP, SNTP and HTTPS checks passed.
+I (19164) APP: Trusted UTC time available: 1795317236
+I (19164) APP: Starting the continuous MQTT link service.
+I (19174) MQTT_LINK: Broker: mqtt://52.66.253.254:1883
+I (19174) MQTT_LINK: MQTT username: device-001
+I (19174) MQTT_LINK: MQTT client ID: 8857212f1440
+I (19184) MQTT_LINK: MQTT topic prefix: solar/v1/8857212f1440
+I (19184) MQTT_LINK: MQTT input topic: solar/v1/8857212f1440/in
+I (19194) MQTT_LINK: MQTT output topic: solar/v1/8857212f1440/out
+I (19204) MQTT_LINK: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (19204) MQTT_LINK: MQTT status topic: solar/v1/8857212f1440/status
+I (19214) MQTT_LINK: MQTT keepalive: 60 seconds
+I (19214) MQTT_LINK: MQTT protocol: 5.0
+I (19224) MQTT_LINK: MQTT session: persistent, expiry=3600 seconds
+I (19224) MQTT_LINK: MQTT service task started
+I (19234) APP: MQTT service started.
+I (19234) MQTT_LINK: PPP is up; creating MQTT client
+I (19234) CMD_MANAGER: Command topic: solar/v1/8857212f1440/cmd
+I (19244) MQTT_LINK: Starting MQTT client
+I (19244) CMD_MANAGER: ACK publish topic: solar/v1/8857212f1440/ack
+I (19254) CMD_MANAGER: Command subscription registered: solar/v1/8857212f1440/cmd
+W (19264) CMD_MANAGER: Mock debug subscription registered: solar/v1/8857212f1440/debug
+I (19264) APP: Stage 6.3 command subscriptions registered.
+I (19274) APP: Device ID: 8857212f1440
+I (19274) APP: Topic prefix: solar/v1/8857212f1440
+I (19284) APP: MQTT input topic: solar/v1/8857212f1440/in
+I (19284) APP: MQTT output topic: solar/v1/8857212f1440/out
+I (19294) APP: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (19294) APP: MQTT retained status topic: solar/v1/8857212f1440/status
+I (19304) APP: MQTT Last Will: retained 'offline', QoS 1; connected status: retained 'online', QoS 1
+I (19314) APP: ==============================================
+I (19314) APP: STAGE 6.3 COMMAND VALIDATION READY
+I (19324) APP: Command processing is validation-only.
+I (19324) APP: No actuator switching is permitted.
+I (19334) APP: Existing Stage 5 MQTT behavior remains enabled.
+I (19334) APP: ==============================================
+I (19414) MQTT_LINK: Connected to broker; connection count=1
+I (19414) MQTT_LINK: Retained status publish queued: solar/v1/8857212f1440/status=online, msg_id=42351
+I (19414) MQTT_LINK: Subscribe requested: solar/v1/8857212f1440/in (QoS 1)
+I (19424) MQTT_LINK: Extra subscribe requested: solar/v1/8857212f1440/cmd (QoS 1)
+I (19434) MQTT_LINK: Extra subscribe requested: solar/v1/8857212f1440/debug (QoS 1)
+I (19484) MQTT_LINK: Publish acknowledged; message ID=42351
+I (19574) MQTT_LINK: SUBACK received; message ID=21765
+I (19574) MQTT_LINK: SUBACK received; message ID=22406
+I (19584) MQTT_LINK: SUBACK received; message ID=19377
+I (37394) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=116 payload={
+  "command_id": "stage65-on-001",
+  "desired_state": "ON",
+  "issued_at": 1795310000,
+  "expires_at": 1795400000
+}
+I (37404) APP: ==============================================
+I (37404) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (37414) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (37414) APP: Payload length: 116 bytes
+I (37414) APP: Received data : {
+  "command_id": "stage65-on-001",
+  "desired_state": "ON",
+  "issued_at": 1795310000,
+  "expires_at": 1795400000
+}
+I (37434) APP: ==============================================
+I (37444) CMD_MANAGER: ==============================================
+I (37444) CMD_MANAGER: COMMAND VALIDATED SUCCESSFULLY
+I (37444) CMD_MANAGER: Command ID : stage65-on-001
+I (37454) CMD_MANAGER: Desired    : ON
+I (37454) CMD_MANAGER: Issued at  : 1795310000
+I (37464) CMD_MANAGER: Expires at : 1795400000
+I (37464) CMD_MANAGER: Current UTC: 1795317254
+I (37464) CMD_MANAGER: Accepted total: 1
+I (37474) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/ack qos=1 msg_id=33572
+I (37484) CMD_MANAGER: ACK queued | id=stage65-on-001 | status=ACKNOWLEDGED | msg_id=33572 | device_ms=10 | ack_total=1
+I (37494) CMD_MANAGER: ----------------------------------------------
+I (37494) CMD_MANAGER: STAGE 6.5: EXECUTING MOCK ACTUATOR COMMAND
+I (37504) CMD_MANAGER: Command ID : stage65-on-001
+I (37504) CMD_MANAGER: Requested  : ON
+I (37514) ACTUATOR_HAL: Mock actuator state changed to: ON
+I (37514) CMD_MANAGER: COMMAND EXECUTED SUCCESSFULLY | id=stage65-on-001 | actual_state=ON
+I (37524) CMD_MANAGER: Mock actuator state verified: ON
+I (37524) CMD_MANAGER: No physical GPIO or SSR was activated.
+I (37534) CMD_MANAGER: Sensor confirmation is reserved for Stage 6.6.
+I (37544) CMD_MANAGER: ----------------------------------------------
+I (37544) CMD_MANAGER: ==============================================
+I (37644) MQTT_LINK: Publish acknowledged; message ID=33572
+I (49244) MQTT_LINK: Heartbeat queued: msg_id=13565 count=1 payload={"uptime_s":48,"csq":18,"rssi_dbm":-77,"heap_free":222616,"heap_min":186000,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (49254) MQTT_LINK: CSV,uptime_s,48,heap_free,220668,heap_min,186000,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,1
+I (49324) MQTT_LINK: Publish acknowledged; message ID=13565
+I (60434) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=118 payload={
+  "command_id": "stage65-off-001",
+  "desired_state": "OFF",
+  "issued_at": 1795310000,
+  "expires_at": 1795400000
+}
+I (60444) APP: ==============================================
+I (60444) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (60454) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (60454) APP: Payload length: 118 bytes
+I (60454) APP: Received data : {
+  "command_id": "stage65-off-001",
+  "desired_state": "OFF",
+  "issued_at": 1795310000,
+  "expires_at": 1795400000
+}
+I (60474) APP: ==============================================
+I (60484) CMD_MANAGER: ==============================================
+I (60484) CMD_MANAGER: COMMAND VALIDATED SUCCESSFULLY
+I (60484) CMD_MANAGER: Command ID : stage65-off-001
+I (60494) CMD_MANAGER: Desired    : OFF
+I (60494) CMD_MANAGER: Issued at  : 1795310000
+I (60504) CMD_MANAGER: Expires at : 1795400000
+I (60504) CMD_MANAGER: Current UTC: 1795317277
+I (60514) CMD_MANAGER: Accepted total: 2
+I (60514) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/ack qos=1 msg_id=65186
+I (60524) CMD_MANAGER: ACK queued | id=stage65-off-001 | status=ACKNOWLEDGED | msg_id=65186 | device_ms=10 | ack_total=2
+I (60534) CMD_MANAGER: ----------------------------------------------
+I (60534) CMD_MANAGER: STAGE 6.5: EXECUTING MOCK ACTUATOR COMMAND
+I (60544) CMD_MANAGER: Command ID : stage65-off-001
+I (60544) CMD_MANAGER: Requested  : OFF
+I (60554) ACTUATOR_HAL: Mock actuator state changed to: OFF
+I (60554) CMD_MANAGER: COMMAND EXECUTED SUCCESSFULLY | id=stage65-off-001 | actual_state=OFF
+I (60564) CMD_MANAGER: Mock actuator state verified: OFF
+I (60574) CMD_MANAGER: No physical GPIO or SSR was activated.
+I (60574) CMD_MANAGER: Sensor confirmation is reserved for Stage 6.6.
+I (60584) CMD_MANAGER: ----------------------------------------------
+I (60584) CMD_MANAGER: ==============================================
+I (60674) MQTT_LINK: Publish acknowledged; message ID=65186
+I (79264) MQTT_LINK: Heartbeat queued: msg_id=16091 count=2 payload={"uptime_s":78,"csq":18,"rssi_dbm":-77,"heap_free":222072,"heap_min":186000,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (79274) MQTT_LINK: CSV,uptime_s,78,heap_free,220244,heap_min,186000,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,2
+I (79354) MQTT_LINK: Publish acknowledged; message ID=16091
+I (82514) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=118 payload={
+  "command_id": "stage65-off-002",
+  "desired_state": "OFF",
+  "issued_at": 1795310000,
+  "expires_at": 1795400000
+}
+I (82524) APP: ==============================================
+I (82524) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (82534) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (82534) APP: Payload length: 118 bytes
+I (82544) APP: Received data : {
+  "command_id": "stage65-off-002",
+  "desired_state": "OFF",
+  "issued_at": 1795310000,
+  "expires_at": 1795400000
+}
+I (82554) APP: ==============================================
+I (82564) CMD_MANAGER: ==============================================
+I (82564) CMD_MANAGER: COMMAND VALIDATED SUCCESSFULLY
+I (82574) CMD_MANAGER: Command ID : stage65-off-002
+I (82574) CMD_MANAGER: Desired    : OFF
+I (82574) CMD_MANAGER: Issued at  : 1795310000
+I (82584) CMD_MANAGER: Expires at : 1795400000
+I (82584) CMD_MANAGER: Current UTC: 1795317299
+I (82594) CMD_MANAGER: Accepted total: 3
+I (82594) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/ack qos=1 msg_id=24860
+I (82604) CMD_MANAGER: ACK queued | id=stage65-off-002 | status=ACKNOWLEDGED | msg_id=24860 | device_ms=10 | ack_total=3
+I (82614) CMD_MANAGER: ----------------------------------------------
+I (82624) CMD_MANAGER: STAGE 6.5: EXECUTING MOCK ACTUATOR COMMAND
+I (82624) CMD_MANAGER: Command ID : stage65-off-002
+I (82634) CMD_MANAGER: Requested  : OFF
+I (82634) ACTUATOR_HAL: Mock actuator state changed to: OFF
+I (82634) CMD_MANAGER: COMMAND EXECUTED SUCCESSFULLY | id=stage65-off-002 | actual_state=OFF
+I (82644) CMD_MANAGER: Mock actuator state verified: OFF
+I (82654) CMD_MANAGER: No physical GPIO or SSR was activated.
+I (82654) CMD_MANAGER: Sensor confirmation is reserved for Stage 6.6.
+I (82664) CMD_MANAGER: ----------------------------------------------
+I (82674) CMD_MANAGER: ==============================================
+I (82764) MQTT_LINK: Publish acknowledged; message ID=24860
+I (109284) MQTT_LINK: Heartbeat queued: msg_id=61697 count=3 payload={"uptime_s":108,"csq":18,"rssi_dbm":-77,"heap_free":221860,"heap_min":186000,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (109294) MQTT_LINK: CSV,uptime_s,108,heap_free,220032,heap_min,186000,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,3
+I (109374) MQTT_LINK: Publish acknowledged; message ID=61697
+I (111314) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=116 payload={
+  "command_id": "stage65-on-002",
+  "desired_state": "ON",
+  "issued_at": 1795310000,
+  "expires_at": 1795400000
+}
+I (111324) APP: ==============================================
+I (111324) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (111334) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (111334) APP: Payload length: 116 bytes
+I (111334) APP: Received data : {
+  "command_id": "stage65-on-002",
+  "desired_state": "ON",
+  "issued_at": 1795310000,
+  "expires_at": 1795400000
+}
+I (111354) APP: ==============================================
+I (111354) CMD_MANAGER: ==============================================
+I (111364) CMD_MANAGER: COMMAND VALIDATED SUCCESSFULLY
+I (111364) CMD_MANAGER: Command ID : stage65-on-002
+I (111374) CMD_MANAGER: Desired    : ON
+I (111374) CMD_MANAGER: Issued at  : 1795310000
+I (111384) CMD_MANAGER: Expires at : 1795400000
+I (111384) CMD_MANAGER: Current UTC: 1795317328
+I (111394) CMD_MANAGER: Accepted total: 4
+I (111394) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/ack qos=1 msg_id=32715
+I (111404) CMD_MANAGER: ACK queued | id=stage65-on-002 | status=ACKNOWLEDGED | msg_id=32715 | device_ms=10 | ack_total=4
+I (111414) CMD_MANAGER: ----------------------------------------------
+I (111414) CMD_MANAGER: STAGE 6.5: EXECUTING MOCK ACTUATOR COMMAND
+I (111424) CMD_MANAGER: Command ID : stage65-on-002
+I (111424) CMD_MANAGER: Requested  : ON
+I (111434) ACTUATOR_HAL: Mock actuator state changed to: ON
+I (111434) CMD_MANAGER: COMMAND EXECUTED SUCCESSFULLY | id=stage65-on-002 | actual_state=ON
+I (111444) CMD_MANAGER: Mock actuator state verified: ON
+I (111454) CMD_MANAGER: No physical GPIO or SSR was activated.
+I (111454) CMD_MANAGER: Sensor confirmation is reserved for Stage 6.6.
+I (111464) CMD_MANAGER: ----------------------------------------------
+I (111464) CMD_MANAGER: ==============================================
+I (111554) MQTT_LINK: Publish acknowledged; message ID=32715
+I (139314) MQTT_LINK: Heartbeat queued: msg_id=6288 count=4 payload={"uptime_s":138,"csq":18,"rssi_dbm":-77,"heap_free":221436,"heap_min":186000,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (139324) MQTT_LINK: CSV,uptime_s,138,heap_free,219608,heap_min,186000,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,4
+I (139394) MQTT_LINK: Publish acknowledged; message ID=6288

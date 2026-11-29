@@ -1,0 +1,11 @@
+# Automatic HTTPS (Let's Encrypt) for the hostname in SITE_ADDRESS.
+{$SITE_ADDRESS} {
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+	reverse_proxy backend:8000
+}

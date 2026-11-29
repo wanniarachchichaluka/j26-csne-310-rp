@@ -1,0 +1,13 @@
+idf_component_register(
+    SRCS
+        "mqtt_link.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        mqtt
+        net
+        esp_event
+        esp_hw_support
+        esp_timer
+        esp_system
+)

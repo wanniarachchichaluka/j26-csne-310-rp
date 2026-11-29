@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "esp32_ppp_cellular.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        net
+        mqtt_link
+        actuator_hal
+        sensor_hal
+        state_store
+        cmd_manager
+        nvs_flash
+)

@@ -1,0 +1,147 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Oct  9 2026 10:01:08
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=3057ch (198012) map
+I (157) esp_image: segment 1: paddr=000405a4 vaddr=3ffb0000 size=02c48h ( 11336) load
+I (161) esp_image: segment 2: paddr=000431f4 vaddr=40080000 size=0c0c0h ( 49344) load
+I (182) esp_image: segment 3: paddr=0004f2bc vaddr=50000000 size=00028h (    40) load
+I (182) esp_image: segment 4: paddr=0004f2ec vaddr=00000000 size=00d2ch (  3372)
+I (187) esp_image: segment 5: paddr=00050020 vaddr=400d0020 size=756a8h (480936) map
+I (370) boot: Loaded app from partition at offset 0x10000
+I (370) boot: Disabling RNG early entropy source...
+I (381) cpu_start: Multicore app
+I (389) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (389) cpu_start: Pro cpu start user code
+I (389) cpu_start: cpu freq: 160000000 Hz
+I (391) app_init: Application information:
+I (395) app_init: Project name:     esp32_ppp_cellular
+I (400) app_init: App version:      151cacf-dirty
+I (404) app_init: Compile time:     Oct 17 2026 10:48:40
+I (409) app_init: ELF file SHA256:  0c3a5f371...
+I (414) app_init: ESP-IDF:          v6.1
+I (417) efuse_init: Min chip rev:     v0.0
+I (421) efuse_init: Max chip rev:     v3.99
+I (425) efuse_init: Chip rev:         v3.1
+I (429) heap_init: Initializing. RAM available for dynamic allocation:
+I (435) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (440) heap_init: At 3FFB4938 len 0002B6C8 (173 KiB): DRAM
+I (446) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (451) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (457) heap_init: At 4008C0C0 len 00013F40 (79 KiB): IRAM
+I (463) spi_flash: detected chip: generic
+I (465) spi_flash: flash io: dio
+W (468) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (482) main_task: Started on CPU0
+I (482) main_task: Calling app_main()
+I (482) APP: ==============================================
+I (492) APP: ESP32 PPP Cellular Project
+I (492) APP: Stage 3: Network and HTTPS verification
+I (492) APP: Stage 4: MQTT 3.1.1 verification
+I (502) APP: ==============================================
+I (502) NET: ==================================================
+I (512) NET: Phase 1 / Stage 3: PPP over UART
+I (512) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (522) NET: ==================================================
+I (532) uart: queue free spaces: 30
+I (532) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (532) NET: Connect attempt (rung 1, failed cycles 0)
+I (542) NET: State: INIT -> MODEM_CHECK
+I (542) APP: Network manager started.
+I (542) APP: Waiting for PPP IP acquisition...
+I (552) APP: Stage 4 test task created.
+I (552) main_task: Returned from app_main()
+W (1042) NET: AT sync attempt 1 failed at 495 ms: ESP_ERR_TIMEOUT
+W (2542) NET: AT sync attempt 2 failed at 1995 ms: ESP_ERR_TIMEOUT
+W (4042) NET: AT sync attempt 3 failed at 3495 ms: ESP_ERR_TIMEOUT
+W (4042) NET: No AT answer - sending +++ escape sequence
+I (6242) NET: AT sync OK on attempt 4 (5696 ms)
+I (6252) NET: AT> AT+CFUN=1 | ESP_OK |
+I (8282) NET: SIM ready
+I (8282) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN: READY
+I (8282) NET: State: MODEM_CHECK -> REGISTERING
+I (8292) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (10302) NET: Registration: CEREG=-1 CREG=1 (1=home, 5=roaming)
+I (10312) NET: Signal: CSQ=18 BER=99
+I (10322) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (10322) NET: State: REGISTERING -> DIALING
+I (10322) NET: Entering PPP data mode...
+I (10412) NET: PPP up: IP 10.45.139.32  GW 10.64.64.64  mask 255.255.255.255
+I (10412) esp-netif_lwip-ppp: ppp: Connected
+I (10412) NET: DNS main:   202.69.205.1
+I (10412) NET: DNS backup: 202.69.205.2
+I (10412) APP: PPP is UP.
+I (10412) NET: NET UP via rung 1 after 9883 ms
+I (10422) APP: Running the existing network and HTTPS self-test.
+I (10422) NET: State: DIALING -> UP
+I (10432) SELFTEST: ==================================================
+I (10442) SELFTEST: STAGE 3.5 + 3.6: NETWORK AND HTTPS TESTS
+I (10442) SELFTEST: Transport: lwIP sockets / esp_http_client over PPP
+I (10452) SELFTEST: CSV columns follow each test's log entry
+I (10452) SELFTEST: ==================================================
+I (10522) SELFTEST: [PASS] DNS www.google.com -> 142.251.153.119 (60 ms)
+I (10522) SELFTEST: CSV,dns,www.google.com,PASS,60,142.251.153.119
+I (10562) SELFTEST: [PASS] DNS example.com -> 104.20.23.154 (43 ms)
+I (10562) SELFTEST: CSV,dns,example.com,PASS,43,104.20.23.154
+I (11382) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=0 ms first-byte=749 ms
+I (11382) SELFTEST: CSV,http,www.google.com,PASS,200,0,749
+I (12802) SELFTEST: [PASS] SNTP clock synchronised: 2026-10-17 10:53:46 UTC
+I (12802) SELFTEST: CSV,sntp,PASS,1792234426
+I (17162) esp-x509-crt-bundle: Certificate validated
+I (18532) SELFTEST: HTTPS response status: 200
+I (18532) SELFTEST: HTTPS content length: -1
+I (18532) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=5724 ms
+I (18532) SELFTEST: HTTPS total includes DNS/TCP/TLS/HTTP; it is not TLS-handshake-only timing.
+I (18542) SELFTEST: Heap bytes: before=253560 after=252128 minimum-before=248820 minimum-after=208376
+I (18552) SELFTEST: CSV,https,https://example.com/,PASS,200,5724,253560,252128,248820,208376
+I (18562) SELFTEST: ==================================================
+I (18562) SELFTEST: NETWORK/HTTPS RESULT: 5 / 5 passed
+I (18572) SELFTEST: ==================================================
+I (18572) APP: NETWORK AND HTTPS SELF-TEST PASSED
+I (18582) APP: DNS, HTTP, SNTP and HTTPS checks all passed.
+I (18582) APP: Starting Stage 4 MQTT test.
+I (18592) MQTT_LINK: ==============================================
+I (18592) MQTT_LINK: Stage 4: MQTT 3.1.1 cellular connectivity test
+I (18602) MQTT_LINK: Broker: mqtt://broker.emqx.io:1883
+I (18602) MQTT_LINK: ==============================================
+I (18612) MQTT_LINK: MQTT client ID: esp32-ppp-8857212F1440
+I (18622) MQTT_LINK: MQTT test topic: esp32_ppp_cellular/8857212F1440/stage4/echo
+I (18622) MQTT_LINK: Starting MQTT client.
+I (19762) MQTT_LINK: Connected to broker using MQTT 3.1.1.
+I (19762) MQTT_LINK: Subscribing at QoS 1.
+I (20222) MQTT_LINK: Subscription acknowledged (message id=22614).
+I (20222) MQTT_LINK: Publishing test payload at QoS 1.
+I (20222) MQTT_LINK: Publish queued; message id=59034.
+I (20542) MQTT_LINK: Publish acknowledged (message id=59034).
+I (20552) MQTT_LINK: MQTT data received: topic_len=43 data_len=22 total=22 offset=0
+I (20552) MQTT_LINK: Matching published payload received back from broker.
+I (20552) MQTT_LINK: ----------------------------------------------
+I (20562) MQTT_LINK: MQTT 3.1.1 CONNECT: PASS
+I (20562) MQTT_LINK: MQTT SUBSCRIBE QoS 1: PASS
+I (20572) MQTT_LINK: MQTT PUBLISH QoS 1 ACK: PASS
+I (20572) MQTT_LINK: MQTT PUBLISH/SUBSCRIBE ECHO: PASS
+I (20582) MQTT_LINK: STAGE 4 MQTT TEST PASSED
+I (20582) MQTT_LINK: ----------------------------------------------
+I (21182) APP: STAGE 4 MQTT TEST PASSED
+I (21182) APP: Stage 3/4 test task finished.
+

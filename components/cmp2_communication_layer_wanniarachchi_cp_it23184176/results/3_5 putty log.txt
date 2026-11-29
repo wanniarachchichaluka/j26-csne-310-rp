@@ -1,0 +1,116 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Oct  9 2026 10:01:08
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=12bc0h ( 76736)                                                                                                                                   map
+I (113) esp_image: segment 1: paddr=00022be8 vaddr=3ffb0000 size=02b98h ( 11160)                                                                                                                                   load
+I (118) esp_image: segment 2: paddr=00025788 vaddr=40080000 size=0a890h ( 43152)                                                                                                                                   load
+I (136) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=4050ch (263436)                                                                                                                                   map
+I (230) esp_image: segment 4: paddr=00070534 vaddr=4008a890 size=01658h (  5720)                                                                                                                                   load
+I (233) esp_image: segment 5: paddr=00071b94 vaddr=50000000 size=00028h (    40)                                                                                                                                   load
+I (240) boot: Loaded app from partition at offset 0x10000
+I (240) boot: Disabling RNG early entropy source...
+I (256) cpu_start: Multicore app
+I (264) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (264) cpu_start: Pro cpu start user code
+I (264) cpu_start: cpu freq: 160000000 Hz
+I (266) app_init: Application information:
+I (270) app_init: Project name:     esp32_ppp_cellular
+I (275) app_init: App version:      59a4d06-dirty
+I (279) app_init: Compile time:     Oct  9 2026 10:13:39
+I (284) app_init: ELF file SHA256:  66a92d53c...
+I (288) app_init: ESP-IDF:          v6.1
+I (292) efuse_init: Min chip rev:     v0.0
+I (296) efuse_init: Max chip rev:     v3.99
+I (300) efuse_init: Chip rev:         v3.1
+I (304) heap_init: Initializing. RAM available for dynamic allocation:
+I (310) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (315) heap_init: At 3FFB4720 len 0002B8E0 (174 KiB): DRAM
+I (320) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (326) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (331) heap_init: At 4008BEE8 len 00014118 (80 KiB): IRAM
+I (338) spi_flash: detected chip: generic
+I (340) spi_flash: flash io: dio
+W (343) spi_flash: Detected size(4096k) larger than the size in the binary image                                                                                                                                   header(2048k). Using the size in the binary image header.
+I (357) main_task: Started on CPU0
+I (357) main_task: Calling app_main()
+I (357) APP: ==========================================
+I (367) APP: ESP32 PPP Cellular Project
+I (367) APP: Phase 1 / Stage 3.5
+I (367) APP: DNS / TCP / HTTP verification
+I (377) APP: ==========================================
+I (377) NET: ==================================================
+I (387) NET: Phase 1 / Stage 3: PPP over UART
+I (387) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (387) NET: ==================================================
+I (397) uart: queue free spaces: 30
+I (407) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (407) NET: Connect attempt (rung 1, failed cycles 0)
+I (407) NET: State: INIT -> MODEM_CHECK
+I (417) APP: Waiting for PPP IP acquisition...
+I (417) APP: Network manager started; test task is waiting for PPP.
+I (427) main_task: Returned from app_main()
+W (917) NET: AT sync attempt 1 failed at 498 ms: ESP_ERR_TIMEOUT
+W (2417) NET: AT sync attempt 2 failed at 1998 ms: ESP_ERR_TIMEOUT
+W (3917) NET: AT sync attempt 3 failed at 3498 ms: ESP_ERR_TIMEOUT
+W (3917) NET: No AT answer - sending +++ escape sequence
+I (6117) NET: AT sync OK on attempt 4 (5699 ms)
+I (6127) NET: AT> AT+CFUN=1 | ESP_OK |
+I (8157) NET: SIM ready
+I (8157) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN: READY
+I (8157) NET: State: MODEM_CHECK -> REGISTERING
+I (8167) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (10177) NET: Registration: CEREG=-1 CREG=1 (1=home, 5=roaming)
+I (10187) NET: Signal: CSQ=22 BER=99
+I (10197) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (10197) NET: State: REGISTERING -> DIALING
+I (10197) NET: Entering PPP data mode...
+I (10287) NET: PPP up: IP 10.20.184.31  GW 10.64.64.64  mask 255.255.255.255
+I (10287) esp-netif_lwip-ppp: ppp: Connected
+I (10287) NET: DNS main:   202.69.205.1
+I (10297) NET: DNS backup: 202.69.205.2
+I (10297) NET: NET UP via rung 1 after 9890 ms
+I (10297) APP: PPP is UP. Starting genuine Stage 3.5 tests.
+I (10297) NET: State: DIALING -> UP
+I (10307) STAGE35: ==============================================
+I (10317) STAGE35: STAGE 3.5: REAL DNS / TCP / HTTP TESTS
+I (10317) STAGE35: Transport: ESP32 lwIP sockets over PPP
+I (10327) STAGE35: ==============================================
+I (10327) STAGE35: CSV columns: test,host,result,time_ms,details
+I (10397) STAGE35: [PASS] DNS www.google.com -> 142.251.155.119 (57 ms)
+I (10397) STAGE35: CSV,dns,www.google.com,PASS,57,142.251.155.119
+I (10437) STAGE35: [PASS] DNS example.com -> 172.66.147.243 (40 ms)
+I (10437) STAGE35: CSV,dns,example.com,PASS,40,172.66.147.243
+I (10467) STAGE35: [PASS] TCP connect example.com:80 (30 ms)
+I (10467) STAGE35: CSV,tcp,example.com,PASS,30,dns_ms=1
+I (10657) STAGE35: HTTP response line: HTTP/1.1 200 OK
+Date: Fri, 09 Oct 2026 04:44:33 GMT
+Content-Type: text/html; charset=utf-8
+Transf
+I (10657) STAGE35: [PASS] HTTP GET example.com -> status 200; DNS=0 ms TCP=36 ms first_byte=151 ms total=189 ms
+I (10667) STAGE35: CSV,http,example.com,PASS,189,status=200,dns_ms=0,tcp_ms=36,first_byte_ms=151
+I (10677) STAGE35: ==============================================
+I (10687) STAGE35: STAGE 3.5 RESULT: 4/4 checks passed
+I (10687) STAGE35: ==============================================
+I (10697) APP: STAGE 3.5: ALL CHECKS PASSED
+
