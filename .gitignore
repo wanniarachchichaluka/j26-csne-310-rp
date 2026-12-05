@@ -1,20 +1,229 @@
-.venv/
-venv/
-env/
-ENV/
+# ==========================================================
+# ESP-IDF / CMake Build Output
+# ==========================================================
+build/
+/build/
+build/*/
+/build/*/
+*.bin
+*.elf
+*.map
+*.hex
+sdkconfig.old
+sdkconfig.ci
+sdkconfig.*.old
+flasher_args.json
+flash_args
+flash_project_args
+project_description.json
+project_elf_src.c
+ldgen_libraries
+ldgen_libraries.in
+compile_commands.json
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+Makefile
+!*/Makefile
+*.cmake
+!CMakeLists.txt
+!*.cmake.in
+!toolchain/*.cmake
+!**/project.cmake
+!**/idf_component_wrapper.cmake
+!**/component_requires.cmake
+!**/build.cmake
+!**/*.cmake.in
+
+# ESP-IDF generated build folders (catch-all under build/)
+/build/**/bootloader/
+/build/**/partition_table/
+/build/**/config/
+/build/**/esp-idf/
+/build/**/bootloader-prefix/
+/build/**/CMakeFiles/
+/build/**/*.dir/
+/build/**/pkgRedirects/
+/build/**/CMakeScratch/
+/build/**/git-data/
+/build/**/CompilerIdC/
+/build/**/CompilerIdCXX/
+/build/**/CompilerIdASM/
+/build/**/*.stamp
+/build/**/*.o
+/build/**/*.a
+/build/**/*.d
+/build/**/*.obj
+/build/**/*.su
+/build/**/*.dSYM/
+/build/**/x509_crt_bundle
+/build/**/project_elf_src_esp32.c
+/build/**/bootloader.bin
+/build/**/partition-table.bin
+/build/**/ota_data_initial.bin
+/build/**/esp32_ppp_cellular.elf
+/build/**/esp32_ppp_cellular.map
+/build/**/esp32_ppp_cellular.bin
+
+# ==========================================================
+# ESP-IDF Managed Components (fetched by idf_component_manager)
+# ==========================================================
+managed_components/
+dependencies.lock
+/components/**/managed_components/
+
+# ==========================================================
+# ESP-IDF SDK / Toolchain (should never be tracked)
+# ==========================================================
+esp-idf/
+/esp-idf/
+$IDF_PATH/
+.idf/
+esp-idf-*/
+
+# ==========================================================
+# Git internals (nested repo in esp32_ppp_cellular)
+# ==========================================================
+esp32_ppp_cellular/**/.git/
+**/.git/
+
+# ==========================================================
+# VS Code / IDE
+# ==========================================================
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/c_cpp_properties.json
+.idea/
+*.swp
+*.swo
+*~
+*.code-workspace
+
+# ==========================================================
+# Build artifacts & binaries
+# ==========================================================
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.pyc
+*.pyo
 __pycache__/
-*.py[cod]
 *.egg-info/
 .pytest_cache/
-.ipynb_checkpoints/
-.vscode/
-.idea/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ==========================================================
+# Logs & results (keep .md, ignore raw logs)
+# ==========================================================
+*.log
+logs/
+*.pcap
+*.pcapng
+*.trc
+*.trace
+core
+core.*
+*.coredump
+*.core
+
+# ==========================================================
+# Test / coverage
+# ==========================================================
+coverage/
+test-results/
+*.gcda
+*.gcno
+*.gcov
+unity/
+cmock/
+test/
+!components/**/test/
+!components/**/tests/
+
+# ==========================================================
+# OS junk
+# ==========================================================
 .DS_Store
 Thumbs.db
-.env
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ==========================================================
+# Temporary / cache
+# ==========================================================
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+*.rej
+*.cache
+.cache/
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# ==========================================================
+# Secrets / credentials
+# ==========================================================
 *.pem
 *.key
-secrets.json
-*.zip
-*.tar
-*.tar.gz
+*.crt
+!**/certs/*.pem
+!**/certs/*.crt
+!**/test/**/*.pem
+!**/test/**/*.crt
+secrets.h
+wifi_credentials.h
+credentials.h
+.env
+.env.*
+!.env.example
+
+# ==========================================================
+# Exceptions — KEEP these tracked
+# ==========================================================
+!sdkconfig
+!sdkconfig.defaults
+!sdkconfig.defaults.*
+!partitions.csv
+!partitions*.csv
+!CMakeLists.txt
+!**/CMakeLists.txt
+!Kconfig
+!**/Kconfig
+!Kconfig.projbuild
+!**/Kconfig.projbuild
+!idf_component.yml
+!**/idf_component.yml
+!*.md
+!docs/**
+!results/**
+!components/**
+!main/**
+!**/*.c
+!**/*.h
+!**/*.cpp
+!**/*.hpp
+!**/*.py
+!**/*.txt
+!**/*.json
+!**/*.yml
+!**/*.yaml
+!**/*.csv
+!**/*.sh
+!**/*.bat
+!**/*.ps1
