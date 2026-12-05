@@ -1,0 +1,11 @@
+menu "Component 1: SSR actuator"
+
+    config ACTUATOR_SSR_GPIO
+        int "GPIO that drives the SSR input (IN+)"
+        default 13
+        help
+            HIGH = SSR ON (solar connected), LOW = SSR OFF.
+            ESP32 DevKit V1: GPIO13. Keep a 10 kOhm pull-down to GND
+            on this pin so the SSR stays off while the ESP32 resets.
+
+endmenu

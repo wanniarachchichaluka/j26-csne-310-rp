@@ -1,0 +1,18 @@
+idf_component_register(
+    SRCS
+        "safety_manager.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        actuator_hal
+        sensor_hal
+        edge_node
+        state_store
+        nvs_flash
+        mqtt_link
+        net
+        esp_common
+        esp_timer
+        freertos
+        log
+)

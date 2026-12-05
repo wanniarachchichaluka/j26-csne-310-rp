@@ -1,0 +1,6 @@
+# Reference defaults for the integrated firmware (classic ESP32, ESP-IDF v6.1).
+# Your existing sdkconfig keeps its own values; see the notes in INTEGRATION.md.
+CONFIG_IDF_TARGET="esp32"
+CONFIG_MQTT_PROTOCOL_5=y
+# Production hardware build: no mock debug topic
+# CONFIG_CMD_DEBUG_TOPIC is not set

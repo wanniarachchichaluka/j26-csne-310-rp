@@ -1,0 +1,41 @@
+menu "Component 1: edge node"
+
+    config EDGE_NODE_SERIAL_CONSOLE
+        bool "Typed CUT / RECONNECT commands on the serial console (bench tests)"
+        default n
+        help
+            Lets you type CUT or RECONNECT in the serial monitor, as in the
+            Arduino sketch. Keep this OFF in the integrated device: commands
+            must arrive through the command manager and the safety manager,
+            otherwise the typed command would bypass the persisted OFF
+            intent and the trip latch.
+
+    config EDGE_NODE_DEBUG_DETAILS
+        bool "Also print the long diary line with every status line"
+        default n
+        help
+            V centre, V wave, I centre, I wave and before-noise values.
+
+    config EDGE_NODE_STATUS_INTERVAL_S
+        int "Seconds between status lines in the serial log"
+        range 1 60
+        default 5
+        help
+            The finalized sketch printed one line per second. The
+            integrated device shares the log with MQTT and PPP messages,
+            so the default is 5 s. Use 1 to match the sketch.
+
+    config EDGE_NODE_TRIP_VOLTAGE_V
+        int "Backup over-voltage trip threshold (V RMS)"
+        range 200 300
+        default 253
+        help
+            Prototype limit from the finalized sketch (253 V). The target
+            value is about 244 V; confirm the real limit with the utility.
+
+    config EDGE_NODE_TRIP_OVER_COUNT
+        int "Consecutive over-voltage readings needed to trip"
+        range 1 20
+        default 3
+
+endmenu

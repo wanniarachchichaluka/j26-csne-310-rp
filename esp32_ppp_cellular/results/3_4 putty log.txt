@@ -1,0 +1,95 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Oct  9 2026 10:01:08
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=12290h ( 74384)                                                                                                                                   map
+I (113) esp_image: segment 1: paddr=000222b8 vaddr=3ffb0000 size=02b98h ( 11160)                                                                                                                                   load
+I (117) esp_image: segment 2: paddr=00024e58 vaddr=40080000 size=0b1c0h ( 45504)                                                                                                                                   load
+I (136) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=3d160h (250208)                                                                                                                                   map
+I (225) esp_image: segment 4: paddr=0006d188 vaddr=4008b1c0 size=00d28h (  3368)                                                                                                                                   load
+I (227) esp_image: segment 5: paddr=0006deb8 vaddr=50000000 size=00028h (    40)                                                                                                                                   load
+I (236) boot: Loaded app from partition at offset 0x10000
+I (236) boot: Disabling RNG early entropy source...
+I (251) cpu_start: Multicore app
+I (259) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (260) cpu_start: Pro cpu start user code
+I (260) cpu_start: cpu freq: 160000000 Hz
+I (261) app_init: Application information:
+I (265) app_init: Project name:     esp32_ppp_cellular
+I (270) app_init: App version:      ba0d465
+I (274) app_init: Compile time:     Oct  9 2026 10:00:20
+I (279) app_init: ELF file SHA256:  68e996aa2...
+I (283) app_init: ESP-IDF:          v6.1
+I (287) efuse_init: Min chip rev:     v0.0
+I (291) efuse_init: Max chip rev:     v3.99
+I (295) efuse_init: Chip rev:         v3.1
+I (299) heap_init: Initializing. RAM available for dynamic allocation:
+I (305) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (310) heap_init: At 3FFB4238 len 0002BDC8 (175 KiB): DRAM
+I (315) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (321) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (326) heap_init: At 4008BEE8 len 00014118 (80 KiB): IRAM
+I (333) spi_flash: detected chip: generic
+I (335) spi_flash: flash io: dio
+W (338) spi_flash: Detected size(4096k) larger than the size in the binary image                                                                                                                                   header(2048k). Using the size in the binary image header.
+I (352) main_task: Started on CPU0
+I (352) main_task: Calling app_main()
+I (352) APP: ==================================================
+I (362) APP: ESP32 PPP Cellular Project
+I (362) APP: Phase 1 / Stage 3.2
+I (362) APP: PDP Context Diagnostic
+I (372) APP: ==================================================
+I (372) APP: Starting cellular modem initialization...
+I (382) NET: ==================================================
+I (382) NET: Phase 1 / Stage 3: PPP over UART
+I (392) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (392) NET: ==================================================
+I (402) uart: queue free spaces: 30
+I (402) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (402) NET: Connect attempt (rung 1, failed cycles 0)
+I (412) NET: State: INIT -> MODEM_CHECK
+I (412) APP: ==================================================
+I (422) APP: STAGE 3.2 PDP DIAGNOSTIC PASSED
+I (422) APP: ==================================================
+I (432) main_task: Returned from app_main()
+W (912) NET: AT sync attempt 1 failed at 492 ms: ESP_ERR_TIMEOUT
+W (2412) NET: AT sync attempt 2 failed at 1992 ms: ESP_ERR_TIMEOUT
+W (3912) NET: AT sync attempt 3 failed at 3492 ms: ESP_ERR_TIMEOUT
+W (3912) NET: No AT answer - sending +++ escape sequence
+I (6112) NET: AT sync OK on attempt 4 (5693 ms)
+I (6112) NET: AT> AT+CFUN=1 | ESP_OK |
+I (8152) NET: SIM ready
+I (8152) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN: READY
+I (8152) NET: State: MODEM_CHECK -> REGISTERING
+I (8162) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (10182) NET: Registration: CEREG=-1 CREG=1 (1=home, 5=roaming)
+I (10182) NET: Signal: CSQ=15 BER=99
+I (10202) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (10202) NET: State: REGISTERING -> DIALING
+I (10202) NET: Entering PPP data mode...
+I (10292) NET: PPP up: IP 100.78.143.184  GW 10.64.64.64  mask 255.255.255.255
+I (10292) esp-netif_lwip-ppp: ppp: Connected
+I (10292) NET: DNS main:   202.69.205.1
+I (10292) NET: DNS backup: 202.69.205.2
+I (10302) NET: NET UP via rung 1 after 9893 ms
+I (10302) NET: State: DIALING -> UP

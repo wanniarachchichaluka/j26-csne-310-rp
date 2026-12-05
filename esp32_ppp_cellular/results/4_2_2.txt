@@ -1,0 +1,144 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Oct  9 2026 10:01:08
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=30a3ch (199228)                                                                                                                                   map
+I (157) esp_image: segment 1: paddr=00040a64 vaddr=3ffb0000 size=02c48h ( 11336)                                                                                                                                   load
+I (162) esp_image: segment 2: paddr=000436b4 vaddr=40080000 size=0c0c0h ( 49344)                                                                                                                                   load
+I (182) esp_image: segment 3: paddr=0004f77c vaddr=50000000 size=00028h (    40)                                                                                                                                   load
+I (182) esp_image: segment 4: paddr=0004f7ac vaddr=00000000 size=0086ch (  2156)                                                                                                                                  
+I (187) esp_image: segment 5: paddr=00050020 vaddr=400d0020 size=75d14h (482580)                                                                                                                                   map
+I (371) boot: Loaded app from partition at offset 0x10000
+I (371) boot: Disabling RNG early entropy source...
+I (382) cpu_start: Multicore app
+I (390) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (390) cpu_start: Pro cpu start user code
+I (390) cpu_start: cpu freq: 160000000 Hz
+I (392) app_init: Application information:
+I (396) app_init: Project name:     esp32_ppp_cellular
+I (401) app_init: App version:      7c5a4ac-dirty
+I (405) app_init: Compile time:     Oct 17 2026 17:08:39
+I (410) app_init: ELF file SHA256:  d9fa4fb15...
+I (415) app_init: ESP-IDF:          v6.1
+I (418) efuse_init: Min chip rev:     v0.0
+I (422) efuse_init: Max chip rev:     v3.99
+I (426) efuse_init: Chip rev:         v3.1
+I (430) heap_init: Initializing. RAM available for dynamic allocation:
+I (436) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (441) heap_init: At 3FFB53F8 len 0002AC08 (171 KiB): DRAM
+I (447) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (452) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (458) heap_init: At 4008C0C0 len 00013F40 (79 KiB): IRAM
+I (464) spi_flash: detected chip: generic
+I (467) spi_flash: flash io: dio
+W (469) spi_flash: Detected size(4096k) larger than the size in the binary image                                                                                                                                   header(2048k). Using the size in the binary image header.
+I (483) main_task: Started on CPU0
+I (483) main_task: Calling app_main()
+I (483) APP: ==============================================
+I (493) APP: ESP32 PPP Cellular Project
+I (493) APP: Stage 3: Network and HTTPS verification
+I (493) APP: Stage 4: Continuous MQTT service
+I (503) APP: ==============================================
+I (503) NET: ==================================================
+I (513) NET: Phase 1 / Stage 3: PPP over UART
+I (513) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (523) NET: ==================================================
+I (533) uart: queue free spaces: 30
+I (533) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (533) NET: Connect attempt (rung 1, failed cycles 0)
+I (543) NET: State: INIT -> MODEM_CHECK
+I (543) APP: Network manager started.
+I (543) APP: Waiting for PPP IP acquisition...
+I (553) APP: Stage 4 setup task created.
+I (553) main_task: Returned from app_main()
+W (1043) NET: AT sync attempt 1 failed at 495 ms: ESP_ERR_TIMEOUT
+W (2543) NET: AT sync attempt 2 failed at 1995 ms: ESP_ERR_TIMEOUT
+W (4043) NET: AT sync attempt 3 failed at 3495 ms: ESP_ERR_TIMEOUT
+W (4043) NET: No AT answer - sending +++ escape sequence
+I (6243) NET: AT sync OK on attempt 4 (5696 ms)
+I (6243) NET: AT> AT+CFUN=1 | ESP_OK |
+I (8273) NET: SIM ready
+I (8273) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN: READY
+I (8273) NET: State: MODEM_CHECK -> REGISTERING
+I (8283) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (10303) NET: Registration: CEREG=-1 CREG=1 (1=home, 5=roaming)
+I (10303) NET: Signal: CSQ=31 BER=99
+I (10323) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (10323) NET: State: REGISTERING -> DIALING
+I (10323) NET: Entering PPP data mode...
+I (10403) NET: PPP up: IP 10.230.193.39  GW 10.64.64.64  mask 255.255.255.255
+I (10403) esp-netif_lwip-ppp: ppp: Connected
+I (10403) NET: DNS main:   202.69.205.2
+I (10413) NET: DNS backup: 202.69.205.1
+I (10413) APP: PPP is UP.
+I (10413) NET: NET UP via rung 1 after 9880 ms
+I (10413) APP: Running the existing network and HTTPS self-test.
+I (10423) NET: State: DIALING -> UP
+I (10423) SELFTEST: ==================================================
+I (10433) SELFTEST: STAGE 3.5 + 3.6: NETWORK AND HTTPS TESTS
+I (10443) SELFTEST: Transport: lwIP sockets / esp_http_client over PPP
+I (10443) SELFTEST: CSV columns follow each test's log entry
+I (10453) SELFTEST: ==================================================
+I (10593) SELFTEST: [PASS] DNS www.google.com -> 142.251.155.119 (131 ms)
+I (10593) SELFTEST: CSV,dns,www.google.com,PASS,131,142.251.155.119
+I (10633) SELFTEST: [PASS] DNS example.com -> 172.66.147.243 (43 ms)
+I (10633) SELFTEST: CSV,dns,example.com,PASS,43,172.66.147.243
+I (11163) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=1 ms first-byte=469 ms
+I (11163) SELFTEST: CSV,http,www.google.com,PASS,200,1,469
+I (15563) SELFTEST: [PASS] SNTP clock synchronised: 2026-10-17 11:48:32 UTC
+I (15563) SELFTEST: CSV,sntp,PASS,1792237712
+I (19753) esp-x509-crt-bundle: Certificate validated
+I (21113) SELFTEST: HTTPS response status: 200
+I (21113) SELFTEST: HTTPS content length: -1
+I (21113) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=5548 ms
+I (21123) SELFTEST: HTTPS total includes DNS/TCP/TLS/HTTP; it is not TLS-handshake-only timing.
+I (21123) SELFTEST: Heap bytes: before=250808 after=249384 minimum-before=246068 minimum-after=204312
+I (21133) SELFTEST: CSV,https,https://example.com/,PASS,200,5548,250808,249384,246068,204312
+I (21143) SELFTEST: ==================================================
+I (21153) SELFTEST: NETWORK/HTTPS RESULT: 5 / 5 passed
+I (21153) SELFTEST: ==================================================
+I (21163) APP: NETWORK AND HTTPS SELF-TEST PASSED
+I (21163) APP: DNS, HTTP, SNTP and HTTPS checks all passed.
+I (21173) APP: Starting the continuous MQTT link service.
+I (21173) MQTT_LINK: Broker: mqtt://broker.emqx.io:1883
+I (21183) MQTT_LINK: MQTT client ID: esp32-ppp-8857212F1440
+I (21183) MQTT_LINK: MQTT topic prefix: esp32_ppp_cellular/8857212F1440
+I (21193) MQTT_LINK: MQTT input topic: esp32_ppp_cellular/8857212F1440/in
+I (21203) MQTT_LINK: MQTT output topic: esp32_ppp_cellular/8857212F1440/out
+I (21203) MQTT_LINK: MQTT heartbeat topic: esp32_ppp_cellular/8857212F1440/hb
+I (21213) MQTT_LINK: MQTT protocol: 3.1.1
+I (21213) MQTT_LINK: MQTT service task started
+I (21223) APP: MQTT service started.
+I (21223) MQTT_LINK: PPP is up; creating MQTT client
+I (21223) APP: MQTTX input topic: esp32_ppp_cellular/8857212F1440/in
+I (21233) MQTT_LINK: Starting MQTT client
+I (21233) APP: MQTTX output topic: esp32_ppp_cellular/8857212F1440/out
+I (21243) APP: MQTTX heartbeat topic: esp32_ppp_cellular/8857212F1440/hb
+I (21253) APP: Stage 4 service is running in the background.
+I (22033) MQTT_LINK: Connected to broker; connection count=1
+I (22033) MQTT_LINK: Subscribe requested: esp32_ppp_cellular/8857212F1440/in (QoS 1)
+I (22313) MQTT_LINK: SUBACK received; message ID=6646
+I (51243) MQTT_LINK: Heartbeat queued: msg_id=62636 count=1 payload={"uptime_s":50,"rssi_dbm":31,"heap_free":240876,"heap_min":204312,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (51253) MQTT_LINK: CSV,uptime_s,50,heap_free,239316,heap_min,204312,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,1
+I (51773) MQTT_LINK: Publish acknowledged; message ID=62636
+

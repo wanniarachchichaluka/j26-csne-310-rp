@@ -1,0 +1,64 @@
+menu "MQTT Link Configuration"
+
+    config MQTT_LINK_BROKER_URI
+        string "MQTT broker URI"
+        default "mqtt://3.110.104.186:1883"
+        help
+            Address of the AWS EMQX broker.
+            Plain TCP is used until TLS is implemented in Phase 2.
+
+    config MQTT_LINK_USERNAME
+        string "Broker username"
+        default "device-001"
+        help
+            Username configured in the EMQX broker.
+
+    config MQTT_LINK_PASSWORD
+        string "Broker password"
+        default ""
+        help
+            Password for the MQTT broker user.
+            Stored in sdkconfig. Do not commit sdkconfig to Git.
+
+    config MQTT_LINK_DEVICE_ID
+        string "Device ID (empty = derive from MAC)"
+        default ""
+        help
+            Stable device ID used as the MQTT client ID.
+            Leave empty to derive it from the ESP32 MAC address.
+
+    config MQTT_LINK_TOPIC_BASE
+        string "Topic base"
+        default "solar/v1"
+        help
+            MQTT topics use the form <base>/<device_id>/<name>.
+
+    config MQTT_LINK_KEEPALIVE_S
+        int "MQTT keepalive (seconds)"
+        range 10 600
+        default 60
+        help
+            MQTT keepalive interval in seconds.
+
+    config MQTT_LINK_USE_V5
+        bool "Use MQTT 5.0"
+        default y
+        help
+            Enable MQTT 5.0 for the MQTT Link component.
+            MQTT 5.0 must also be enabled in ESP-MQTT Configurations.
+
+    config MQTT_LINK_PERSISTENT_SESSION
+        bool "Persistent session (clean start off)"
+        default n
+        help
+            Leave disabled for Stages 5.4 and 5.5.
+            Enable during Stage 5.6.
+
+    config MQTT_LINK_SESSION_EXPIRY_S
+        int "Session expiry interval (seconds)"
+        range 0 86400
+        default 3600
+        help
+            MQTT 5.0 persistent-session expiry interval.
+
+endmenu
