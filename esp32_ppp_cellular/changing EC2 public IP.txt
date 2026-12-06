@@ -1,0 +1,31 @@
+components/mqtt_link/Kconfig:
+default "mqtt://13.232.15.74:1883"
+
+components/mqtt_link/mqtt_link.c:
+#define CONFIG_MQTT_LINK_BROKER_URI "mqtt://13.232.15.74:1883"
+
+sdkconfig
+CONFIG_MQTT_LINK_BROKER_URI="mqtt://13.232.15.74:1883"
+
+
+idf.py menuconfig
+
+
+Verifying
+
+Get-ChildItem -Recurse -File |
+    Where-Object {
+        $_.FullName -notmatch '\\(\.git|build)\\'
+    } |
+    Select-String -SimpleMatch '3.110.50.211'
+
+
+
+Select-String -Path `
+    'sdkconfig', `
+    'components\mqtt_link\Kconfig', `
+    'components\mqtt_link\mqtt_link.c' `
+    -SimpleMatch '13.232.15.74'
+
+
+

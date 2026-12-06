@@ -1,0 +1,25 @@
+# Settings Component 4 needs in the unified firmware (add to sdkconfig.defaults, then idf.py reconfigure).
+# Everything else (APN, broker, credentials) stays as it is in the Component 1+2 sdkconfig.
+
+# Two OTA slots (see partitions.csv in this folder)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Bootloader: a new image must confirm itself, otherwise the bootloader returns to the previous one
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# Signed updates (RSA-3072, secure boot v2 signature format) WITHOUT enabling hardware secure boot
+CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=y
+CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
+CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
+# Release builds only (Component 4 release station): sign during the build with the private key.
+# Development builds by other members: leave signing off and flash over USB.
+# CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
+# CONFIG_SECURE_BOOT_SIGNING_KEY="secure_boot_signing_key.pem"
+
+# Version number comes from the configuration (set per release by the Component 4 pipeline)
+CONFIG_APP_PROJECT_VER_FROM_CONFIG=y
+CONFIG_APP_PROJECT_VER="1"
+
+# Size optimisation (the 1+2 build currently uses -Og)
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y

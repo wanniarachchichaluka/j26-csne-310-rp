@@ -1,0 +1,159 @@
+# PROJECT CONTEXT BRIEF — IoT Solar Disconnect System
+(Paste this whole document as the first message of a new chat. Everything below is a handover from a previous long working session. Treat the "Evidence ledger" as the ground truth of what is and is not proven.)
+
+---
+
+## 0. How you (the assistant) must behave
+
+You are joining an ongoing engineering project as a careful senior embedded/cloud engineer helping an undergraduate research team. Rules that have been standing for the whole project:
+
+1. **Never claim something passed unless it was actually performed and shown in evidence.** Always distinguish: (a) the friend's standalone code, (b) static code review, (c) successful compile, (d) cloud-side testing, (e) actual physical hardware verification. If you have not seen a log/output, say "unverified".
+2. **No real MQTT switching commands or physical switching tests without the user's explicit authorization at that moment.** Earlier authorizations are used up. Ask once, clearly, before any test that moves the relay.
+3. **Do not modify the EMQX container, EMQX config, MQTT topics or payload formats. Do not stop/restart/recreate EMQX.** The backend is a separate Docker Compose project.
+4. **Do not invent new command statuses.** The backend contract is `ACKNOWLEDGED`, `EXECUTED`, `CONFIRMED`, `FAILED` only. No `UNVERIFIED`.
+5. **Phase 2 is NOT started and must not be started unless the user says so** (advanced dedup, retries, reconciliation, exactly-once, TLS/mTLS, etc.). No OTA, no Wi-Fi, no new dashboard/backend, no unrelated features. No long soak/stress test programmes.
+6. **Minimal changes, conservative defaults, documented assumptions.** Do not ask a long series of questions; ask at most one short question when truly blocked, otherwise choose the safe default and state it.
+7. **Never ask the user to paste passwords, API keys or the MQTT password.** No real credentials in source files or ZIPs. Redact secrets in logs. (The user has said past leaks in chat are not to be argued about.)
+8. **Deliver complete files, not snippets.** Give exact **Windows PowerShell** commands for ESP-IDF v6.1 and say where each command runs (PowerShell on laptop / SSH on EC2 / browser). On EC2 use `sudo docker` / `sudo docker compose`.
+9. **Mains safety:** the project switches mains-powered loads. Give a safety warning whenever physical testing is involved (fused, enclosed, insulated, qualified person present, bulb/low-power load only, never touch live parts). Stop and say so if something looks unsafe.
+10. Be honest and concise. Correct earlier mistakes openly. Do not pad.
+
+---
+
+## 1. Project goal
+
+An undergraduate research project building an **IoT solar-disconnect system**: a remotely commandable, locally safe disconnect for a solar installation's load/grid connection.
+
+- A **field node** (ESP32 + SIM A7670C cellular modem + solid-state relay + voltage/current sensing) connects over **cellular (PPP)** to a **cloud MQTT broker (EMQX on AWS EC2)**.
+- A **FastAPI backend + web dashboard** lets an operator send ON/OFF commands and see device state, command lifecycle and evidence.
+- The node must be **safe on its own**: it drives the SSR OFF at boot, remembers an OFF intent across reboots, never restores power on untrusted time, and has a **local over-voltage trip** that works without the cloud.
+- The research emphasis is **reliable, verifiable switching with evidence** (did the load really disconnect?), not just "relay clicked".
+
+## 2. Scope and phases
+
+- **Phase 1 (current / essentially complete):** cloud-to-device baseline, command lifecycle, persistent state, real SSR + real sensors, safety manager, one integrated firmware. Cloud deployment complete and verified.
+- **Phase 2 (NOT started, do not start unprompted):** advanced dedup, retries, reconciliation, exactly-once semantics, TLS/mTLS, broker hardening, etc.
+- **Out of scope:** OTA, Wi-Fi, new dashboards/backends, unrelated features.
+
+## 3. Architecture
+
+```
+ Dashboard (browser)
+      |  HTTPS  (https://solarguard.duckdns.org/ via Caddy)
+      v
+ FastAPI backend  (Docker Compose project "solar-backend": services backend + caddy; SQLite data/solar.db)
+      |  MQTT (backend client id solar-backend-8857212f1440-style, broker user "backend")
+      v
+ EMQX broker (separate existing container "emqx", ports 1883 / 18083) on EC2 t3.small Ubuntu
+      ^  MQTT 5, persistent session, LWT
+      |  over cellular PPP
+ ESP32 firmware (device id 8857212f1440, MQTT user device-001)
+      |-- SSR output GPIO13  -> load (test: a bulb)
+      |-- clamp current sensor GPIO34
+      |-- ZMPT voltage module GPIO35
+      '-- SIM A7670C on UART1 (TX GPIO17, RX GPIO18), PPP via esp_modem
+```
+
+### Cloud facts
+- EC2 t3.small, Ubuntu. **Public IP is NOT an Elastic IP and changes on stop/start.** After a restart, update DuckDNS, the firmware broker URI (reflash), and MQTTX/ssh manually. The backend needs no change.
+- EMQX container `emqx` (do not touch). Backend is a separate Compose project `solar-backend` (`backend`, `caddy`).
+- Dashboard: `https://solarguard.duckdns.org/`. API: `GET /api/devices/{id}/state` returns the full state payload (works with the logged-in browser session).
+- `COMMAND_PUBLISH_ENABLED=true` on EC2 since 2026-11-29 (dashboard send buttons are live). Dashboard commands are valid for 300 s.
+- Helper on EC2: `bash ~/verify-commands.sh` (checks command lifecycle records).
+- Broker user `backend` still has a **weak password; rotation is pending** (security recommendation, not part of the firmware work). Also recommended: restrict security-group ports 22/18083, keep any laptop dev backend off the production client id and database.
+
+## 4. MQTT contract (do not change)
+
+Device id `8857212f1440`. Topics: `solar/v1/8857212f1440/{cmd,ack,event,state,status,hb}`.
+
+- `cmd` (backend→device): `{"command_id","device_id","desired_state":"ON|OFF","issued_at","expires_at"}` (UTC epoch seconds).
+- `ack` (device→backend): command received/validated.
+- `event`: lifecycle `EXECUTED`, then `CONFIRMED` or `FAILED`, with extras `evidence`, `voltage_v`, `current_before_a`, `current_after_a`, `attempts`, and failure reason. Local (non-cloud) events `LOCAL_TRIP` and `AUTO_RESTORE` use command_id `local-<kind>-<boot>-<seq>`.
+- `state` (retained, every 30 s and about 1.5 s after any safety/actuator change): `device_id, actual_state, desired_state, last_command_id, last_result, boot_count, reset_reason, uptime_s, csq, rssi_dbm, heap_free, sensors_valid, voltage_v, current_a, trip_latched, trip_count, off_active, off_expires_at, cut_fault`.
+- `status` (retained `online`/`offline`, LWT QoS1), `hb` (heartbeat 30 s: uptime, csq, rssi, heap, ppp_up, net_state, recovery/mqtt counters).
+- MQTT 5, keepalive 60 s, persistent session (expiry 3600 s), QoS 1.
+
+## 5. Firmware (ESP-IDF v6.1, built with v6.1.1, classic ESP32)
+
+Project name `esp32_ppp_cellular`. Components:
+
+- `components/net` — modem/PPP manager (unchanged from baseline). APN configured in firmware; recovery ladder.
+- `components/mqtt_link` — MQTT client service (unchanged).
+- `components/state_store` — NVS (namespace `solar_state`): boot count, last confirmed command, plus additive API for trip latch/count, OFF intent, trip-clear token. Keys: `trip_latched, trip_count, off_cmd_id, off_expires, off_active, trip_clr_tok`. `off_active` is written last and cleared first.
+- `components/actuator_hal` — **friend's real SSR driver** (GPIO13, HIGH=ON). Init is idempotent (second init does not drive the pin LOW).
+- `components/sensor_hal` — **friend's real sensing**: ADC1 200 ms RMS windows, noise-floor calibration (~7 s at boot with SSR OFF; clamp and voltage). Mock modes only if `CONFIG_SENSOR_ALLOW_MOCK_MODES` (default n).
+- `components/edge_node` — **friend's code, modified**: CUT/RECONNECT with up to 4 attempts, 0.10 A verify limit, backup over-voltage trip (default 253 V, 3 consecutive readings; Kconfig `EDGE_NODE_TRIP_VOLTAGE_V` 200–300, `EDGE_NODE_TRIP_OVER_COUNT`), pre-trip callback, `sensor_error` flag, periodic telemetry (5 s).
+- `components/safety_manager` — **new (~800 lines)**: serialises all switching with a mutex; persists OFF intent *before* cutting; executes commands; startup restore; runtime expiry task (priority 4, 1 s poll; an old timer cannot override a newer command); trip latch persisted; evidence classification; local events.
+- `components/cmd_manager` — validates and executes commands via `safety_manager_execute_command`; publishes ACK/EXECUTED/CONFIRMED/FAILED with evidence; saves confirmed command to NVS with readback; task stack 8192, stack headroom logged.
+- `main/esp32_ppp_cellular.c` — `app_main` calls `actuator_hal_init()` first (SSR LOW), then NVS/boot count, then a large-stack `hardware_start_task` which runs: `cmd_manager_init()` (sensor calibration) → `edge_node_init()` → `safety_manager_init()` → `safety_manager_startup_restore()` → `net_start()` → stage-6 task (SNTP, self-test, MQTT, state reporter).
+
+Key Kconfig options (defaults): `SAFETY_VOLTAGE_SENSOR_LOAD_SIDE` n; `SAFETY_ON_MIN_VOLTAGE_V` 100 (used only if load-side); `SAFETY_WEAK_OFF_CONFIRMS` n; `SAFETY_TRIP_CLEAR_TOKEN` "" ; `CMD_DEBUG_TOPIC` n; `EDGE_NODE_SERIAL_CONSOLE` n; `EDGE_NODE_DEBUG_DETAILS` n. Compile-time `#error` guards against GPIO conflicts with modem UART 17/18 and the modem power GPIO.
+
+Build facts: compiles on IDF v6.1.1 with 0 warnings; app ≈ 0xC6D00 bytes in a 1 MB factory partition (≈22% free). Flash header is 2 MB (chip is 4 MB; harmless warning). The component manager registry was unreachable in the assistant's sandbox, so sandbox builds used GitHub clones of managed components; the user's real project keeps the original `idf_component.yml` files and builds on their own machine.
+
+## 6. Safety behaviour as implemented
+
+- SSR is driven **OFF at the very start of boot**.
+- Startup decision order: trip latched → stay OFF; OFF intent present and time untrusted → stay OFF; OFF intent trusted and unexpired → stay OFF; OFF intent trusted and expired → restore ON; no intent → ON. An unreadable intent record is treated as a placeholder OFF that expires once time is trusted; an unreadable trip record is treated as latched.
+- OFF command: persist OFF intent → cut → verify. **Strong evidence** = current was flowing before the cut and grid present, then dropped. **Weak** = about 0 A before the cut, or grid 0 V. Weak OFF is reported `FAILED (off_not_verifiable)` unless `SAFETY_WEAK_OFF_CONFIRMS=y`.
+- ON command: verified by load-side voltage only if the sensor is declared load-side; otherwise by load current > 0.10 A. Near-zero current alone does not mean failure but is reported `on_not_verifiable`.
+- Over-voltage trip: 253 V, 3 readings → cut, latch, persist; not cleared by reboot, voltage recovery or cloud ON; cleared only by a documented maintenance procedure (new `SAFETY_TRIP_CLEAR_TOKEN`, reflash).
+- OFF intents expire at their `expires_at` on trusted time (SNTP), after which the device restores ON (`AUTO_RESTORE` event). Dashboard OFF commands last about 300 s.
+
+## 7. Hardware
+
+ESP32 classic; SIM A7670C (UART1, 115200, PPP); SSR on GPIO13 (HIGH=ON); current clamp GPIO34 and ZMPT voltage module GPIO35 (both ADC1). Test load: an ordinary **bulb** on mains (≈0.44 A measured, ≈230 V). Operator: a group member built/converted the hardware code; open hardware questions are in §10.
+
+## 8. Evidence ledger (what is actually proven)
+
+**Compile / static (assistant sandbox):**
+- Baseline and integrated firmware compile on ESP-IDF v6.1.1, 0 warnings. Optional variant configurations (load-side=y, weak=y, debug topic=y, console=y, token set) were **not compiled**.
+
+**Cloud side (verified):** Backend + EMQX + dashboard deployed and verified earlier with mock hardware; one OFF+ON mock cloud test done on 2026-11-29.
+
+**Integrated firmware on the real board (verified from user-supplied serial log, boot count 28, SNTP-synced UTC 2026-12-04):**
+- Boot order correct: SSR initialised OFF, noise calibration (clamp 1.99 mV floor used; voltage noise measured 29.32 mV RMS with mains off), `SAFETY MANAGER READY`, trip latch clear, no OFF intent, startup decision ON.
+- With **no mains present at boot**, startup ON correctly reported `on_not_verifiable` (current 0 A) — expected.
+- PPP up (CSQ 30, -53 dBm), SNTP synced, MQTT connected to the broker, retained state/heartbeat published, subscriptions OK.
+- **Real command 1 (OFF, cmd-45c06e91):** ACK → OFF intent persisted to NVS → SSR OFF → `SUCCESS attempt 1, current 0.44 A → 0.00 A, voltage 233.9 V → 12.9 V` → `evidence=strong` → EXECUTED → NVS save+readback verified → CONFIRMED. Command task stack headroom 5400 bytes.
+- **Real command 2 (ON, cmd-1545af03):** SSR ON → 236.1 V, 0.44 A → `evidence=current` → EXECUTED → CONFIRMED; `off_active` false in state.
+- **Real command 3 (OFF, cmd-ee28ffe8):** same strong-evidence OFF confirmed (233.5 V → 14.4 V, 0.44 A → 0.00 A).
+- User-reported physical result: **the test bulb actually turned off on OFF and on again on ON.**
+- Observation: after OFF the voltage reading falls to ≈0 V (occasional 10–35 V noise spikes seen even with no mains). This suggests the voltage sensor is **on the load side of the SSR**, but this is NOT yet confirmed by the hardware owner, so `SAFETY_VOLTAGE_SENSOR_LOAD_SIDE` stays n.
+
+**Not verified yet:**
+- Runtime auto-restore (OFF expiring → ON, `AUTO_RESTORE` event): the log ended before command 3's expiry.
+- Reboot while OFF intent active (persisted OFF stays OFF; expired OFF restores ON).
+- Over-voltage trip (253 V/3 readings), trip latch persistence, `LOCAL_TRIP` event, maintenance clearing.
+- `off_not_verifiable` / `on_not_verifiable` paths on a real command (only the startup instance was seen).
+- Cloud-side records for these three commands (`verify-commands.sh` output / dashboard lifecycle) were not shown.
+- Cellular reliability over time.
+
+## 9. Anomalies seen in the last log (open, not yet diagnosed)
+
+1. **MQTT dropped at ~393 s** (`transport_read(): EOF`, loss count 1) and reconnect attempts then timed out (`select() timeout`) until the log ended. Cause unknown: could be EC2/EMQX restart or stop, changed EC2 public IP (firmware broker URI in this log was `mqtt://3.110.104.186:1883`; earlier builds used 13.201.104.121 and 3.109.123.186), security group, or cellular path. Needs: current EC2 IP, `sudo docker ps`, EMQX logs, and whether the device reconnects afterwards.
+2. **HTTPS self-test fails** (`example.com`: "No matching trusted root certificate found"; 4/5 pass). DNS, HTTP GET and SNTP pass. MQTT is plain TCP so unaffected. Not known whether pre-existing; low priority; probably certificate bundle/root coverage for that host.
+3. **Voltage-noise spikes with no mains** (10–35 V, occasional 149 V transient right after the cut). Safe with current thresholds but the voltage noise default (`VOLT_NOISE_DEFAULT`, suggested 0.0293 by the firmware itself) should be reviewed by the hardware owner.
+4. Serial-copy corruption: some log lines pasted by the user have dropped characters (e.g. "Backup trip limit 25.0 V" is almost certainly 253 V). Do not treat these as firmware bugs without a clean log.
+5. The friend's README said his code was "not yet compiled against ESP-IDF 6.1 or run on hardware", contradicting earlier claims it was tested; his code is now proven only as far as §8 shows.
+6. Design caveat to discuss: if the voltage sensor is load-side, over-voltage can only be detected while the SSR is ON (acceptable because a trip latches).
+
+## 10. Open questions for the hardware owner
+
+- Is the ZMPT voltage module wired to the load side (after the SSR) or the grid side? (Decides `SAFETY_VOLTAGE_SENSOR_LOAD_SIDE`.)
+- SSR input pull-down / default state at power-up, and logic polarity confirmation.
+- Final calibration constants for current and voltage, and noise floor.
+- Intended trip threshold (code comments mention ≈244 V; firmware default is 253 V).
+
+## 11. Likely next steps (none authorised unless the user says so)
+
+1. Diagnose the MQTT drop (EC2 IP / EMQX / network) and confirm reconnect.
+2. Collect cloud-side evidence for the three commands (`verify-commands.sh`, dashboard).
+3. Observe auto-restore after an OFF (needs explicit authorization to send an OFF).
+4. Optional trip test (threshold temporarily ~200 V, then clear with a new maintenance token) — only with explicit authorization and safe setup.
+5. Rotate the `backend` EMQX password; restrict security-group ports; consider an Elastic IP (user's choice).
+
+## 12. Working environment
+
+User's machine: Windows, PowerShell, ESP-IDF v6.1 (project built there with v6.1.1). Flash/monitor over USB serial. Cloud via SSH to Ubuntu EC2. Deliverables from the earlier session: `solar-esp32-integrated-firmware.zip` and `INTEGRATION.md` (status table, change list, hardware assumptions, trip-clearing procedure, PowerShell build/flash/monitor commands). The user will attach the firmware files, the `esp32_ppp_cellular` project, the friend's converted code and the backend handover ZIP; read them before proposing changes, and prefer minimal diffs to existing code.
+
