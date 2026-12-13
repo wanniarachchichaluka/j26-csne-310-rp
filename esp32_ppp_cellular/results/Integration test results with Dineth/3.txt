@@ -1,0 +1,861 @@
+APP: ==============================================
+I (541) STATE_STORE: Initialising NVS.
+I (591) STATE_STORE: NVS initialised.
+I (591) STATE_STORE: Namespace: solar_state
+I (591) STATE_STORE: Boot count: 108
+I (591) APP: Persistent boot count: 108
+I (591) CMD_MANAGER: Initialising command manager (physical SSR and sensors).
+I (601) SENSOR_HAL: SSR is OFF. Measuring clamp noise floor...
+I (801) main_task: Returned from app_main()
+I (3751) SENSOR_HAL: Clamp noise: average 47.96 mV, SD 0.70 mV, floor used 49.37                        mV RMS
+W (3751) SENSOR_HAL: Clamp noise is high. Is current flowing through the clamp?
+I (3751) SENSOR_HAL: Measuring voltage noise (only valid if mains to ZMPT is OFF                       )...
+I (6911) SENSOR_HAL: Voltage noise: 45.79 mV RMS (measured, mains off). Put 0.04                       58 in VOLT_NOISE_DEFAULT
+I (6911) SENSOR_HAL: Real sensors ady: votage GPIO35, amp GPIO34.
+I (6911) CMD_MANAGER: Physicl actuator andsenso a ready.
+I (6911)CMD_MANAGER:NVS confirmation persistene enabled.
+I (6921) CMDMANAGER: Mock bu topic option: DIBLED
+I (6921) EDGEOD Edg node startedBackup trip lmit 2530 V (3 readins in a row).
+I (6931) SAFETY: =====================================
+I (6941) SAFE: FETY MANAGEREADY
+I (6941) SAFETY: Trip latchclear (trips o far: 0)
+I (641) SAFETY:ersisted OFF ient: none
+W (6951)AFETY: ON verificatin: voltage sensor NOT declred load-side ONs confirme                       dnl by load current >0.10 A.
+I (61) SAFETY: OFwith weak evince is eported FAIL (off_not_veriiable).
+I 6971) SAFET =========================================
+I (971) SAFETY: ========================================
+I 691) SAFET: STATUP DEISON (SSR outt is currentlyFF)
+I (6981) ACTUATOR_L: SSR set to: ON
+I (692) CMD_MANAGER Command processing task started.
+I (7341) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.270 A, load=ON
+I (7761) EDGE_NODE: Reconnect executed. Voltage 0.0 V, current 0.20 A
+W (7761) SAFETY: SSR switched ON (startup: no OFF intent and no tri). Voltage 0.                       0 V current 0.4  Verification: confirmed current).
+I (7761)AFTY: ========================================
+I (7771) AP Physical SSR, sensors and sfety manager nitiaise
+I (7771) OTA: Running image: version=1.0.1 st=a_0 stte=2
+I (7781) NE: ===========================================
+I (778 NET: hase 1 / Stage 3: PPP over UART
+I (791) NET: APN: "PPAP.MNC02.MCC413.GPR"
+I (7791) NET:=============================================
+I (7801) uart: queue free spaces: 30
+I (7801) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (780) A: Networ manar started.
+I (7811) APP:tage 6 setup sk creaed.
+I (781) NET: nnect attempt (rung , faile cycles 0)
+I (7811NET: State: INIT ->OD_CHECK
+I (7821) APP: aitingfor P IPcquisition...
+I (7831) NET: AT sync OK on attempt 1 (9 ms)
+I (7861) NET: AT> AT+CFUN=1 | ESP_OK | AT+CFUN=1
+I (7871) NET: SIM ready
+I (7881) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | AT+CGD                       CONT=1,"IP","PPWAP.MNC002.MCC413.GPRS"
+I (7881) NET: Stat: MODE_CHECK -> REGIERING
+I (7911) NET: Registration: CEREG=1 CREG=1 (1=home, 5=roaming)
+I (7921) NET: Signal: CSQ=18 BER=99
+I (7931) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (7931) NET: State: REGISTERING -> DIALING
+I (7931) NET: Entering PPP dta de...
+I (8011) esp-netif_lwip-ppp: ppp: Connected
+I (8021) NET: PPP up: IP 100.86.89.161  GW 10.64.64.64  mask 255.255.255.255
+I (8021) esp-netif_lwip-ppp: ppp: Connected
+I (8021) NET: DNS main:  202.69205.2
+I (8021) NET DNS ackup:0269.205.1
+I (8031)APP PPP is UP.
+I (8031) APPRunning the istng network ad HTPS self-test.
+I 8031) SELFST: =============================================
+I (8041) ELFTEST:STAGE3.5 + 6:NETWOR AND TPS TESTS
+I (8041) SELFTES Transort: lwIP sockets / esp_httclient over PPP
+I (8051) SLFTEST: SV coumns floeach test'sog entry
+I (851) SFTEST: =============================================
+I (8041) NET: NET UP via rung 1 after 2 ms
+I (8061)ET: Stae: DIALING ->UP
+I (8131) SELFTEST: [PASS] DNS www.google.com -> 142.251.153.119 (69 ms)
+I (8131) SELFTEST: CSV,dns,www.google.com,PASS,69,142.251.153.119
+I (8231) SELFTEST: [PASS] DNS example.com -> 104.20.23.154 (102 ms)
+I (8231) SELFTEST: CSV,dns,example.com,PASS,102,104.20.23.154
+I (9471) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=0 ms first-byte                       =1062 ms
+I (9471) SELFTEST: CSV,http,www.google.com,PASS,200,0,62
+I (12361) EDGE_NODE: Telemetry: Vrms=10.5 V, Irms=0.000 A, load=ON
+I (13831) SELFTEST: [PASS] SNTP clock synchronised: 2026-12-13 05:05:25 UTC
+I (13831) SELFTEST: CSV,sntp,PASS,1797138325
+I (13831) SETEST: Application time trust established.
+I (17371) esp-x509-crt-bundle: Certificate validated
+I (17381) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (18891) SELFTEST: HTTPS response status: 200
+I (18891) SELFTEST: HTTPS content length: -1
+I (18891) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=5056                        ms
+I (18891)ELFTES HTTPS total ncludes DNS/TCP/TS/HTTP; it s not LS-handhake-oly ti                       ming.
+I (901) SELFTET: ap byes: bere12828 after211404 minimumefore=205044 nimum-after=                       16824
+I (18911) SELFTEST: =========================================811404,20504165824
+I (18921) SELFTEST: NETWORK/HTTPS REULT: / 5 ssed
+I (121SELFTEST: ==============================================
+I (181)APP: NETWOR AND HTTPS SELF-TEST PASSED
+I (1931) APP: DNS HT, SNTP and TPS ceckpassed.
+I (18941) APP: tartingthe continuou MQTT link sevice.
+I (189) MQTT_INK: Broker: qtt://solarguard.duckdns.org:1883
+I (18951) MQTT_LIK: MQTT serna: dvice-001
+I (18951)MQTT_INK: MQ cent I: 885212440
+I (18951) MQTTLINK: MQTT topic refix: solar/1/8857212f144
+I (1861) MQTT_LINK: MQTT put toic: solar/v1/8857212f1440/in
+I (18961) TT_LINK MQTT output topic: solar//88572121440/out
+I (18971) MQTTINK: MQTT hearbeat topic: sola/v1/857212f40/hb
+I (181) MQTT_LINK: MQTT stus toic: solar/v1/857212f1440/status
+I (18981) QTT_LNK: MQ keepalive: 60 sconds
+I (181) MQTT_LINK: MQTTrotocol: 5.0
+I (18991) MQTT_LIN MQTT sesion: rsistet, expi=3600 econds
+I (18991) AP: MQT service started.
+I (191)MD_MANAGER:ommand topic: lar/v1/8857211440/cmd
+I 19001) MD_NAGER: ACK blsh topic: sar//8857212f1440/ack
+I (1011) CMD_MANAER Eventpubli tpic: solar//88572f1440/event
+I (011) CMD_MAGE Command sucription regisered:olar/v8857212f1440/d
+I (19021) APP: Comanand debug QTT subscriptonsregistered.
+I (19021) A: Retaied state topi: solar/v1/8857212f1440/ste
+I (9031)PP: Stae 6.7 sate repoter tak creed.
+I (19031APP: Dvice ID: 8857212f1440
+I (19041) P: Toc refix:solar/v1857212f1440
+I (19041) APP: MQ input topic:olar/v1/8857212f1440/in
+I 19041) APP: MQ output topic: solav18857212f144out
+I (19051)APP: MQTT heartbeat tic: solar/v18857212f1440/
+I (1901) AP: MQTTretained sttus tic: solar/v1/87212f1440/stas
+I (19061) AP: MQTT raine stateopc: solar/v18572f1440/state
+I 19061) APP: MQT Last Will: rtained'ofline', Qo 1;onnected stus: retained 'nlin                       e', QoS 1
+I (071) APP: =======================================
+I (19081) APP: INTEGRATED FIRMWARE READY
+I (19001) MQTT_LINK: MQTT service task started
+I (19081) APP: Physical SR and voltage/currnt sensos areacve.
+I (19091) AP Sfety manage persisted OFFntent, trip lch,
+I (19091)APP: runtimeexpiry on truted time, locaov-voltage tip.
+I (19101)PP: Existing TT/command behavior remains enable
+I (19111) APP: ========================================
+I (9081)QTT_LINK: PPPs up; creating MQTT client
+I (19121) MQTT_LINK: Starting MQ client
+I (19081) APP: Stage 6.7 retained state reporterstaed.
+I (19671) MQTT_LINK: Connected to broker; connection count=1
+I (19671) MQTT_LINK: Retained status publish queued: solar/v1/8857212f1440/statu                       s=online, msg_id=43765
+I (19681) MQTT_LINK: Subscribe requesed: sar//8857212f14/i(QoS 1)
+I (19681) MQTT_LINK: Extra subrie requsted:olar/v1/8857211440/cmd (QoS)
+I (19871) MQTT_LINK: Publish acknowledged; message ID=43765
+I (19971) MQTT_LINK: SUBACK received; message ID=458
+I (19971) MQTT_LINK: SUBACK received; message ID=55385
+I (20121) APP: State report trigger: MQTT connection/reconnection
+I (20121) APP: ==============================================
+I (20121) APP: PLISHING REAINED DEVICE TAT
+I (20121)PP: Topic : solar/v1/8857212f1440/state
+I (201) APP: State: {evice_d":"8857212f1440","actual_state":"ON","desired_state"                       :null,"last_command_id":null,"last_result":"NONE","boot_coun":108,"reset_as":"PO                       WERON_SET,"uptime_s"9,"csq":18,"ri_dbm":77,"heap_fre":197944,sensors_valid:true,                       "vltage_v":0."current_a":0.00,"tipatched":false,"tri_count":0,"off_activ":fals"o                       f_expies_at0,"cut_fault":lse,"fw":"1.0","ota":"idle","ota_pct":0
+I (20161) PP:QoS   : 1
+I (20161) APPRetain true
+I (20171) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg                       _id=5025
+I (20171) APP: etained statepubsh queued;message ID=50252
+I 0171) APP: =====================================
+I (20181)APP: Stage 6. statereort queued.
+I (20311) MQTT_LINK: Publish acknowledged; message ID=50252
+I (22391) EDGE_NODE: Telemetry: Vrms=22.9 V, Irms=0.000 A, load=ON
+I (27391) EDGE_NODE: Telemetry: Vrms=20.0 V, Irms=0.000 A, load=ON
+I (32441) EDGE_NODE: Telemetry: Vrms=24.1 V, Irms=0.000 A, load=ON
+I (37491) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (42541) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (47591) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (49121) MQTT_LINK: Heartbeat queued: msg_id=6406 count=1 payload={"uptime_s":4                       8,"csq":18,"rssi_dbm":-77,"heap_free":197260,"heap_min":16824,"p_up":true,"nesta                       te""UP","net_recovery_count":0,mqtt_conect_cunt":"mqtt_loss_cout":0}
+I (413 MQTT_LINK: C,uptim_s,48,heap_free,195316,heapmin,165824,ppp_u,1,ne_stateP                       ,covery_count,0,mq_connected,1,tt_connect_cout,1,mt_loss_count,0heartbeat_cout,1
+I (49241) MQTT_LINK: Publish acknowledged; message ID=6406
+I (50181) APP: State report trigger: 30-second interval
+I (50181) APP: ==============================================
+I (50181) APP: PUBLISHING RETAINED DICE STTE
+I (5181) APP: Toic : slar/v1/857212440/state
+I (50181 APP: Stae : {"device_d":"857212f440","actual_ste"ON","desirestate":null                       ,ast_command_idnull,"st_resu":"NONE,"boot_count":18,"rest_rean"POWERON_RES","upt                       me_s":49,"csq":18,"rssi_dbm":-77,"hap_free"19713,"senss_valid":truevolge_v":0.0,                       "rrt_a":0.321,rip_latched":flse,"ip_count":0,"of_tive":falseoff_expres_at","cut_                       fault":lse,"fw":"1.0.1","ota":"idle,"ota_pct":0}
+I (211) AP: QoS  : 1
+I (5021) APP: Retain: rue
+I (50221) MQTT_LINK: Publish queued: topic=solar1/887212f10/state qos=1sg_id=113                       2
+I (0231APP: Reained state pblish queued;message ID=1132
+I 021) APP: ========================================
+I (5024) APP:tage 6.7stateepo queued.
+I (50361) MQTT_LINK: Publish acknowledged; message ID=11132
+I (52641) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.157 A, load=ON
+I (57691) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (62691) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (67741) EDGE_NODE: Telemetry: Vrms=15.0 V, Irms=0.000 A, load=ON
+I (72741) EDGE_NODE: Telemetry: Vrms=21.1 V, Irms=0.000 A, load=ON
+I (77741) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (79141) MQTT_LINK: Heartbeat queued: msg_id=16965 count=2 payload={"uptime_s":                       78,"csq":18,"rssi_dbm":-77,"heap_free":196924,"heap_min":165824,"ppp_up":true,"n                       et_state":"UP","net_recovery_count":0,"mqtt_connect_cou":1,"mqtt_lossount":0}
+I (79151)QTLINK: CSV,uime_s,78,heap_ree,195100,he_min,16824,ppp_up,1,et_stat,UP,                       revery_cout,0,mt_conneced,1,mtt_connect_count,1,mqtt_loss_cout,0eartbeat_cot,2
+I (79341) MQTT_LINK: Publish acknowledged; message ID=16965
+I (80241) APP: State report trigger: 30-second interval
+I (80241) APP: ==============================================
+I (80241) APP: PUBLISHNG RETAINED DEVICE STATE
+I 80241AP: Topi : sor/v1/8857212f10/stat
+I (8021) APP State : {"deice_i":"8857212f140","acual_state":"O","esired_stat:nl,                       "last_comnd_id":null,"lt_result":"NONE","bot_count":108,"reset_reason"PWERO_RESE                       T","uptie_s":79,"csq"8,"si_db":-77,eap_free":1964,"senrs_valid":true"voltage_v":                       0."crent_a":0.000"trip_latch":fale,"ip_count":0of_active":fae,"off_expirest":0,"                       cut_fau":false,"fw":"1.0.1","ota":"dle","ta_pct":0}
+I (802) APP: QoS   : 1
+I (80281)PPRetain: tru
+I (80281) MQTT_LINK: Publish queued: topic=solar/v8857212f1440/ste qos=1 msg_id=                       47721
+I (8291) APP: Retained state publis queued; messag ID=4721
+I (291) APP: =======================================
+I (80301)APP: Stage .7tate reportueued.
+I (80401) MQTT_LINK: Publish acknowledged; message ID=47721
+I (82791) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.236 A, load=ON
+I (87791) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (92791) EDGE_NODE: Telemetry: Vrms=13.5 V, Irms=0.000 A, load=ON
+I (97791) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.241 A, load=ON
+I (102841) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (107841) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (109161) MQTT_LINK: Heartbeat queued: msg_id=35668 count=3 payload={"uptime_s"                       :108,"csq":18,"rssi_dbm":-77,"heap_free":196500,"heap_min":16824,"ppp_up":true,"                       net_stat":"","net_recory_count:0,"mt_connect_count":1,"mqtt_loss_count":0}
+I (109171) MQTT_LINK: CSV,uptime_s,108,heap_free,194680,heap_min,165824,ppp_up,1                       ,net_state,UP,recovery_count,0,mqttconcted,1,mqtconnectcount,1qtt_loss_coun0,hea                       rtbeat_count,3
+I (109271) MQTT_LINK: Publish acknowledged; message ID=35668
+I (110301) APP: State report trigger: 30-second interval
+I (110301) APP: ==============================================
+I (110301) APP: PUBLISNG RETAINEDEVE STATE
+I (110301) APP: pic : solar/v1/885712f1440/state
+I (110301) AP: State: {"devie_id""88572f140","atual_tat:"ON""desir_state":null,a                       st_comand_id":nulllast_result":"NE","boot_cout":8,"reset_reon:"POWEON_RESET","pt                       ime_s":109,"cs":18,"ssi_d":77,"heap_fre":6500,"senso_vid":true,"vtage_v"0.0,"cue                       nt_a":0.000,"tri_latche:falsetrip_count":0,"of_actve":fae,off_exires_t":0,"cu_fa                       ultfalse,"fw":"1.0.1",ota":"idle","ota_pct"}
+I (10331) APP: QoS   :
+I (11341) APP: Retain: tue
+I (110341) MQTT_LINK: Publish queued: topic=solarv1/8857212f140/state qos=1 msg_                       id=39028
+I (135) APP:Retaid state publisqueued; messag ID=39028
+I (11031) P: ========================================
+I (10361) APP: Stage 6.7 state report qeued.
+I (110481) MQTT_LINK: Publish acknowledged; message ID=39028
+I (112841) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (117891) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (122891) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (127941) EDGE_NODE: Telemetry: Vrms=16.4 V, Irms=0.000 A, load=ON
+I (132941) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (137941) EDGE_NODE: Telemetry: Vrms=16.5 V, Irms=0.000 A, load=ON
+I (139181) MQTT_LINK: Heartbeat queued: msg_id=35887 count=4 payload={"uptime_s"                       :138,"csq":18,"rssi_dbm":-77,"heap_free":196288,"hep_n":165824,"ppp_up":tue,"net                       _state:"UP","net_revery_count":0,qt_connect_cot":1,"tt_loss_count0}
+I (13191) QTT_LINK CSV,ptime_13,heap_ree,14468,heap_min,5824,ppp_up,1et_stateUP,                       recery_cont,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_                       count,4
+I (139401) MQTT_LINK: Publish acknowledged; message ID=35887
+I (140361) APP: State report trigger: 30-second interval
+I (140361) APP: ==============================================
+I (140361) APP: PUBLISHG RETAINED DICE STATE
+I (140361 AP: Topc : sar1/8857212f10/state
+I (140361)APP: State : {"device_id":"57212f1440","aual_state":"O,"desired_stat:n                       ull,last_coand_id":null,"last_result":"NONE","boot_cunt":108,"reset_rean":"POERO                       N_RESET","uptime_s:139,"cs":18,rssi_dm"-77,"heap_fe":96500,"sensors_vaid":true"v                       olte_v":0.0,"curent_a":0000,"tip_lahed":fale,"tricot":0,"off_ative":false,"o_exp                       ires_at":"cut_falt":false,"f":"0.1","ota":dl,"ota_pct":0}
+I (4040) APP: QoS   : 1
+I 140401) P: Retain: tr
+I (140401) MQTT_LINK: Publish queued: topic=solar/v1/885722f1440/state qos=1 msg                       _id=3075
+I (140411) APP: Rained tate publish ueued; mesage ID=30757
+I (0411) APP: =====================================
+I (140421)APP: Sge6.7 state rorqueued.
+I (140531) MQTT_LINK: Publish acknowledged; message ID=30757
+I (142951) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (147951) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.187 A, load=ON
+I (152951) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (158001) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (163051) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (168051) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (169201) MQTT_LINK: Heartbeat queued: msg_id=16596 count=5 payload={"uptime_s"                       :168,"csq":18,"rssi_dbm":-77,"heap_free":196384,"heap_min":16824,"p_up":tre,"net                       _state":"UP",net_recovery_oun:0,"mqtt_coeccount","mqtt_lossou":0}
+I (1611)MQTT_LINK: CSV,upime_s,1,heap_free,194568,hap_mn,16524,ppp_up,1,nt_state                       ,P,recovery_unt,0,mqtt_connecte,1,mqtt_connect_count,mqtt_lss_count,0,heartbeat_                       ount,5
+I (169301) MQTT_LINK: Publish acknowledged; message ID=16596
+I (170421) APP: State report trigger: 30-second interval
+I (170421) APP: ==============================================
+I (170421) APP: PUBLHING RETAIND DEVICE STATE
+I 70421) APP: Toc : solar/v1/87212f140/stat
+I (170421) AP: Ste : {"device_i":"887212f1440","actual_state":"","desired_state"                       :null,"las_coand_id":nul"last_result":NONE",boot_count":18,"resetreason":"PWERON                       _REST","uptime_s":169,sq":18,"rssi_dbm":-77,heap_fee":196500,"snsors_valid":ue,o                       ltage_v":0,"rren_a":0.000,"trip_lached":fale,"trip_count:0,"o_active":false"off_                       expres_a:0,"cut_fault"false,"fw":"1.1","ot":"idle","otapct":0}
+I (10461) AP: QoS  : 1
+I (17041) AP Rein: true
+I (170461) MQTT_LINK: Publish queued: topic=solr/v1/8722f1440state qos=1msg_id=4                       8709
+I (170471) AP Rained stateublish queued; essage ID=48709
+I (70471)APP: ===================================
+I (170481)APP: Stage 6. statereport queued
+I (170611) MQTT_LINK: Publish acknowledged; message ID=48709
+I (173051) EDGE_NODE: Telemetry: Vrms=11.1 V, Irms=0.000 A, load=ON
+I (178101) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.128 A, load=ON
+I (183151) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (188151) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (193201) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (198201) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (199221) MQTT_LINK: Heartbeat queued: msg_id=2816 count=6 payload={"uptime_s":                       198,"csq":18,"rssi_dbm":-77,"heap_free":196500,"heamin":165824pp_up":true,"t_sta                       t:"UP","net_revery_count":0,mqtt_connect_oun:1,"ttloss_ount":0}
+I (1231) MQTT_LINK: CSuptime_,198,heap_fre,194680,heap_min,16584,ppp_p,1,net_sta                       teUP,recovery_cunt,0,mqtt_connecte,1,mqtt_conneccount,1,mqtt_ss_count,0,heabeat_                       count,6
+I (199461) MQTT_LINK: Publish acknowledged; message ID=2816
+I (200481) APP: State report trigger: 30-second interval
+I (200481) APP: ==============================================
+I (200481) APP: PUBLIHING REINED DEVICE STE
+I (200481)PP: Topic : sar/v1/57212f1440/stte
+I (20481) PP State : {"evice_id":"885212f1440","actual_sate":"ON","desird_stae":                       nul"last_commandid":null,last_su":"NONE","bot_cout":108,"reset_reason"POWERON_RE                       SET","uime_s":199,"cq":18,"rsi_dbm":-77,"heap_fre":196500,"sesors_valid":tue,olt                       age_v":0,"rrent_a":0.0,"tri_latched:false,"rip_count":"off_active":als"off_expir                       eat:0,"cu_faultfalse,"fw":"1.0.1""ota":"ide","otpc:0}
+I (2021) APP: QoS   : 1
+I (200521) APP: Retain: true
+I (200521) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qo1 msg_                       id=3880
+I (200531) AP: Retaied stte pubish queued; mssa ID=38801
+I (200531) AP ==========================================
+I (200541) APP: Stag6.7statereportueed.
+I (200681) MQTT_LINK: Publish acknowledged; message ID=38801
+I (203251) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (208251) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (213251) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (218251) EDGE_NODE: Telemetry: Vrms=16.5 V, Irms=0.000 A, load=ON
+I (223301) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (228301) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (229241) MQTT_LINK: Heartbeat queued: msg_id=63286 count=7 payload={"uptime_s"                       :228,"csq":18,"rssi_dbm":-77,"heap_free":196712,"hep_min":16524,ppp_u":truenesta                       te":"UP"net_recoery_cot":0,"mqtt_coectount:1,"mqt_loss_cont":0
+I (29251) MQTT_LI: CSV,utime_s,228,hep_free,194888,heap_min,165824ppp_u,1,netsta                       te,UP,recoery_cont,0,qtt_conneted,1mqtt_conect_count,1,mqtt_los_count,0,heartbat                       _cont,7
+I (229431) MQTT_LINK: Publish acknowledged; message ID=63286
+I (230541) APP: State report trigger: 30-second interval
+I (230541) APP: ==============================================
+I (230541) APP: PUBLISHINGRETAIND DEVICESTATE
+I 230541) AP Topic : solav1/88512f1440/state
+I (230541) A: ate : {"deve_id":8857212f1440","actual_state":"ON","desired_state"                       :null,"last_command_id":null,"last_result":"NONE","boot_count":108,"retreason":"                       PORON_RESET","upime_s230,"csq":18,"ssibm":-77,"he_fe":196500,"seors_valid":true,                       voltage_v":0.0cuent_a":0.00"trip_latched"ale,"trip_count":0,"ff_active":fse,"off                       _expire_at":0,"cut_fult:false,"fw"1.0.1","ota":idle,"a_pct"}
+I (230581) APP: QoS   : 1
+I (230581) APP:Retin: true
+I (230581) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos1 msg                       id=45464
+I (230591AP Retained ste ublish queu; message ID=464
+I (230591 APP: ==========================================
+I (230601 APP: ag6.7 state rort queued.
+I (230721) MQTT_LINK: Publish acknowledged; message ID=45464
+I (233311) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (236431) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=460 payload                       ={"type":"OTA","command_id":"ota-f8761af2","device_id":"8857212f1440","issued_at                       ":1797138547,"expires_at":1797139447,"version":"v65","size":856064,"sha256":"c3e                       ab4ed367d7828b7028e82c3e628771acb8ab8f6c636bea23b3ecf44",url":"tps//solargua.duc                       kdns.org/o/dl/ota-f87612/imag?e=1797142147s=63ac8db47afeff660699fdf1c216","niest                       _url":"hps://soarguarduckdns.org/otdl/ota-f8761afmanifest?e=17142147&s=df0c87681                       aa7d9d446f2f6de37504e"}
+I (236471) APP: ========================================
+I (236471) AP: MQTT MESSAG RECEID Y ESP32
+I (23648 APP: eceive pic : solar/v1/8857212f1440md
+I (236481) APP: Paload ength:46 bytes
+I (6481) APP: Received data : {"type"OTA","commanid":"ot-f8761af2","evice_id":"8                       857212f144","issue_at":17971347"expirs_at"79713947,"versn":"v65","size":8564,"sh                       a256":"c3eab4e67d7828b7028e8c3e628771accbabba8f46c36bea23b523ef44","rl":"https:/                       /laruard.duckdnorg/otdl/otaf8761afimage?e=17971147&s=63ac8d1bafe2bff660699afdf1c                       216","manifes_url":"https:/solrguard.ducdnsrg/ot/dl/otf8761af2/manist?e=17714214                       7&s=dfc876d81aa7d9d446f2f6de37504}
+I (236521) P:=========================================
+I (236531) OTA: ==============================================
+I (236531) OTA: OTA COMMAND VALIDATED
+I (2331) TA:omnd ID : ot-f81af2
+I (2341) OTA: Versn    : v65 (running:.0.1)
+I (2361) OTA: Size      : 856064 tes
+I (236551)OTA: SHA256    : c3ea4ed367d728b702e82c3628771accb8aba8fc636bea23b523e                       I (36551 OTA: nning    : ot_0
+I 36561) OTA: Tget    : ota_1
+I (236561) O: ========================================
+I (236571) MQTT_LINK: Publish queued: topic=solar/v8857212f1440/ack qos=1 sg_id=                       1206
+I (26571)OTA: A queued | id=a-761af2 | sttus=ACKNOWLGED | msid=1206
+I (236801) MQTT_LINK: Publish acknowledged; message ID=1206
+I (238331) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (242041) OTA: Manifest: 521 bytes, SHA-256 caa2ff071b89b5ede0067bb754fe638ab94                       ce52b2f9f7b41541e6c5ee8957930
+I (242631) APP: State report trigger: firmware update phase change
+I (242631) APP: ==============================================
+I (242631) APP: PUBLISHING RETANEDEVICESTATE
+I (242641) APP: Topic : solar/v1/8857212f1440/state
+I (242641) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired                       _state":nu,"last_command_id":null,"las_result":"NONE","boot_count":108,"rset_rea                       son":"OWEN_RESET","uim_s":24,"csq18,"rssi_dbm":-77,"heap_free":139164,"sensors_v                       alid":true,olge_v":.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off                       _active":ls,"offexpires_at":0"cut_fault":false,"fw":"1.0.1","ota":"downloadig","                       ota_pct":0
+I (242671) APP: QoS  : 1
+I (242671) APP: Retain: true
+I (242691) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 ms                       g_id=15134
+I (242691) APP: Retained state publish quuedmessage ID5134
+I 42691)PP: =============================================
+I (242701) APP: Stage.7state report queued.
+I (242921) MQTT_LINK: Publish acknowledged; message ID=15134
+I (243381) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (247301) uart_terminal: HW FIFO Overflow
+W (247371) uart_terminal: HW FIFO Overflow
+W (247441) uart_terminal: HW FIFO Overflow
+W (247511) uart_terminal: HW FIFO Overflow
+W (247591) uart_terminal: HW FIFO Overflow
+W (247671) uart_terminal: HW FIFO Overflow
+W (247751) uart_terminal: HW FIFO Overflow
+I (248231) OTA: Downloading 856064 bytes into ota_1 ...
+I (248421) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (249921) OTA: Download 0% (4096 / 856064 bytes)
+I (253421) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (253551) uart_terminal: HW FIFO Overflow
+W (257091) uart_terminal: HW FIFO Overflow
+I (258471) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (259301) MQTT_LINK: Heartbeat queued: msg_id=41761 count=8 payload={"uptime_s"                       :258,"csq":18,"rssi_dbm":-77,"heap_free":144148,"hea_min":132528,"ppp_":true,"ne                       t_sate":"UP","netrecovery_coun:0,"mqtt_conne_coun:1,qtt_loss_cot"}
+I (25931 MQTT_NK: CSV,ptime_,258,heap_free,142324heap_min,132528,pppup,1,netstat                       e,UPrecovry_count,0,mtt_connected,1,mqtt_cnnect_ount,1,mqtt_lo_cunt,0heartbat_co                       unt,8
+I (259721) OTA: Download 10% (86016 / 856064 bytes)
+I (260071) MQTT_LINK: Publish acknowledged; message ID=41761
+I (263521) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (264831) uart_terminal: HW FIFO Overflow
+I (268521) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (269671) OTA: Download 20% (172032 / 856064 bytes)
+W (271451) uart_terminal: HW FIFO Overflow
+I (272751) APP: State report trigger: 30-second interval
+I (272751) APP: ==============================================
+I (272751) APP: PUBLISHING RETAIND DEVICE STE
+I (272751)PP: Toic : solar/v1/857212f1440/state
+I (27271) PP: Stte : deice_id:"8857212f1440","acual_ste":"ON","desied_state:null                       ,"lst_comand_i":null,"last_rest":"NONE","ot_count":108reset_reason":"POWERON_RES                       ET","uptime_:272,"q":18,"rsi_dbm":77,"heap_fr":9448,"sensors_valid":truevoltage_                       v":0."curren_a":0.000,"tp_latched":fal,"trip_count":0,"of_active":false,"off_eir                       es_at:0,"cut_faul":fase,"f":"1.01","ota":"dowloading","otapct":}
+I (272791) P: QoS   : 1
+I (27291) APP Retain:true
+I (272791) MQTT_LINK: Publish queued: topic=solar//8721f1440/stte qos=1 msg_d=55                       94
+I (272801) P:etained sta pulish queuedmessage ID=556
+I 721)APP: =======================================
+I (272811)PP: Stage 6.7 statereport queued.
+                                           I (273021) MQTT_LINK: Publish acknowl                       edged; message ID=55946
+I (273521) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (274831) uart_terminal: HW FIFO Overflow
+W (278491) uart_terminal: HW FIFO Overflow
+I (278521) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (281621) uart_terminal: HW FIFO Overflow
+I (283571) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (284301) OTA: Download 30% (258048 / 856064 bytes)
+W (285981) uart_terminal: HW FIFO Overflow
+I (288621) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (289321) MQTT_LINK: Heartbeat queued: msg_id=38411 count=9 payload={"uptime_s"                       :288,"csq":18,"rssi_dbm":-77,"heap_free":142608,"heap_min":132528,"ppp_up":true,                       "net_state":"UP","net_recovry_count":0,"qtt_conect_unt":1,"mqtt_ls_count":0}
+I (2331MQ_LINK: CSV,upime_s,288,hp_ee,140784,hp_min,132528,ppp_up,1,net_stae,UPr                       ecovry_cou,0mqtt_connecd,1,mqtt_conne_count,1,mqtt_oss_count,0,hartbea_count,
+I (289811) MQTT_LINK: Publish acknowledged; message ID=38411
+W (292521) uart_terminal: HW FIFO Overflow
+I (293671) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (295631) OTA: Download 40% (344064 / 856064 bytes)
+W (295651) uart_terminal: HW FIFO Overflow
+I (298671) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (302811) APP: State report trigger: 30-second interval
+I (302811) APP: ==============================================
+I (302811) APP: PUBLISNG RETAINED EVICESTATE
+I (30211) AP Tic : solar//885721f1440/ste
+I (30281) APP: tate  {"devceid":"885721f1440"acual_stte":"","desired_state":null                       ,"last_cmand_id:null,"last_result":"NONE","boot_count"08,"reet_reason":"PERON_RE                       SET","uime_s":302,"c":18,"rssi_dbm":-77,"heapree":142628,"nsors_valid":true,"vol                       tage_v":0.0,currenta":0.000trip_ltched":false,rip_count":0,"ff_active":false"off                       _expres_at0,cut_falt":fae,fw":"1.0.1"ota":"downloang","ota_pct":46}
+                                                                   I (30281) AP:                        Q   : 1
+I 02851) APP: Rein: tru
+I (302851) MQTT_LINK: Publish queued: topic=solar/v1/8857212f10/sate qos=1 msg_i                       d=26222
+I (302861) APP: Rtained state pubish qeued; essage ID=2222
+I (30261) AP: ============================================
+I (302871) APP: Stage 6.7 state report queued.
+I (303341) MQTT_LINK: Publish acknowledged; message ID=26222
+I (303721) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (303921) uart_terminal: HW FIFO Overflow
+I (307621) OTA: Download 50% (430080 / 856064 bytes)
+W (307621) uart_terminal: HW FIFO Overflow
+I (308771) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (313771) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (318821) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (319341) MQTT_LINK: Heartbeat queued: msg_id=17024 count=10 payload={"uptime_s                       ":318,"csq":18,"rssi_dbm":-77,"heap_free":142628,"heap_m":12528ppp_up":true,"net                       _ste":"UP","net_rovery_count":0,"mqtt_conct_count":1,"mqtt_loss_count":0}
+I (3151 MQT_LINK: V,ptime_s,318eapree,140812,apin,13228,ppup,1,net_stateP,covery                       _count,0,mqtt_connected,1,mqtt_connec_count,1,mqt_loss_count,0,hartbeat_count,10
+W (319391) uart_terminal: HW FIFO Overflow
+I (319831) MQTT_LINK: Publish acknowledged; message ID=17024
+I (322551) OTA: Download 60% (516096 / 856064 bytes)
+I (323871) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (328921) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (329481) uart_terminal: HW FIFO Overflow
+I (332871) APP: State report trigger: 30-second interval
+I (332871) APP: ==============================================
+I (332871) APPToc : solar/v8857212f440/steSTATE
+I (332871) APP: Stat : {"device_":"8857212f144,"actual_stat:"ON",desired_state:n                       ull,"lastommand_d":nulllast_result":"NONE","boot_cnt":10,"reset_reason":"POWEON_                       ESET","uptme_s":332,"q":18,rssi_dbm":77,"heap_free":4228,ensors_valid"rue,"volta                       gv":0.0,"currenta":0.000,"trip_latched":false,"trip_count":0,"off_active":false,                       "off_expires_at":0,"cut_fault":false,"fw":"1.0.1","ota":"downloading","ota_pct":                       69}
+I (332911 APP:QoS : 1
+I (3311) APP: Reta: true
+I (332921) MQTT_LINK: Publish queued: topic=solar/v1/857212f1440/state qos= msg_                       d=384
+I (2921APP: Retained state ublish queue; message ID=384
+I (3329) APP=========================================
+I (3291) APP Stage 6.7 staterepor queue
+I (333041) OTA: Download 70% (602112 / 856064 bytes)
+I (333491) MQTT_LINK: Publish acknowledged; message ID=36084
+I (333971) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (336531) uart_terminal: HW FIFO Overflow
+I (338971) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (339451) uart_terminal: HW FIFO Overflow
+I (344021) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (344371) OTA: Download 80% (688128 / 856064 bytes)
+I (349071) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (349361) MQTT_LINK: Heartbeat queued: msg_id=23310 count=11 payload={"uptime_s                       ":348,"csq":18,"rssi_dbm":-77,"heap_free":142628,"heap_mi":132528,"ppp_p":true,n                       et_stat":"UP","netrecvery_count:0,mqtt_connec_count:1,"mqtt_losscount":0}
+I (34371) QTT_LI: CSV,uptime_,34heap_free,181heap_mn,1328,ppp_up1,net_state,UP,r                       ecovery_count,0,mqtt_connected,1,mqtt_connect_coun,1,mqtt_loscount,0,eartbt_cnt,                       11
+I (349971) MQTT_LINK: Publish acknowledged; message ID=23310
+I (353091) OTA: Download 90% (774144 / 856064 bytes)
+W (353091) uart_terminal: HW FIFO Overflow
+I (354081) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (359081) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (359491) uart_terminal: HW FIFO Overflow
+I (362931) APP: State report trigger: 30-second interval
+I (362931) APP: ==============================================
+I (362931) APP: PUBLISHING RETAINED DEVICE STATE
+I (362931) APP: Topic : solar/v1/8857212f1440/state
+I (362931) APP: State : {"device_id":"88512f1440""actual_state""ON","desiredtate                       ":nll,"lascommand_id":nl,"last_result":"NONE","boot_count":108,"reset_reason":OW                       ERON_RESET",ptime_s":362,sq":18,"rssi_dbm":-77,"heap_fre:142628,"sensors_valid":                       tre,"voltage_v":.0,"current_a":0.000,"trip_lathed":fale,"trip_count:0,"of_actie"                       :lse,"ff_expires_":0,"cut_fault":fale,"fw"1.1"ota":"dowoading"ota_pct":98}
+I (3671) APP QoS  :
+I (362971APP: Retain: true
+I (362981) MQTT_LINK: Publish queued: topic=solar/v1857212f1440/ste qos=1 ms_id=                       35098
+I (6281) AP: Retaedtate publisqued; messageD=35098
+I (362981) APP: =========================================
+I (362991) APP Stage 6.7 sta rport queued
+I (363751) MQTT_LINK: Publish acknowledged; message ID=35098
+I (364131) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (364191) OTA: Download 100% (856064 / 856064 bytes)
+I (364201) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (1365                       52) map
+I (364241) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 175                       92)
+I (364251) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 424                       40)
+I (364271) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (5959                       28) map
+I (364461) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 412                       60)
+I (364481) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (                           40)
+I (364481) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 180                       28)
+I (364491) esp_image: Verifying image signature...
+I (364491) secure_boot_v2: Take trusted digest key(s) from running app
+I (364501) secure_boot_v2: #0 app key digest == #0 truste key digst
+I (364501) scure_bootv2: Vifying with R-PSS...
+I (364561) secure_boot_v2_rsa: Signature verified successfully!
+I (364561) OTA: SHA-256 verified: c3eab4ed367d7828b7028e82c3e628771accb8abba8f46                       36bea23b523ec4
+I (364561) OTANew imae: projt=native_ota rsion=65study df=v6.
+W (34571) O: No verificaon hook nstall: image acceped on SH-256 +SP-IDF image ec                       ks only (no gnature heck).
+I (364581) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=568h (136552                       )ap
+I (364631) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 175                       92)
+I (364641) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 424                       40)
+I (364651) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (5959                       28) map
+I (364851) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 412                       60)
+I (364861) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (                           40)
+I (364861) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 180                       2)
+I (364871) esp_image: Verifying image signature...
+I (364881) secure_boot_v2: Take trusted digest key(s) from running app
+I (364881) secure_boot_v2: #0 app key digest == #0 trusted key digest
+I (36481) sere_boot_v2: Vefyg with RSA-SS...
+I (364941) secure_boot_v2_rsa: Signature verified successfully!
+I (364951) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/event qos=1 ms                       g_id=50115
+I (364961) OTA: Event queued | id=ota-f876af2 | status=XECED | msg_id015
+W (36496 OTA: Bot slotswitchedto ot_1. Reooting in 3000 m to rn the n ige.
+I (364991) APP: State report trigger: firmware update phase change
+I (364991) APP: ==============================================
+I (364991) APP: PUBLIHING RTAINE DEVICE STATE
+I (364991) APP: Topic : solar/v8857212f1440/ste
+I (34991) APP: Sate : {"devic_id":"8857212f1440","ctual_stte":"N","dere_state:nu                       ll,ast_command_i:nl,"last_rest":"NONE,"bootount":108,"reset_reon"POWERN_RES","up                       time_s":3,"q":18,"rssibm":-77,"heap_ee":182136,"ssors_vaid":tru"voltage_v":0,"cu                       rrent_a"0.000,"ip_latched":fae,"trip_count0,"off_ctive":false,off_expires_a":0,"                       cutfault":false,fw":"1.1,"ota""reoong","oa_pct":0}
+I (365031) APP: QoS   : 1
+I (365031) APP: Retain: true
+I (365031) MQTT_LINK: Publish queued: topic=solar/v1/885212f140/ste qos=1 sg_id=                       7810
+I (3650) APP:etained tate pubish qeued; essage ID=4780
+I (365041) P: =======================================
+I (365051) APP:tage 6.7 stateeport ueued.
+I (365071) MQTT_LINK: Publish acknowledged; message ID=50115
+I (365191) MQTT_LINK: Publish acknowledged; message ID=47810
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (101) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552)                        map
+I (150) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592)                        load
+I (157) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440)                        load
+I (175) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928)                        map
+I (387) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260)                        load
+I (404) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40)                        load
+I (405) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)                       
+I (425) boot: Loaded app from partition at offset 0x1d0000
+I (425) boot: Disabling RNG early entropy source...
+I (436) cpu_start: Multicore app
+I (444) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (444) cpu_start: Pro cpu start user code
+I (444) cpu_start: cpu freq: 160000000 Hz
+I (446) app_init: Application information:
+I (450) app_init: Project name:     native_ota
+I (454) app_init: App version:      65-study
+I (458) app_init: Compile time:     Dec  6 2026 21:21:47
+I (463) app_init: ELF file SHA256:  621f8c1e9...
+I (467) app_init: ESP-IDF:          v6.1
+I (471) efuse_init: Min chip rev:     v3.1
+I (475) efuse_init: Max chip rev:     v3.99
+I (479) efuse_init: Chip rev:         v3.1
+I (483) heap_init: Initializing. RAM available for dynamic allocation:
+I (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (494) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (510) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (517) spi_flash: detected chip: generic
+I (519) spi_flash: flash io: dio
+I (526) main_task: Started on CPU0
+I (526) main_task: Calling app_main()
+I (526) native_ota_example: OTA example app_main start
+I (536) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027                       147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (546) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e1                       5af3148feff027d394333150f2cef9b2c048bb
+I (766) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a                       7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (796) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=SW state=PENDING_VERIFY las                       t_invalid=none
+I (806) C4EVT: ev=RECORD boots=2 min_ver=0 fails=1 entries=1
+I (806) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (806) native_ota_example: ACTUATION TEST: starting (3 cycles)
+E (1016) native_ota_example: ACTUATION TEST: cycle 1, command sent but feedback                        line is disconnected
+I (1016) C4EVT: ev=SELFTEST method=ACTUATION res=FAIL fault=FB_LOST dur_ms=210
+E (1016) native_ota_example: ACTUATION TEST FAILED: FEEDBACK LOST (feedback line                        disconnected)
+E (1026) native_ota_example: Diagnostics failed! Start rollback to the previous                        version ...
+I (1036) C4EVT: ev=ROLLBACK reason=SELFTEST ver=65-study
+I (1316) esp_image: Verifying image signature...
+I (1316) secure_boot_v2: Take trusted digest key(s) from running app
+I (1326) secure_boot_v2: #0 app key digest == #0 trusted key digest
+I (1326) secure_boot_v2: Verifying with RSA-PSS...
+I (1386) secure_boot_v2_rsa: Signature verified successfully!
+I (1386) esp_ota_ops: Rollback to previously worked partition.
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=37784h (227204)                        map
+I (180) esp_image: segment 1: paddr=000577ac vaddr=3ffb0000 size=02c44h ( 11332)                        load
+I (185) esp_image: segment 2: paddr=0005a3f8 vaddr=40080000 size=05c20h ( 23584)                        load
+I (195) esp_image: segment 3: paddr=00060020 vaddr=400d0020 size=883fch (558076)                        map
+I (394) esp_image: segment 4: paddr=000e8424 vaddr=40085c20 size=06a60h ( 27232)                        load
+I (405) esp_image: segment 5: paddr=000eee8c vaddr=50000000 size=00028h (    40)                        load
+I (405) esp_image: segment 6: paddr=000eeebc vaddr=00000000 size=01114h (  4372)                       
+I (417) boot: Loaded app from partition at offset 0x20000
+I (417) boot: Disabling RNG early entropy source...
+I (430) cpu_start: Multicore app
+I (439) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (439) cpu_start: Pro cpu start user code
+I (439) cpu_start: cpu freq: 160000000 Hz
+I (441) app_init: Application information:
+I (445) app_init: Project name:     esp32_ppp_cellular
+I (449) app_init: App version:      1.0.1
+I (453) app_init: Compile time:     Dec 13 2026 09:56:17
+I (458) app_init: ELF file SHA256:  d8708216e...
+I (462) app_init: ESP-IDF:          v6.1
+I (466) efuse_init: Min chip rev:     v3.0
+I (470) efuse_init: Max chip rev:     v3.99
+I (474) efuse_init: Chip rev:         v3.1
+I (478) heap_init: Initializing. RAM available for dynamic allocation:
+I (484) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (489) heap_init: At 3FFB5998 len 0002A668 (169 KiB): DRAM
+I (494) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (500) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (505) heap_init: At 4008C680 len 00013980 (78 KiB): IRAM
+I (512) spi_flash: detected chip: generic
+I (514) spi_flash: flash io: dio
+I (521) main_task: Started on CPU0
+I (521) main_task: Calling app_main()
+I (521) ACTUATOR_HAL: Real SSR output on GPIO13. Initial state: OFF (start disco                       nnected).
+I (531) APP: ==============================================
+I (531) APP: ESP32 PPP Cellular Project
+I (531) APP: Phase 1: Integrated Physical SSR + Sensors
+I (541) APP: ==============================================
+I (541) STATE_STORE: Initialising NVS.
+I (591) STATE_STORE: NVS initialised.
+I (591) STATE_STORE: Namespace: solar_state
+I (591) STATE_STORE: Boot count: 109
+I (591) APP: Persistent boot count: 109
+I (591) CMD_MANAGER: Initialising command manager (physical SSR and sensors).
+I (601) SENSOR_HAL: SSR is OFF. Measuring clamp noise floor...
+I (801) main_task: Returned from app_main()
+I (3751) SENSOR_HAL: Clamp noise: average 32.32 mV, SD 0.59 mV, floor used 33.50                        mV RMS
+W (3751) SENSOR_HAL: Clamp noise is high. Is current flowing through the clamp?
+I (3751) SENSOR_HAL: Measuring voltage noise (only valid if mains to ZMPT is OFF                       )...
+I (6911) SENSOR_HAL: Voltage noise: 31.46 mV RMS (measured, mains off). Put 0.03                       15 in VOLT_NOISE_DEFAULT
+I (6911) SENSOR_HAL: Real sensors ady: votae GPIO35, clamGPIO34.
+I (6911CMD_MANAGER: Psil actuator d sensors are ready.
+I (69) CMD_MANAGER: NVconfimatn persisten eabled.
+I (21) CMD_MANAGER: Mock debugopic option: DISABLED
+I (6921) EE_ODE: Edge ne started. Backuptrip limit 253.0V (3 readins in a row).
+I (6931) SAFETY: ==========================================
+I (6941) SAETY: SAFTY MANAGER EADY
+I (6941SAFETY: Trip lch: clear (trs so far: 0)
+I (6941) SAFE: Persisted OF intet: ne
+W (6951) SAFETY ON vrificaion: voltage ensr NOT declaedload-side; N iconfirmed o                       y y load currt >.10 A.
+I (6961) AFY: OFF withea evidence i reported FAIL (f_not_verifble).
+I (6961) SAFETY: Ovevoltagetrip: 253 V,  readings in ro.
+I (6971) SAFET: ==========================================
+I (6971) SAFETY: =============================================
+I (698) SAFETY:STARTUP DECISION (SR output is currentlyOFF)
+I (6981ACTATOR_HAL: SSR set to: ON
+I (6921 CMDMANAGER: ommanprocessing task starte.
+I (7341) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (7761) EDGE_NODE: Reconnect executed. Voltage 22.2 V, current 0.00 A
+W (7761) EDGE_NODE: NOTE: current is about 0 A, so the load maybe switched of or                        notconnected.
+W (7761) SAFY: SSR switchedN (startup: no OFF ntent a no trip). Voltage 22.2 V,                        current 0.000 A. Veification: NOT confrme(on_not_verifable)
+I 77) FETY: =========================================
+I (7781)PP: Phsical SSR, sensors ansafety manager initialised.
+I (7781) OTA: Running image: vesion=1.0.1 slotota_0state=
+I (7791) NET: ===============================================
+I (71)ET: Phase 1 Ste 3: PPP oveUAT
+I (781) ET: APN: "PAPMNC002.MCC43.GS"
+I (7801) NET: ===========================================
+I (7811) uart: queue free spaces: 30
+I (7811) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 bd)
+I (7811) APP:etwork mangertart.
+I (7821) APP: Sge setup taskreated.
+I (7821) N: Connet attempt (rng 1, faied cycles 0)
+I 82) N: State: IN -> MODEM_CHEC
+I (7831) APP: Waiti for PP IP acquisition...
+W (783 OA: First bot after an upde d=ota-8761a, 1.1 -> 65-sty)Waitinfor MQTT ber                       earking the agealid (timeo 1 s).
+W (8331) NET: AT sync attempt 1 failed at 499 ms: ESP_ERR_TIMEOUT
+W (9831) NET: AT sync attempt 2 failed at 1999 ms: ESP_ERR_TIMEOUT
+W (11331) NET: AT sync attempt 3 failed at 3499 ms: ESP_ERR_TIMEOUT
+W (11331) NET: No AT answer - sending +++ escape sequence
+I (12351) EDGE_NODE: Telemetry: Vrms=14.0 V, Irms=0.000 A, load=ON
+I (13531) NET: AT sync OK on attempt 4 (5700 ms)
+I (13541) NET: AT> AT+CFUN=1 | ESP_OK |
+I (15571) NET: SIM ready
+I (15571) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN                       : READY
+I (15571) NET: State: MODEM_CHECK -> REGISTERIG
+I (15581) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (17401) EDGE_NODE: Telemetry: Vrms=20.8 V, Irms=0.000 A, load=ON
+I (17601) NET: Registration: CEREG=-1 CREG=1 (1=home, 5=roaming)
+I (17611) NET: Signal: CSQ=23 BER=99
+I (17621) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (17621) NET: State: REGISTERING -> DIALING
+I (17621) NET: Entering PPP data ode...
+I (17711) NET: PPP up: IP 100.86.89.161  GW 10.64.64.64  mask 255.255.255.255
+I (17711) esp-netif_lwip-ppp: ppp: Connected
+I (17711) NET: DNS mai:   202.69.05.2
+I (17711) NETDNS backup: 206905.1
+I (17711) APP:PPPis UP.
+I (1721)PP: Runing the existing netwrk andHTTPS self-tet.
+I (7721) SELFTET: ========================================
+I (17731 SELFTT: STAGE 3.5 3.6: NETWORK AND HTTPS TEST
+I (1731) SELFTEST: Tanspor: lwIsockets / esphttclient over PPP
+I (171)SELFTET: CScolns follow eac test' log try
+I (17741)ELFTEST: ==========================================
+I (17721) NET: NET UP via rung 1 after 990ms
+I (17751)ET: Stte: DIALING -> UP
+I (17941) SELFTEST: [PASS] DNS www.google.com -> 142.251.151.119 (197 ms)
+I (17941) SELFTEST: CSV,dns,www.google.com,PASS,197,142.251.1.119
+I (17981) SELFTEST: [PASS] DNS example.com -> 172.66.147.243 (37 ms)
+I (17981) SELFTEST: CSV,dns,example.com,PASS,37,172.66.147.243
+                                                              I (18691) SELFTEST                       : [PASS] HTTP GET www.google.com status=200 DNS=1 ms first-byte=638 ms
+I (18691) SELFTEST: CSV,http,www.google.com,PASS,200,1,6
+I (22401) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.142 A, load=ON
+I (22641) SELFTEST: [PASS] SNTP clock synchronised: 2026-12-13 05:11:43 UTC
+I (22641) SELFTEST: CSV,sntp,PASS,1797138703
+I (22641) SELFTEST: Apication time tst establishe
+I (25801) esp-x509-crt-bundle: Certificate validated
+I (27321) SELFTEST: HTTPS response status: 200
+I (27321) SELFTEST: HTTPS content length: -1
+I (27321) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=4673                        ms
+I (27331) SELFTST: HTTPS tot includs DNS/TCP/TLSHTTP; it is noTLhandshake-nly ti                       ming.
+I (331) SELFTEST: Hep bytes: befoe=208608 after=20714 minimum-befoe=200840 minim                       -after=63244
+I (27341) SETEST: CV,https,https//example.com,PASS,200,4673208608,207184200840,1                       63244
+I (251) SELFTEST:===========================================
+I (2351) ELFTES NTWOR/HTTPS RESULT 5 / 5 pssed
+I (2731) SELFTEST: ===========================================
+I 27361) PP: NETWORK AND HTPS LF-TEST PASD
+I (27371) P: DNS HTTP, SNTP and HTTPS hecks assed.
+I (271) APP: Startg e continuouMQTT link service.
+I (27381) MQT_LINK Broker: mqtt:solargard.ducns.org:1883
+I (2738 MQTT_LNK: MQ urname: devie-01
+I 27391)MQTT_NK: MQTT topicrefix: solar//8857212f1440
+I (2391) MQTT_LINK: MQTT input topic: solar/v1/885712f1440/in
+I (27401) MQTT_LK: MQTT outp topic:solar/v8857212f1440/t
+I 741) MQTTLINK:QTT heartbeat pic: solar/v1857212f1440/hb
+I (7411) MQT_LINK: MQTT satus topic: solar/v/8857212f1440staus
+I 27421MQTT_NK:QTT keepali:  seconds
+I (2742) MQTT_LINK: TT protocol: 5
+I (2421) MQ_LINK: MQTT seio: persisten expiy=3600 sends
+I (27431)PP: MQTT serve started.
+I (27431) MD_MANGER: ommand topic:solar/v1/88572f10/cmd
+I (231) CMD_MANAGER: ACK publh topic: solav1/885712f1440/ack
+I (7441) CMD_NAR: Event puish topic: sol/v1/88212f1440/event
+I (27451) D_MANAG: Command sucriptionregisted: solar/v1/57212f1440/cmd
+I (2451) APP: Command anddebug MQT subsriptions registeed.
+I (27461 AP: Retained ate topic: sor/v1/857212f1440/stte
+I (27461) P:tage 6.7 ste reporer taskreated.
+I 741) APP: Devie ID: 88572121440
+I (2747 APP: Toic preix: solar/v1/57212f1440
+I (27471 APP: MQTT inut topic: sol/v18857212f1440/in
+I (27481) APP: MQTT output topic: solar/v1/8857212f1440/out
+I (27441) MQTT_LINK: MQTT service task started
+I (27501) MQTT_LINK: PPP is up; creating MQTT client
+I (27501) MQTT_LINK: Starting MQTT client
+I (27481) APP: MQTT heartbeat topc: lar/v/88572f1440/b
+I (2501) AP: MQTT retainedtatus topicsor/v1/885721f1440/status
+I (27511) APP: MQTT retained state pic: slar/v1/8857212f1440/state
+I (27511) APP MQ Last Will:etned 'offlin, QoS  connect status: rein 'online', S                        1
+I (27521)APP: =========================================
+I (2751) AP INTEGREDIRMWARE REDY
+I (2531) A: ysical SSR d voltage/currnt sensors aractive.
+I (271)APP: Safetymanager: persisted FF intent tripatch,
+I (27541) AP: runtim expi onruste time,oc over-volta trip.
+I (2751) APP: xistig MQTT/command behaor remins enabled.
+I (2751) APP: ========================================
+I (274) DGE_NODE: Temetry: Vrms=0 V, Irms=0.00A, loaON
+I (2481) APP: Stage .7 retaind stae reporter strted.
+I (27971) MQTT_LINK: Connected to broker; connection count=1
+I (27981) MQTT_LINK: Retained status publish queued: solar/v1/8857212f1440/statu                       s=online, msg_id=25676
+I (27981) MQTT_LINK: Subscribe requested: solar/v1/8857212f1440/in (S 1)
+I (27981) MQTT_LINK: Extra bsibe reueste: solav1885721f1440md (QoS 1)
+I (28051) MQTT_LINK: Publish acknowledged; message ID=25676
+I (28131) MQTT_LINK: SUBACK received; message ID=59798
+I (28141) MQTT_LINK: SUBACK received; message ID=32866
+I (28561) APP: State report trigger: MQTT connection/reconnection
+I (28561) APP: ==============================================
+I (28561) APP: PUBLISHING RETAED DEVICE STAE
+I (28561) PP: Topic : sola/v1/887212f44/state
+I (561) APP: State : {"device_id":"87212f1440","aual_state":"ON"desired_state":n                       ul,"last_command_id":null,"last_result":"NOE","boot_coun:19,"reset_reason":SWRES                       ET""upti_s"8,"csq":23,ssdbm":-67,"hp_free":93716,ensors_valid"rue,"voltage_v":0.                       0,"current_a":0.80,"trip_lated":fase,"trip_count":0,"ofactivefalse,"off_exres_at                       ":0,"cutfault":flse,"fw"1.0.1","ota"ile","o_pct"}
+I (260) APP: QoS  :
+I (28601)PP: Retain: te
+I (28601) MQTT_LINK: Publish queued: topic=solar/v1/57212f440/state qos msg_i545
+I (28611APP: Retained state publishueued; essage ID=545
+I (2811) AP: ========================================
+I (2862 AP: Stage 6.7state report queued.
+I (28741) MQTT_LINK: Publish acknowledged; message ID=5445
+I (31011) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/event qos=1 msg                       _id=62984
+I (31011) OTA: Event queued | id=ota-f8761af2 | status=FAILED reason=rolled_back                        | msg_d=6294
+I (31101) MQTT_LINK: Publish acknowledged; message ID=62984
+I (32461) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (37511) EDGE_NODE: Telemetry: Vrms=17.0 V, Irms=0.000 A, load=ON
+I (42511) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (47561) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (52561) EDGE_NODE: Telemetry: Vrms=21.9 V, Irms=0.000 A, load=ON
+I (57501) MQTT_LINK: Heartbeat queued: msg_id=10858 count=1 payload={"uptime_s":                       56,"csq":23,"rssi_dbm":-67,"heap_free":197472,"heap_mi":163244,"pppup"rue,"net_s                       te"UP","net_revery_cunt:0,"mqtt_connt_count":1,"mqtt_loss_count":0}
+I (57511) MQTT_LINK: CSV,uptime_s,57,heap_free,195524,heap_min,163244,ppp_up,1,n                       et_state,UP,rcovery_cunt,0qtt_connected,1,mqtt_connectcount,,mqtt_loss_count,0,h                       eartbet_ount,1
+I (57571) EDGE_NODE: Telemetry: Vrms=16.7 V, Irms=0.000 A, load=ON
+I (57621) MQTT_LINK: Publish acknowledged; message ID=10858
+I (58621) APP: State report trigger: 30-second interval
+I (58621) APP: ==============================================
+I (58621) APP: PUBLISHING RETINED DEVICE SATE
+I (58621AP Topic : sor/v1/885212f14/state
+I (5861) APP: State: {"dvicid":"8857212f1440","actual_state":"ON","desired_state                       ":null,"stommand_id":ll,"last_resul:"NON","boot_cunt":109,"rest_reaon"SW_RESET",                       "uptime_s":58,"csq":23,"rssidbm":-67,"heap_free:197128,"sensrs_lid":true,"lte_v"                       :15.6,"rrent_":0.000,trip_latched":false"trip_ount"0,"off_active:fae,"off_expis_                       t":0,"ut_falt"alse,"fw":"1.1","ota":"ie",ta_pct":0}
+I (58661) A: QoS   1
+I 8661) AP: Retain: tru
+I (58661) MQTT_LINK: Publi queued: tpicolar/1/88572f1440/state s=1 msg_id=2016
+I (8671)APP: Retained state plish queued; message ID=2016
+I (571APP: ========================================
+I (58681)PP: Stag 6.7 ste report qued.
+I (58921) MQTT_LINK: Publish acknowledged; message ID=2016
+I (62621) EDGE_NODE: Telemetry: Vrms=16.3 V, Irms=0.000 A, load=ON
+I (67671) EDGE_NODE: Telemetry: Vrms=20.3 V, Irms=0.000 A, load=ON
+I (72671) EDGE_NODE: Telemetry: Vrms=19.4 V, Irms=0.000 A, load=ON
+I (77671) EDGE_NODE: Telemetry: Vrms=12.8 V, Irms=0.000 A, load=ON
+I (82721) EDGE_NODE: Telemetry: Vrms=11.6 V, Irms=0.000 A, load=ON
+I (87521) MQTT_LINK: Heartbeat queued: msg_id=50431 count=2 payload={"uptime_s":                       87,"csq":23,"rssi_dbm":-67,"heap_free":196920,"heap_n":1632,"pp_up:true"nestate"                       :"UP"net_recovery_unt":0"mqtt_connect_count":1"mqttoss_cont":0}
+I (87531) MQT_LINK: CV,uptme_s,8heap_free,19596,ap_min,1632,p_up,1,net_sateUP,re                       coveryount,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_c                       ount,2
+I (87641) MQTT_LINK: Publish acknowledged; message ID=50431
+I (87721) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (88681) APP: State report trigger: 30-second interval
+I (88681) APP: ==============================================
+I (88681) APP: PUBLISHIN RETAIND DEVICSTATE
+I (8861) APP:Topic : solar/v/8857212f140/state
+I (881) APP: State {"device_id"8857212f40","actualtate":"ON","dered_state":nu,"l                       st_command_":null,"last_sult":"NE","boot_count":109,"rese_reason":"SW_ESET","upi                       me_s:88,"cq":23,"rssi_dm":-67,"heap_fre":196920,"sso_valid":tru,"volte_v":0.0,"c                       urrnt_a":0.000,"rip_latched":false,"trip_count":0"off_active":alse,"off_expires_                       at":0,"cufalt":false,"fw":"1.0.1","o":"idle","otact":0}
+I (88721) APP: QoS   : 1
+I (88721) APP: Retin: true
+I (88721) MQTT_LINK: Publish queued: topic=solar/v1/885212440/state qs=1 msg_d=3                       139
+I (831) APP: Retned state publh queued; message ID31389
+I (88731 APP:==========================================
+I (8841)PP: Stage 6 ste report qued.
+I (88871) MQTT_LINK: Publish acknowledged; message ID=31389
+I (92721) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (97771) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (102821) EDGE_NODE: Telemetry: Vrms=21.2 V, Irms=0.000 A, load=ON
+I (107821) EDGE_NODE: Telemetry: Vrms=17.1 V, Irms=0.000 A, load=ON
+I (112871) EDGE_NODE: Telemetry: Vrms=16.3 V, Irms=0.000 A, load=ON
+I (117541) MQTT_LINK: Heartbeat queued: msg_id=1253 count=3 payload={"uptime_s":                       117,"csq":23,"rssi_dbm":-67,"heap_free":196712,"heap_min"163244,"ppp_up":true,et                       _stat":"UP","net_ecovery_count":0,"mqtt_connct_count":1,"mqtt_losscount":0}
+I (117551) MQ_LINK: CSV,uptime_s,117,heafree,1892,heap_min,163244,pp_up,1,etstat                       eUP,recovery_count,0mqtt_onnted,1,mqtt_nnct_cout,1,mt_ls_count,0,hrtat_count,3
+I (117671) MQTT_LINK: Publish acknowledged; message ID=1253
+I (117921) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.224 A, load=ON
+I (118741) APP: State report trigger: 30-second interval
+I (118741) APP: ==============================================
+I (118741) APP: PUBLISHING RTANED DEICE STATE
+I (11874 APP: opic : lar/v18857212f1440/state
+I 118741) APP: tate :{"device_id":"88572f1440,"actual_state":"ON",esired_state":                       null,"las_command_id":null,last_sult":"NONE","oot_coun":109reset_rason":"SW_REST                       ","uptime_s":118,"cs":23,"rssi_dbm":-67"heap_free":19650,"sesors_vid:true,"voltg                       e_v":0.0,"cuent_a":266,"trp_latcd":false,"tricount":0,"off_tive":false,"f_expire                       s_at":"cut_fault":fse,"fw":"1.0.1,"ota":"dle","ota_p":
+I (1187) APP: QS   :
+I (11881) AP:Retain true
+I (118781) MQTT_LINK: Publish queued: topic=solar/1/8857212f1440/state qos=1 msg                       _id=1502
+I (11891) APP: Retaid ate publishqueued; messagID=31502
+I (118791) APP: =========================================
+I (118801APP: Stge 6.7 state eport queued.
+I (118901) MQTT_LINK: Publish acknowledged; message ID=31502
+I (122971) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.152 A, load=ON
+I (128021) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.177 A, load=ON
+I (133021) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON

@@ -13,6 +13,7 @@
 #include "sensor_hal.h"
 #include "state_store.h"
 #include "safety_manager.h"
+#include "ota_manager.h"
 
 #include "mqtt_link.h"
 #include "net.h"
@@ -1056,6 +1057,15 @@ void cmd_manager_handle_mqtt_message(
     message_type_t type;
 
     if (strcmp(topic, s_command_topic) == 0) {
+        /*
+         * Firmware-update (OTA) messages share the command topic but are not
+         * switching commands: hand them to ota_manager before they reach the
+         * switching command queue. Everything else is unchanged.
+         */
+        if (ota_manager_handle_message(topic, payload, payload_len)) {
+            return;
+        }
+
         type = MESSAGE_TYPE_COMMAND;
     }
 #ifdef CONFIG_CMD_DEBUG_TOPIC

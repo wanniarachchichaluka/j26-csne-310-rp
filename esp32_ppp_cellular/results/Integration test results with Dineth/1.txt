@@ -1,0 +1,1744 @@
+:859,"csq":31,"rssi_dbm":-51,"heap_free":146232,"heap_min":133848,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (860272) MQTT_LINK: CSV,uptime_s,859,heap_free,144412,heap_min,133848,ppp_up,1,net_state,UP,recovey_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbea_count,28
+I (860712) MQTT_LINK: Publish acknowledged; message ID=5962
+I (861962) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (866962) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (868502) OTA: Download 60% (512000 / 847472 bytes)
+I (872012) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (877062) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.072 A, load=ON
+I (877752) OTA: Download 70% (593920 / 847472 bytes)
+W (877762) uart_terminal: HW FIFO Overflow
+I (882062) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (883572) APP: State report trigger: 30-second interval
+I (883572) APP: ==============================================
+I (883572) APP: PUBLISHING RETAINED DEVICE STATE
+I (883572) APP: Topic : solar/v1/8857212f1440/state
+I (883572) APP: State : {"device_id":"8857212f1440","actual_state":"ON","esired_stte":null,"last_comand_id":null,"last_result":"NONE","boot_count":97,"reset_reason":"POWERON_RESET","uptime_s":883,"csq":31,"rssi_dbm":-51,"heap_free":144692,"sensors_valid":true,"oltage_v":0.0,"current_a":0000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"downloading","ota_pct":74}
+I (883612) APP: oS   : 1
+I (883612) APP: Retain: true
+I (883622) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=59228
+I (88632) APP: ============================================228
+I (883642) APP: tage 6.7 state report queued.
+W (884582) uart_terminal: HW FIFO Overflow
+I (884692) MQTT_LINK: Publish acknowledged; message ID=59228
+I (887112) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (889262) OTA: Download 80% (679936 / 847472 bytes)
+I (890292) MQTT_LINK: Heartbeat queued: msg_id=44379 count=29 payload={"uptime_s":889,"csq":31,"rssi_dbm":-51,"heap_free":144692,"heap_min":133848,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (890302) MQTT_LINK: CSV,uptime_s,889,heap_free,142872,heap_min,133848,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,29
+I (890892) MQTT_LINK: Publish acknowledged; message ID=44379
+I (892122) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (893162) uart_terminal: HW FIFO Overflow
+I (897172) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (900132) OTA: Download 90% (765952 / 847472 bytes)
+I (902172) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (903732) uart_terminal: HW FIFO Overflow
+W (906792) uart_terminal: HW FIFO Overflow
+I (907222) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (909872) uart_terminal: HW FIFO Overflow
+I (912222) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (912462) OTA: Download 100% (847472 / 847472 bytes)
+I (912472) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=37a24h (227876) map
+I (912552) esp_image: segment 1: paddr=00207a4c vaddr=3ffb0000 size=02d58h ( 11608)
+I (912562) esp_image: segment 2: paddr=0020a7ac vaddr=40080000 size=0586ch ( 22636)
+I (912582) esp_image: segment 3: paddr=00210020 vaddr=400d0020 size=87d50h (556368) map
+I (912652) APP: State report trigger: firmware update phase change
+I (912652) APP: ==============================================
+I (912652) APP: PUBLISHING RETAINED DVICE STATE
+I (912652) APP Topic : solar/v1/8857212f1440/state
+I (912672) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","bootcount":97,"reset_reason":"POWERON_RESET","uptime_s":912,"csq":31,"rssi_dbm":-51,"heap_fre":183812,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"verifying","ota_pct":0}
+I (912692) APP: QoS   : 1
+I (912692) APP: Retain: true
+I (912712) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=58633
+I (912712) APP: Retained state publish queued; message ID=5833
+I (912712) APP: ==============================================
+I (912732) APP: Stage 6.7 state report queued.
+I (912822) esp_image: segment 4: paddr=00297d78 vaddr=4008586c size=07098h ( 28824)
+I (912832) esp_image: segment 5: paddr=0029ee18 vaddr=50000000 size=00028h (    40)
+I (912832) OTA: SHA-256 verified: 5821a256dcbf4283f40441df8c1154b6f568b7cbf90081176c9be808ffd61d0f
+I (912832) OTA: New image: project=esp32_ppp_cellular version=1.0.0 idf=v6.1
+W (912842) OTA: No verification hook installed: image accepted on SHA-256 + ESP-I (912862) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=37a24h (2278I (912922) MQTT_LINK: Publish acknowledged; message ID=58633
+I (912952) esp_image: segment 1: paddr=00207a4c vaddr=3ffb0000 size=02d58h ( 11608)
+I (912962) esp_image: segment 2: paddr=0020a7ac vaddr=40080000 size=0586ch ( 22636)
+I (912972) esp_image: segment 3: paddr=00210020 vaddr=400d0020 size=87d50h (556368) map
+I (913192) esp_image: segment 4: paddr=00297d78 vaddr=4008586c size=07098h ( 28824)
+I (913202) esp_image: segment 5: paddr=0029ee18 vaddr=50000000 size=00028h (    40)
+I (913222) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/event qos=1 msg_id=11262
+I (913222) OTA: Event queued | id=ota-bfb09032 | status=EXECUTED | msg_id=11262
+W (913222) OTA: Boot slot switched to ota_1. Rebooting in 3000 ms to run the newI (913332) MQTT_LINK: Publish acknowledged; message ID=11262
+I (914732) APP: State report trigger: firmware update phase change
+I (914732) APP: ==============================================
+I (914732) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null"last_result":"NONE","boot_count":97,"reset_reason":"POWERON_RESET","uptime_s":914,"csq":31,"rssi_dbm":-51,"heap_free":183908,"sensors_valid":true,"voltage_v":0.0,"current_a:0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"rebooting","ota_pct":0}
+I (914772) APP: QoS   : 1
+I (914772) APP: Retain: true
+I (914782) MQTT_LINK: Publish queued: topic=solar/1/8857212f1440/state qos=1 msg_id=42660
+I (914782) APP: Retained state publish queued; message ID=42660
+I (914792) APP: ==============================================
+I (914802) APP: Stage 6.7 state report queued.
+I (914942) MQTT_LINK: Publish acknowledged; message ID=42660
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15896
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 12 2026 10:27:27
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (101) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=37a24h (227876) map
+I (183) esp_image: segment 1: paddr=00207a4c vaddr=3ffb0000 size=02d58h ( 11608) load
+I (187) esp_image: segment 2: paddr=0020a7ac vaddr=40080000 size=0586ch ( 22636) load
+I (197) esp_image: segment 3: paddr=00210020 vaddr=400d0020 size=87d50h (556368) map
+I (395) esp_image: segment 4: paddr=00297d78 vaddr=4008586c size=07098h ( 28824) load
+I (407) esp_image: segment 5: paddr=0029ee18 vaddr=50000000 size=00028h (    40) load
+I (414) boot: Loaded app from partition at offset 0x1d0000
+I (414) boot: Disabling RNG early entropy source...
+I (426) cpu_start: Multicore app
+I (434) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (434) cpu_start: Pro cpu start user code
+I (434) cpu_start: cpu freq: 160000000 Hz
+I (436) app_init: Application information:
+I (440) app_init: Project name:     esp32_ppp_cellular
+I (445) app_init: App version:      1.0.0
+I (448) app_init: Compile time:     Dec 12 2026 10:26:42
+I (453) app_init: ELF file SHA256:  4f7ca615c...
+I (458) app_init: ESP-IDF:          v6.1
+I (461) efuse_init: Min chip rev:     v0.0
+I (465) efuse_init: Max chip rev:     v3.99
+I (469) efuse_init: Chip rev:         v3.1
+I (473) heap_init: Initializing. RAM available for dynamic allocation:
+I (480) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (484) heap_init: At 3FFB5AB0 len 0002A550 (169 KiB): DRAM
+I (490) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (495) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (501) heap_init: At 4008C904 len 000136FC (77 KiB): IRAM
+I (508) spi_flash: detected chip: generic
+I (510) spi_flash: flash io: dio
+I (514) main_task: Started on CPU0
+I (514) main_task: Calling app_main()
+I (514) ACTUATOR_HAL: Real SSR output on GPIO13. Initial state: OFF (start disconnected).
+I (524) APP: ==============================================
+I (524) APP: ESP32 PPP Cellular Project
+I (534) APP: Phase 1: Integrated Physical SSR + Sensors
+I (534) APP: ==============================================
+I (544) STATE_STORE: Initialising NVS.
+I (584) STATE_STORE: NVS initialised.
+I (584) STATE_STORE: Namespace: solar_state
+I (584) STATE_STORE: Boot count: 98
+I (584) APP: Persistent boot count: 98
+I (584) CMD_MANAGER: Initialising command manager (physical SSR and sensors).
+I (594) SENSOR_HAL: SSR is OFF. Measuring clamp noise floor...
+I (794) main_task: Returned from app_main()
+I (3744) SENSOR_HAL: Clamp noise: average 18.09 mV, SD 0.71 mV, floor used 19.52 mV RMS
+I (3744) SENSOR_HAL: Measuring voltage noise (only valid if mains to ZMPT is OFF)...
+I (6894) SENSOR_HAL: Voltage noise: 18.10 mV RMS (measured, mains off). Put 0.0181 in VOLT_NOISE_DEFAULT
+I (6894) SENSOR_HAL: Real sensors ready: voltage GPIO35, clamp GPIO34.
+I (6894) CMD_MANAGER: hysical actuator and sensors are ready.
+I (6904) CMD_MANAER: NVS confirmation persistence enabled.
+I (6904) CMD_MANAER: Mock debug topic option DISABLED
+I (6904 CMD_MANAGER: Comman processing tsk started.
+I (6914) EDGE_NODE: Edge node started. Bckup trip limit 253.0 V (3 readings in a row).
+I (6924) SAFETY: ==============================================
+I (6924) SAFETY: SAFEY MANAGER READY
+I (6934) SAFETY Trip latch: clear (trips so far: 0)
+I (6934) SAFETY: Persisted OFF intent: none
+W (6934) SAFETY: ON verification: votage sensor NOT declared lad-side; ON is confirmed only by load current > 0.10 A.
+I (6954) SAFETY: OFF with weak evidence is reported FAILED (off_not_verifiable).
+I (6954)SAFETY: Over-voltage trip: 253 V, 3 readings in a row.
+I (6964) SAFETY: ==============================================
+I (6964) SAFETY: =============================================
+I (6974) SAFETY: STARTUP DECISION (SSR output is currently OFF)
+I (6984) ACTUATOR_HAL: SSR set to: N
+I (7334) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.068 A, load=ON
+I (7744) EDGE_NODE: Reconnect executed. Voltage 0.0 V, current 0.10 A
+W (7744) EDGE_NODE: NOTE: current is about 0 A, so the load may be switched off or not connected.
+W (7744) SAFETY: SSR switchedON (startup: no OFF intent nd no trip). Voltage 0.0I (7754) SAFETY: ============================================able).
+I (7764) APP: Physical SSR, sensors ad safety manager initialised.
+I (7774) OTA: Running image: version=1.0.0 slot=ota_1 state=1
+I (7774) NET: ==================================================
+I (7774) NET: Phase 1 / Stage 3: PPP over UART
+I (7794) uart: queue free spaces: 30============================
+I (7804) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (804) NET: Connect attempt (rung 1, failed cycles 0)
+I (7814) NET: State: INIT -> MODEM_CHECK
+I (7814) APP: Stage 6 setup task creted.
+I (7814) APP: Waiting for PPP IP acquisition...
+W (7824) OTA: First boot after an update (id=ota-bfb09032, 1.0.0 -> 1.0.0). Waiting for MQTT before marking the image valid (timeout 180 s).
+W (8314) NET: AT sync attempt 1 failed at 496 ms: ESP_ERR_TIMEOUT
+W (9814) NET: AT sync attempt 2 failed at 1996 ms: ESP_ERR_TIMEOUT
+W (11314) NET: AT sync attempt 3 failed at 3496 ms: ESP_ERR_TIMEOUT
+W (11314) NET: No AT answer - sending +++ escape sequence
+I (12344) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (13514) NET: AT sync OK on attempt 4 (5697 ms)
+I (13524) NET: AT> AT+CFUN=1 | ESP_OK |
+I (15554) NET: SIM ready
+I (15554) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN: READY
+I (15564) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (17394) EDGE_NODE: Telemetry: Vrms=14.0 V, Irms=0.000 A, load=ON
+I (17574) NET: Registration: CEREG=-1 CREG=1 (1=home, 5=roaming)
+I (17584) NET: Signal: CSQ=25 BER=99
+I (17604) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (17604) NET: State: REGISTERING -> DIALING
+I (17604) NET: Entering PPP data mode...
+I (17684) NET: PPP up: IP 100.121.143.125  GW 10.64.64.64  mask 255.255.255.255
+I (17684) esp-netif_lwip-ppp: ppp: Connected
+I (17684) NET: DNS backup: 202.69.205.1
+I (17694) APP: PPP is UP.
+I (17694) APP: Running the existing network and HTTPS self-test.
+I (17694) SELFTEST: ==================================================
+I (17704) SLFTEST: STAGE 3.5 + 3.6: NETWORK AND HTTPS TESTS
+I (17704) SELFTEST: Transport: lwIP sockets / esp_http_client over PPP
+I (17714) SELFTEST: CSV columns follow each test's log entry
+I (17724) SELFTEST: ==================================================
+I (17794) SELFTEST: [PASS] DNS www.google.com -> 142.251.151.119 (72 ms)
+I (17794) SELFTEST: CSV,dns,www.google.com,PASS,72,142.251.151.119
+I (17844) SELFTEST: [PASS] DNS example.com -> 172.66.147.243 (49 ms)
+I (18834) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=1 ms first-byte=912 ms
+I (20584) SELFTEST: [PASS] SNTP clock synchronised: 2026-12-12 06:02:39 UTC
+I (20584) SELFTEST: CSV,sntp,PASS,1797055359
+I (20584) SELFTEST: Application time trust established.
+I (22404) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (25264) esp-x509-crt-bundle: Certificate validated
+I (26814) SELFTEST: HTTPS response status: 200
+I (26814) SELFTEST: HTTPS content length: -1
+I (26814) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=6221 ms
+I (26824) SELFTEST: HTTPS total includes DNS/TCP/TLS/HTTP; it is not TLS-handshake-only timing.
+I (26824) SELFTEST: Heap bytes: before=208228 after=206800 minimum-before=200460 minimum-after=162640
+I (26834) SELFTEST: CSV,https,https://example.com/,PASS,200,6221,208228,206800,2I (26844) SELFTEST: ==================================================
+I (6854) SELFTEST: NETWORK/HTTPS RESULT: 5 / 5 passed
+I (26864) APP: NETWORK AND HTTPS SELF-TEST PASSED=====================
+I (26864) APP: DNS, HTTP, SNTP and HTTPS checks passed.
+I (26874) APP: Starting the continuous MQTT link service.
+I (26874) MQTT_LINK: Broker: mqtt://52.66.140.249:1883
+I (26884) MQTT_LINK: MQTT username: device-001
+I (26894) MQTT_LINK: MQTT topic prefix: solar/v1/8857212f1440
+I (26894) MQTT_LINK: MQTT input topic: solar/v1/8857212f1440/in
+I (26904) MQTT_LINK: MQTT output topic: solar/v1/8857212f1440/out
+I (26904) MQTT_LINK: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (26914) MQTT_LINK: MQTT status topic: solar/v1/8857212f1440/status
+I (26914) MQTT_LINK: MQTT keepalive: 60 seconds
+I (26924) MQTT_LINK: MQTT protocol: 5.0
+I (26924) MQTT_LINK: MQTT session: persistent, expiry=3600 seconds
+I (26934) APP: MQTT service started.
+I (26934) CMD_MANAGER: Command topic: solar/v1/8857212f1440/cmd
+I (26944) CMD_MANAGER: ACK publish topic: solar/v1/8857212f1440/ack
+I (26944) CMD_MANAGER: Event publish topic: solar/v1/8857212f1440/event
+I (6954) CMD_MANAGER: Command subscription registered: solar/v1/8857212f1440/cmd
+I (26964) APP: Command and debug MQTT subscriptions registered.
+I (26964) APP: Retained state topic: solar/v1/8857212f1440/state
+I (26974) APP: Stage 6.7 state reporter task created.
+I (26974) APP: Device ID: 8857212f1440
+I (26984) APP: Topic prefix: solar/v1/8857212f1440
+I (26984) APP: MQTT input topic: solar/v1/8857212f1440/in
+I (26994) APP: MQTT output topic: solar/v1/8857212f1440/out
+I (26994) APP: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (27004) APP: MQTT retained status topic: solar/v1/8857212f1440/status
+I (27004) APP: MQTT retained state topic: solar/v1/8857212f1440/state
+                                                                     I (27014) APP: MQTT Last Will: retained 'offline', QoS 1; connectd status: retained 'online', QoS 1
+I (27024) APP: ==============================================
+I (27024) APP: INTEGRATED FIRMWARE READY
+                                        I (27034) APP: Physical SSR and voltage/current sensors are active.
+I (27034) APP: Safety manager: persisted OFF intent, trip latch,
+I (26944) MQTT_LINK: MQTT service task started
+I (27044) APP: runtime expiry on trusted time, local over-voltage trip.
+I (27044) MQTT_LINK: PPP is up; creating MQTT client=========.
+I (27074) MQTT_LINK: Starting MQTT client
+I (27044) APP: Stage 6.7 retained state reporter started.
+I (27284) MQTT_LINK: Connected to broker; connection count=1
+I (27284) MQTT_LINK: Retained status publish queued: solar/v1/8857212f1440/status=online, msg_id=34629
+I (27294) MQTT_LINK: Subscribe requested: solar/v1/8857212f1440/in (QoS 1)
+I (27294) MQTT_LINK: Extra subscribe requested: solar/v1/8857212f1440/cmd (QoS 1)
+I (27364) MQTT_LINK: Publish acknowledged; message ID=34629
+I (27434) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (27464) MQTT_LINK: SUBACK received; message ID=18270
+I (27464) MQTT_LINK: SUBACK received; message ID=1216
+I (28084) APP: State report trigger: MQTT connection/reconnection
+I (28084) APP: ==============================================
+I (28084) APP: PUBLISHING RETAINED DEVICE STATE
+I (28084) APP: Topic : solar/v1/8857212f1440/state
+I (28084) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":27,"csq":25,"rssi_dbm":-63,"heap_free":193364,"sensors_valid":true,"voltage_v":0.0,"curent_a":0.082,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (28124) APP: QoS   : 1
+I (28124) APP: Retain: true
+I (28134) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msgI (28134) APP: Retained state pulish queued; message ID=29607
+I (28144) APP: ==============================================
+I (28144) APP: Stage 6.7 state report qued.
+I (28274) MQTT_LINK: Publish acknowledged; message ID=29607
+W (31214) OTA: New image marked VALID (ESP_OK). Rollback cancelled.
+I (31214) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/event qos=1 msg_id=16025
+I (31344) MQTT_LINK: Publish acknowledged; message ID=16025IRMED | msg_id=16025
+I (32434) EDGE_NODE: Telemetry: Vrms=10.8 V, Irms=0.208 A, load=ON
+I (37434) EDGE_NODE: Telemetry: Vrms=18.7 V, Irms=0.111 A, load=ON
+I (42484) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.223 A, load=ON
+I (47534) EDGE_NODE: Telemetry: Vrms=12.1 V, Irms=0.100 A, load=ON
+I (52584) EDGE_NODE: Telemetry: Vrms=11.5 V, Irms=0.116 A, load=ON
+I (57074) MQTT_LINK: Heartbeat queued: msg_id=8326 count=1 payload={"uptime_s":56,"csq":25,"rssi_dbm":-63,"heap_free":197112,"heap_min":162640,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (57084) MQTT_LINK: CSV,uptime_s,56,heap_free,195152,heap_min,162640,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,1
+I (57194) MQTT_LINK: Publish acknowledged; message ID=8326
+I (57594) EDGE_NODE: Telemetry: Vrms=10.7 V, Irms=0.221 A, load=ON
+I (58154) APP: State report trigger: 30-second interval
+I (58154) APP: ==============================================
+I (58154) APP: Topic: solar/v1/8857212f1440/state
+I (58154) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":57,"csq":25,"rssi_dbm":-63,"heap_free":196768,"sensors_valid":true,"voltage_v":0.0,"current_a":0.177,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (58194) APP: QoS   : 1
+I (58194) APP: Retain: true
+I (58204) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=12473I (58204) APP: Retained state publsh queued; message ID=12473
+I (58214) APP: ==============================================
+I (58214) APP: Stage 6.7 state report queued.
+I (58354) MQTT_LINK: Publish acknowledged; message ID=12473
+I (62644) EDGE_NODE: Telemetry: Vrms=15.4 V, Irms=0.106 A, load=ON
+I (67694) EDGE_NODE: Telemetry: Vrms=18.5 V, Irms=0.085 A, load=ON
+I (72744) EDGE_NODE: Telemetry: Vrms=13.6 V, Irms=0.087 A, load=ON
+I (77794) EDGE_NODE: Telemetry: Vrms=10.0 V, Irms=0.089 A, load=ON
+I (82844) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (87104) MQTT_LINK: Heartbeat queued: msg_id=42967 count=2 payload={"uptime_s":86,"csq":25,"rssi_dbm":-63,"heap_free":196556,"heap_min":162640,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0I (87114) MQTT_LINK: CSV,uptime_s,86,heap_free,194728,heap_min,162640,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,2
+I (87254) MQTT_LINK: Publish acknowledged; message ID=42967
+I (87894) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.081 A, load=ON
+I (88224) APP: State report trigger: 30-second interval
+I (88224) APP: ==============================================
+I (88224) APP: PUBLISHING RETAINED DEVICE STATE
+I (88224) APP: Topic : solar/v1/8857212f1440/state
+I (88224) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":87,"csq":25,"rssi_dbm":-63,"heap_free":196556,"sensors_valid":true,"voltage_v":0.0,"current_a":0.083,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (88264) APP: QoS   : 1
+I (88274) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msgI (88274) APP: Retained state publish queued; message ID=51380
+I (88284) APP: ==============================================
+I (88284) APP: Stage 6.7 state report queued.
+I (88424) MQTT_LINK: Publish acknowledged; message ID=51380
+I (92894) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.195 A, load=ON
+I (97894) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (102944) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (107944) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.166 A, load=ON
+I (112944) EDGE_NODE: Telemetry: Vrms=13.8 V, Irms=0.000 A, load=ON
+I (117124) MQTT_LINK: Heartbeat queued: msg_id=29971 count=3 payload={"uptime_s":116,"csq":25,"rssi_dbm":-63,"heap_free":196348,"heap_min":162640,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (117134) MQTT_LINK: CSV,uptime_s,116,heap_free,194516,heap_min,162640,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,3I (117234) MQTT_LINK: Publish acknowledged; message ID=29971
+I (117944) EDGE_NODE: Telemetry: Vrms=15.7 V, Irms=0.000 A, load=ON
+I (118294) APP: State report trigger: 30-second interval
+I (118294) APP: ==============================================
+I (118294) APP: PUBLISHING RETAINED DEVICE STATE
+I (118294) APP: Topic : solar/v1/8857212f1440/stateI (118294) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":117,"csq":25,"rssi_dbm":-63,"heap_free":196136,"sensors_valid":true,"voltage_v":16.4,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw:"1.0.0","ota":"idle","ota_pct":0}
+I (118334) APP: QoS   : 1
+I (118334) APP: Retain: true
+I (118344) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=50127
+I (118344) AP: Retained state publish queued; message ID=50127
+I (118354) APP: ==============================================
+I (118354) APP: Stage 6.7 state report queued.
+I (118524) MQTT_LINK: Publish acknowledged; message ID=50127
+I (122994) EDGE_NODE: Telemetry: Vrms=13.1 V, Irms=0.000 A, load=ON
+I (127994) EDGE_NODE: Telemetry: Vrms=15.8 V, Irms=0.000 A, load=ON
+I (133044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (138044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.081 A, load=ON
+I (143094) EDGE_NODE: Telemetry: Vrms=16.4 V, Irms=0.000 A, load=ON
+I (147154) MQTT_LINK: Heartbeat queued: msg_id=20236 count=4 payload={"uptime_s":146,"csq":25,"rssi_dbm":-63,"heap_free":196136,"heap_min":162640,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (147164) MQTT_LINK: CSV,uptime_s,146,heap_free,194304,heap_min,162640,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_coun,1,mqtt_loss_count,0,heartbeat_count,4
+I (147274) MQTT_LINK: Publish acknowledged; message ID=20236
+I (148094) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.106 A, load=ON
+I (148364) APP: State report trigger: 30-second interval
+I (148364) APP: ==============================================
+I (148364) APP: PUBLISHING RETAINED DEVICE STATE
+I (148364) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":147,"csq":25,"rssi_dbm":-63,"heap_free":196136,"sensors_valid":true,"voltage_v":0.0,"current_a":0.106,"trip_latched":fals,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (148404) APP: QoS   : 1
+I (148404) APP: Retain: true
+I (148414) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=35025
+I (148414) APP: Retained state publish queued; message ID=35025
+I (148424) APP: ==============================================
+I (148424) APP: Stage 6.7 state report queued.
+I (148554) MQTT_LINK: Publish acknowledged; message ID=35025
+I (153144) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.173 A, load=ON
+I (158194) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.195 A, load=ON
+I (163194) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.176 A, load=ON
+I (168244) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.066 A, load=ON
+I (173244) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.140 A, load=ON
+I (177184) MQTT_LINK: Heartbeat queued: msg_id=17082 count=5 payload={"uptime_s":176,"csq":25,"rssi_dbm":-63,"heap_free":196136,"heap_min":162640,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (177194) MQTT_LINK: CSV,uptime_s,176,heap_free,194304,heap_min,162640,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,5
+I (177294) MQTT_LINK: Publish acknowledged; message ID=17082
+I (178254) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (178434) APP: State report trigger: 30-second interval
+I (178434) APP: ==============================================
+I (178434) APP: PUBLISHING RETAINED DEVICE STATE
+I (178434) APP: Topic : solar/v1/8857212f1440/state
+I (178434) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":177,"csq":25,"rssi_dbm":-63,"heap_free":196136,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","otI (178474) APP: QoS   : 1
+I (178474) APP: Retain: true
+I (178484) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msI (178494) APP: ==============================================8
+I (178494) APP: Stage 6.7 state report queued.
+I (178624) MQTT_LINK: Publish acknowledged; message ID=63288
+I (183304) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.125 A, load=ON
+I (188304) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (193304) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (198304) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (203354) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (207214) MQTT_LINK: Heartbeat queued: msg_id=51453 count=6 payload={"uptime_s":206,"csq":25,"rssi_dbm":-63,"heap_free":196152,"heap_min":162640,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (207224) MQTT_LINK: CSV,uptime_s,206,heap_free,194336,heap_min,162640,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,6
+                        I (207334) MQTT_LINK: Publish acknowledged; message ID=51453
+I (208354) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.033 A, load=ON
+I (208504) APP: State report trigger: 30-second interval
+I (208504) APP: ==============================================
+I (208504) APP: Topic : solar/v1/8857212f1440/state
+I (20504) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":207,"csq":25,"rssi_dbm":-63,"heap_free":196152,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (208544) APP: QoS  : 1
+I (208544) APP: Retain: true
+I (208554) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=38917
+I (208554) APP: Retained state publish queued; message ID=38917
+I (208564) APP: ==============================================
+I (208564) APP: Stage 6.7 state report queued.
+I (208714) MQTT_LINK: Publish acknowledged; message ID=38917
+I (213404) EDGE_NODE: Telemetry: Vrms=13.1 V, Irms=0.000 A, load=ON
+I (218404) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.173 A, load=ON
+I (223454) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (228504) EDGE_NODE: Telemetry: Vrms=14.7 V, Irms=0.000 A, load=ON
+I (233554) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.169 A, load=ON
+I (237244) MQTT_LINK: Heartbeat queued: msg_id=57615 count=7 payload={"uptime_s":236,"csq":25,"rssi_dbm":-63,"heap_free":196152,"heap_min":162640,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (237254) MQTT_LINK: CSV,uptime_s,236,heap_free,194332,heap_min,162640,ppp_up,1,net_state,UP,recovery_cou,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,7
+I (237354) MQTT_LINK: Publish acknowledged; message ID=57615
+I (238564) EDGE_NODE: Telemetry: Vrms=12.6 V, Irms=0.000 A, load=ON
+I (238574) APP: State report trigger: 30-second interval
+I (238574) APP: ==============================================
+I (238574) APP: Topic : solar/v1/8857212f1440/state
+I (238574) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":238,"csq":25,"rssi_dbm":-63,"heap_free":196032,"sensors_valid":true,"voltage_v":12.6,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (238614) APP: QoS   : 1
+                         I (238614) APP: Retain: true
+I (238624) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=58504
+I (238624) APP: Retained state publish queued; message ID=58504
+I (238634) APP: Stage 6.7 state report queued.================
+I (238914) MQTT_LINK: Publish acknowledged; message ID=58504
+I (243614) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (248664) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.190 A, load=ON
+I (253664) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (255294) MQTT_LINK: RX topic=solar/v1/8857212f1440/cmd payload_len=460 payload={"type":"OTA","command_id":"ota-8d793d84","device_id":"8857212f1440","issued_at":1797055593,"expires_at":1797056493,"version":"v65","size":856064,"sha256":"c3eab4ed367d7828b7028e82c3e628771accb8abba8f46c636bea23b523ecf44","url":"https://solarguard.duckdns.org/ota/dl/ota-8d793d84/image?e=1797059193&s=44864fd3c526bf564fa20714b77525d4","manifest_url":"https://solarguard.duckdns.org/ota/dl/ota-8d793d84/manifest?e=1797059193&s=4e891ce1f6471b8b2b8fa25f8a17d085"}
+I (255324) APP: ==============================================
+I (255334) APP: MQTT MESSAGE RECEIVED BY ESP32
+I (255334) APP: Receive topic : solar/v1/8857212f1440/cmd
+I (255344) APP: Payload length: 460 bytes
+I (255344) APP: Received data : {"tpe":"OTA","command_id":"ota-8d793d84","device_id":"8857212f1440","issued_at":1797055593,"expires_at":1797056493,"version":"v65","size":856064,"sha256":"c3eab4ed367d7828b7028e82c3e628771accb8abba8f46c636bea23b523ecf44","url":"https://solarguard.duckdns.org/ota/dl/ota-8d793d84/image?e=1797059193&s=44864fd3c526bf564fa20714b77525d4","manifest_url":"https://solarguard.duckdns.org/ota/dl/ota-8d793d84/manifest?e=1797059193&s=4e891ce1f6471b8b2b8fa25f8a17d085"}
+I (25594) APP: ==============================================
+I (255404) OTA: ==============================================
+I (255404) OTA: OTA COMMAND VALIDATED
+I (255404) OTA: Command ID : ota-8d793d84
+I (255404) OTA: Version    : v65 (running: 1.0.0)
+I (255414) OTA: Size       : 856064 bytes
+I (255414) OTA: SHA-256    : c3eab4ed367d7828b7028e82c3e628771accb8abba8f46c636bea23b523ecf44
+             I (255424) OTA: Running    : ota_1
+I (255424) OTA: Target     : ota_0
+I (255434) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/ack qos=1 msg_id=17199
+I (255444) OTA: ACK queued | id=ota-8d793d84 | status=ACKNOWLEDGED | msg_id=17199
+I (255614) MQTT_LINK: Publish acknowledged; message ID=17199
+I (258684) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+E (261364) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (261364) task_wdt:  - IDLE0 (CPU 0)
+E (261364) task_wdt: Tasks currently running:
+E (261364) task_wdt: CPU 0: ota_job
+E (261364) task_wdt: CPU 1: c1_measure
+E (261364) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x400FB4AE:0x3FFB1490 0x400FB8C0:0x3FFB14B0 0x40082FBD:0x3FFB14E0 0x40146D73:0x3FFCCEF0 0x40146E15:0x3FFCCF10 0x40145C42:0x3FFCCF30 0x40145B6B:0x3FFCCF50 0x4013E190:0x3FFCCF80 0x4013E6B0:0x3FFCCFA0 0x4013F3ED:0x3FFCCFD0 0x4013F5DA:0x3FFCD080 0x4013F60E:0x3FFCD0B0 0x401469D4:0x3FFCD120 0x40146A4A:0x3FFCD1A0 0x40141F35:0x3FFCD1D0 0x40132C25:0x3FFCD210 0x40132C6C:0x3FFCD240 0x4012F37B:0x3FFCD290 0x4012F3BD:0x3FFCD370 0x4012E823:0x3FFCD3A0 0x4012A7C5:0x3FFCD3D0 0x401287DF:0x3FFCD460 0x4012881C:0x3FFCD480 0x401216C5:0x3FFCD4A0 0x40120E59:0x3FFCD4C0 0x4012106C:0x3FFCD4E0 0x401211AD:0x3FFCD520 0x40123090:0x3FFCD550 0x40151139:0x3FFCD580 0x4012551E:0x3FFCD5A0 0x40125FEE:0x3FFCD5D0 0x400E37AF:0x3FFCD600 0x400E3828:0x3FFCD6C0 0x400E3EEF:0x3FFCD710 0x400E44C6:0x3FFCDA10 0x40155416:0x3FFCDA70
+
+I (262924) OTA: Manifest: 521 bytes, SHA-256 caa2ff071b89b5ede0067bb754fe638ab94ce52b2f9f7b41541e6c5ee8957930
+I (263694) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.132 A, load=ON
+I (263704) APP: State report trigger: firmware update phase change
+I (263704) APP: ==============================================
+I (263704) APP: PUBLISHING RETAINED DEVICE STATE
+I (263714) APP: Topic : solar/v1/8857212f1440/state
+I (263714) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":263,"csq":25,"rssi_dbm":-63,"heap_free":136376,"sensors_valid":true,"voltage_v":0.0,"current_a":0.132,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"downloading","ota_pct":0}
+I (263754) APP: QoS   : 1
+I (263754) APP: Retain: true
+I (263754) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=12782
+I (263764) APP: Retained state pulish queued; message ID=12782
+I (263774) APP: ==============================================
+I (263784) APP: Stage 6.7 state report queued.
+I (263954) MQTT_LINK: Publish acknowledged; message ID=12782
+I (267274) MQTT_LINK: Heartbeat queued: msg_id=10093 count=8 payload={"uptime_s":266,"csq":25,"rssi_dbm":-63,"heap_free":137176,"heap_min":132200,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqt_connect_count":1,"mqtt_loss_count":0}
+I (267284) MQTT_LINK: CSV,uptime_s,266,heap_free,135356,heap_min,132200,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,8
+I (267424) MQTT_LINK: Publish acknowledged; message ID=10093
+E (268544) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:
+E (268544) task_wdt:  - IDLE0 (CPU 0)
+E (268544) task_wdt: Tasks currently running:
+E (268544) task_wdt: CPU 0: ota_job
+E (268544) task_wdt: CPU 1: c1_measure
+E (268544) task_wdt: Print CPU 0 (current core) backtrace
+
+
+Backtrace: 0x400FB4AE:0x3FFB1490 0x400FB8C0:0x3FFB14B0 0x40082FBD:0x3FFB14E0 0x401522FA:0x3FFCCFC0 0x4013D78E:0x3FFCCFE0 0x4013C6AB:0x3FFCD030 0x40146979:0x3FFCD070 0x40146A4A:0x3FFCD0F0 0x40141F35:0x3FFCD120 0x40132C25:0x3FFCD160 0x40132C6C:0x3FFCD190 0x4012F37B:0x3FFCD1E0 0x4012F3BD:0x3FFCD2C0 0x4012E823:0x3FFCD2F0 0x4012A7C5:0x3FFCD320 0x401287DF:0x3FFCD3B0 0x4012881C:0x3FFCD3D0 0x401216C5:0x3FFCD3F0 0x40120E59:0x3FFCD410 0x4012106C:0x3FFCD430 0x401211AD:0x3FFCD470 0x40123090:0x3FFCD4A0 0x40151139:0x3FFCD4D0 0x4012551E:0x3FFCD4F0 0x40125FEE:0x3FFCD520 0x400E37AF:0x3FFCD550 0x400E3950:0x3FFCD610 0x400E3F74:0x3FFCD710 0x400E44C6:0x3FFCDA10 0x40155416:0x3FFCDA70
+
+I (268714) EDGE_NODE: Telemetry: Vrms=13.2 V, Irms=0.000 A, load=ON
+W (270314) uart_terminal: HW FIFO Overflow
+W (270384) uart_terminal: HW FIFO Overflow
+W (270474) uart_terminal: HW FIFO Overflow
+W (270554) uart_terminal: HW FIFO Overflow
+W (270624) uart_terminal: HW FIFO Overflow
+W (270704) uart_terminal: HW FIFO Overflow
+W (270794) uart_terminal: HW FIFO Overflow
+I (271224) OTA: Downloading 856064 bytes into ota_0 ...
+I (272434) OTA: Download 0% (4096 / 856064 bytes)
+I (273754) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.162 A, load=ON
+I (278754) EDGE_NODE: Telemetry: Vrms=10.4 V, Irms=0.000 A, load=ON
+W (279574) uart_terminal: HW FIFO Overflow
+I (282264) OTA: Download 10% (86016 / 856064 bytes)
+I (283754) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+W (284064) uart_terminal: HW FIFO Overflow
+I (288754) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.096 A, load=ON
+I (293804) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.034 A, load=ON
+I (293854) APP: State report trigger: 30-second interval
+I (293854) APP: ==============================================
+I (293854) APP: PUBLISHING RETAINED DEVICE STATE
+I (293854) APP: Topic : solar/v1/8857212f1440/state
+I (293854) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"eset_reason":"SW_RESET","uptime_s":293,"csq":25,"rssi_dbm":-63,"heap_free":142252,"sensors_valid":true,"voltage_v":0.0,"current_a":0.034,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"downloading","ota_pct":19}
+I (293904) APP: QoS   : 1
+I (293904) APP: Retain: true
+I (293904) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=48551
+I (293904) APP: Retained state publish queued; message ID=48551
+I (293924) APP: ==============================================
+I (293924) APP: Stage 6.7 state report queued.
+I (293924) OTA: Download 20% (172032 / 856064 bytes)
+W (293934) uart_terminal: HW FIFO Overflow
+I (294454) MQTT_LINK: Publish acknowledged; message ID=48551
+I (297314) MQTT_LINK: Heartbeat queued: msg_id=926 count=9 payload={"uptime_s":296,"csq":25,"rssi_dbm":-63,"heap_free":142252,"heap_min":132200,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (297324) MQTT_LINK: CSV,uptime_s,296,heap_free,138888,heap_min,132200,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,9
+I (298074) MQTT_LINK: Publish acknowledged; message ID=926
+I (298804) EDGE_NODE: Telemetry: Vrms=15.6 V, Irms=0.000 A, load=ON
+W (298814) uart_terminal: HW FIFO Overflow
+I (303854) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.150 A, load=ON
+W (304714) uart_terminal: HW FIFO Overflow
+I (308774) OTA: Download 30% (258048 / 856064 bytes)
+I (308904) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.035 A, load=ON
+I (313904) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (318194) OTA: Download 40% (344064 / 856064 bytes)
+W (318224) uart_terminal: HW FIFO Overflow
+I (318954) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.195 A, load=ON
+I (323924) APP: State report trigger: 30-second interval
+I (323924) APP: ==============================================
+I (323924) APP: PUBLISHING RETAINED DEVICE STATE
+I (323924) APP: Topic : solar/v1/8857212f1440/state
+I (323924) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":323,"csq":25,"rssi_dbm":-63,"heap_free":142272,"sensors_valid":true,"voltage_v":0.0,"current_a":0.154,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"downloading","ota_pct":44}
+I (323954) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.154 A, load=ON
+I (323974) APP: Retain: true
+I (323984) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=4865
+I (323984) APP: Retained state publish queued; message ID=4865
+I (323994) APP: =============================================
+I (323994) APP: Stage 6.7 state report queued.
+I (324514) MQTT_LINK: Publish acknowledged; message ID=4865
+W (326054) uart_terminal: HW FIFO Overflow
+I (327344) MQTT_LINK: Heartbeat queued: msg_id=15998 count=10 payload={"uptime_s":326,"csq":25,"rssi_dbm":-63,"heap_free":143812,"heap_min":132200,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (327354) MQTT_LINK: CSV,uptime_s,326,heap_fre,141988,heap_min,132200,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,10
+I (327454) MQTT_LINK: Publish acknowledged; message ID=15998
+I (328604) OTA: Download 50% (430080 / 856064 bytes)
+I (328974) EDGE_NODE: Telemetry: Vrms=16.6 V, Irms=0.000 A, load=ON
+W (329774) uart_terminal: HW FIFO Overflow
+I (333974) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.044 A, load=ON
+I (339024) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.130 A, load=ON
+I (339474) OTA: Download 60% (516096 / 856064 bytes)
+I (344074) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.102 A, load=ON
+I (349124) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.165 A, load=ON
+I (354004) APP: State report trigger: 30-second interval
+I (354004) APP: ==============================================
+I (354004) APP: PUBLISHING RETAINED DEVICE STATE
+I (354004) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":353,"csq":25,"rssi_dbm":-63,"heap_free":143812,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"downloading","ota_pct":69}
+I (354044) APP: QoS   : 1
+I (354044) APP: Retain: true
+I (354054) MQTT_LINK: Publish queued: topic=solar/v1/887212f1440/state qos=1 msg_id=31704
+I (354054) APP: Retained state publish queued; message ID=31704
+I (354064) APP: ==============================================
+I (354074) APP: Stage 6.7 state report queued.
+I (354174) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (354564) MQTT_LINK: Publish acknowledged; message ID=31704
+I (354924) OTA: Download 70% (602112 / 856064 bytes)
+W (354954) uart_terminal: HW FIFO Overflow
+I (357374) MQTT_LINK: Heartbeat queued: msg_id=2715 count=11 payload={"uptime_s":356,"csq":25,"rssi_dbm":-63,"heap_free":142272,"heap_min":132200,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count"I (357384) MQTT_LINK: CV,uptime_s,356,heap_free,140448,heap_min,132200,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,11
+I (358104) MQTT_LINK: Publish acknowledged; message ID=2715
+I (359224) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.100 A, load=ON
+I (364274) EDGE_NODE: Telemetry: Vrms=14.3 V, Irms=0.000 A, load=ON
+I (364884) OTA: Download 80% (688128 / 856064 bytes)
+I (369274) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.089 A, load=ON
+I (374324) EDGE_NODE: Telemetry: Vrms=15.9 V, Irms=0.000 A, load=ON
+I (376834) OTA: Download 90% (774144 / 856064 bytes)
+W (376844) uart_terminal: HW FIFO Overflow
+I (379324) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.180 A, load=ON
+I (384074) APP: State report trigger: 30-second interval
+I (384074) APP: ==============================================
+I (384074) APP: PUBLISHING RETAINED DEVICE STATE
+I (384074) APP: Topic : solar/v1/8857212f1440/state
+I (384074) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":383,"csq":25,"rssi_dbm":-63,"heap_free":142272,"sensors_valid":true,"voltage_v":11.1,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"downloading","ota_pct":96}
+I (384114) APP: QoS   : 1
+I (384114) APP: Retain: true
+I (384124) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=23331
+I (384124) APP: Retained state publish queued; message ID=2331
+I (384144) APP: Stage 6.7 state report queued.================
+I (384374) EDGE_NODE: Telemetry: Vrms=11.1 V, Irms=0.000 A, load=ON
+I (385014) MQTT_LINK: Publish acknowledged; message ID=23331
+W (385074) uart_terminal: HW FIFO Overflow
+I (387404) MQTT_LINK: Heartbeat queued: msg_id=14261 count=12 payload={"uptime_s":386,"csq":25,"rssi_dbm":-63,"heap_free":143812,"heap_min":132200,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0
+I (387414) MQTT_LINK: CSV,uptime_s,386,heap_free,141988,heap_min,132200,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,12
+I (388004) MQTT_LINK: Publish acknowledged; message ID=14261
+I (388034) OTA: Download 100% (856064 / 856064 bytes)
+I (388044) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=21568h (136552) map
+I (388094) esp_image: segment 1: paddr=00041590 vaddr=3ffb0000 size=044b8h ( 17592)
+I (388104) esp_image: segment 2: paddr=00045a50 vaddr=40080000 size=0a5c8h ( 42440)
+I (388114) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=917d8h (595928) map
+I (388154) APP: State report trigger: firmware update phase change
+I (388154) APP: ==============================================
+I (388154) APP: PUBLISHING RETAINED DEVICE STATE
+I (388154) APP: Topic : solar/v1/8857212f1440/state
+I (388164) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":387,"csq":25,"rssi_dbm":-63,"heap_free":180860,"sensors_valid":true,"voltage_v":0.0,"current_a":0.130,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"verifying","ota_pct":0}
+I (388204) APP: QoS   : 1
+I (388204) APP: Retain: true
+I (388214) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=33230
+I (388214) APP: Retained state publish queued; message ID=33230
+I (388214) APP: ==============================================
+I (388224) APP: Stage 6.7 state report queued.
+I (388384) esp_image: segment 4: paddr=000e1800 vaddr=4008a5c8 size=0a12ch ( 41260)
+I (388394) esp_image: segment 5: paddr=000eb934 vaddr=50000000 size=00028h (    40)
+I (388404) esp_image: segment 6: paddr=000eb964 vaddr=00000000 size=0466ch ( 18028)
+I (388414) OTA: SHA-256 verified: c3eab4ed367d7828b7028e82c3e628771accb8abba8f46c636bea23b523ecf44
+W (388414) OTA: No verification hook installed: image accepted on SHA-256 + ESP-IDF image checks only (no signature check).
+I (388434) MQTT_LINK: Publish acknowledged; message ID=33230
+I (388434) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=21568h (136552) map
+I (388504) esp_image: segment 1: paddr=00041590 vaddr=3ffb0000 size=044b8h ( 17592)
+I (388514) esp_image: segment 2: paddr=00045a50 vaddr=40080000 size=0a5c8h ( 42440)
+I (388524) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=917d8h (595928) map
+I (388744) esp_image: segment 4: paddr=000e1800 vaddr=4008a5c8 size=0a12ch ( 41260)
+I (388764) esp_image: segment 5: paddr=000eb934 vaddr=50000000 size=00028h (    40)
+I (388764) esp_image: segment 6: paddr=000eb964 vaddr=00000000 size=0466ch ( 180I (388794) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/event qos=1 msg_id=65305
+I (388794) OTA: Event queued | id=ota-8d793d84 | status=EXECUTED | msg_id=65305
+W (388794) OTA: Boot slot switched to ota_0. Rebooting in 3000 ms to run the new image.
+I (388914) MQTT_LINK: Publish acknowledged; message ID=65305
+I (389384) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.183 A, load=ON
+I (390224) APP: State report trigger: firmware update phase change
+I (390224) APP: ==============================================
+I (390224) APP: PUBLISHING RETAINED DEVICE STATE
+I (390224) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":98,"reset_reason":"SW_RESET","uptime_s":389,"csq":25,"rssi_dbm":-63,"heap_free":183716,"sensors_valid":true,"voltage_v":0.0,"current_a":0.054,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","otI (390264) APP: Retain: true
+I (390274) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=22304
+I (390274) APP: Retained state publish queued; message ID=22304
+I (390284) APP: ==============================================
+I (390504) MQTT_LINK: Publish acknowledged; message ID=22304
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15896
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 12 2026 10:27:27
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (101) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=21568h (136552) map
+I (150) esp_image: segment 1: paddr=00041590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (157) esp_image: segment 2: paddr=00045a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (175) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=917d8h (595928) map
+I (387) esp_image: segment 4: paddr=000e1800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (404) esp_image: segment 5: paddr=000eb934 vaddr=50000000 size=00028h (    40) load
+I (405) esp_image: segment 6: paddr=000eb964 vaddr=00000000 size=0466ch ( 18028)
+I (425) boot: Loaded app from partition at offset 0x20000
+I (425) boot: Disabling RNG early entropy source...
+I (435) cpu_start: Multicore app
+I (443) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (444) cpu_start: Pro cpu start user code
+I (444) cpu_start: cpu freq: 160000000 Hz
+I (445) app_init: Application information:
+I (449) app_init: Project name:     native_ota
+I (453) app_init: App version:      65-study
+I (457) app_init: Compile time:     Dec  6 2026 21:21:47
+I (462) app_init: ELF file SHA256:  621f8c1e9...
+I (467) app_init: ESP-IDF:          v6.1
+I (470) efuse_init: Min chip rev:     v3.1
+I (474) efuse_init: Max chip rev:     v3.99
+I (478) efuse_init: Chip rev:         v3.1
+I (482) heap_init: Initializing. RAM available for dynamic allocation:
+I (488) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (493) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (504) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (510) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (516) spi_flash: detected chip: generic
+I (519) spi_flash: flash io: dio
+I (526) main_task: Started on CPU0
+I (526) main_task: Calling app_main()
+I (526) native_ota_example: OTA example app_main start
+I (536) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (546) native_ota_example: SHA-256 for bootloader: : 364dc9644885ab76cee5cba030ee8dd6e76e3564107c761301e041bdb2165efe
+I (766) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (796) C4EVT: ev=BOOT ver=65-study slot=ota_0 reset=SW state=PENDING_VERIFY last_invalid=none
+I (806) C4EVT: ev=RECORD boots=1 min_ver=0 fails=0 entries=0
+I (806) native_ota_example: ACTUATION TEST: starting (3 cycles)
+E (1006) native_ota_example: ACTUATION TEST: cycle 1, command sent but feedback line is disconnected
+I (1006) C4EVT: ev=SELFTEST method=ACTUATION res=FAIL fault=FB_LOST dur_ms=200
+E (1006) native_ota_example: ACTUATION TEST FAILED: FEEDBACK LOST (feedback line disconnected)
+E (1016) native_ota_example: Diagnostics failed! Start rollback to the previous version ...
+I (1026) C4EVT: ev=ROLLBACK reason=SELFTEST ver=65-study
+I (1336) esp_image: Verifying image signature...
+I (1336) secure_boot_v2: Take trusted digest key(s) from running app
+E (1336) esp_image: Secure boot signature verification failed
+I (1336) esp_image: Calculating simple hash to check for corruption...
+W (1556) esp_image: image valid, signature bad
+E (1556) esp_ota_ops: Rollback is not possible, do not have any suitable apps in slots
+I (1556) native_ota_example: Serial commands ready (CURTAIL)
+I (1566) example_connect: Start example_connect.
+I (1576) wifi:wifi driver task: 3ffc2ee4, prio:23, stack:6656, core=0
+I (1586) wifi:wifi firmware version: e12a754
+I (1586) wifi:wifi certification version: v7.0
+I (1586) wifi:config NVS flash: enabled
+I (1586) wifi:config nano formatting: disabled
+I (1596) wifi:Init data frame dynamic rx buffer num: 32
+I (1596) wifi:Init static rx mgmt buffer num: 5
+I (1606) wifi:Init management short buffer num: 32
+I (1606) wifi:Init dynamic tx buffer num: 32
+I (1616) wifi:Init static rx buffer size: 1600
+I (1616) wifi:Init static rx buffer num: 10
+I (1616) wifi:Init dynamic rx buffer num: 32
+I (1626) wifi_init: rx ba win: 6
+I (1626) wifi_init: accept mbox: 6
+I (1626) wifi_init: tcpip mbox: 32
+I (1636) wifi_init: udp mbox: 6
+I (1636) wifi_init: tcp mbox: 6
+I (1636) wifi_init: tcp tx win: 5760
+I (1646) wifi_init: tcp rx win: 5760
+I (1646) wifi_init: tcp mss: 1440
+I (1646) wifi_init: WiFi IRAM OP enabled
+I (1656) wifi_init: WiFi RX IRAM OP enabled
+I (1656) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+W (1666) phy_init: failed to load RF calibration data (0xffffffff), falling back to full calibration
+I (1736) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(2)
+I (1756) wifi:mode : sta (88:57:21:2f:14:40)
+I (1756) wifi:enable tsf
+I (1756) example_connect: Connecting to ...
+E (1756) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15896
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 12 2026 10:27:27
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (101) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=37a24h (227876) map
+I (182) esp_image: segment 1: paddr=00207a4c vaddr=3ffb0000 size=02d58h ( 11608) load
+I (187) esp_image: segment 2: paddr=0020a7ac vaddr=40080000 size=0586ch ( 22636) load
+I (197) esp_image: segment 3: paddr=00210020 vaddr=400d0020 size=87d50h (556368) map
+I (395) esp_image: segment 4: paddr=00297d78 vaddr=4008586c size=07098h ( 28824) load
+I (407) esp_image: segment 5: paddr=0029ee18 vaddr=50000000 size=00028h (    40) load
+I (414) boot: Loaded app from partition at offset 0x1d0000
+I (414) boot: Disabling RNG early entropy source...
+I (425) cpu_start: Multicore app
+I (434) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (434) cpu_start: Pro cpu start user code
+I (434) cpu_start: cpu freq: 160000000 Hz
+I (436) app_init: Application information:
+I (439) app_init: Project name:     esp32_ppp_cellular
+I (444) app_init: App version:      1.0.0
+I (448) app_init: Compile time:     Dec 12 2026 10:26:42
+I (453) app_init: ELF file SHA256:  4f7ca615c...
+I (457) app_init: ESP-IDF:          v6.1
+I (461) efuse_init: Min chip rev:     v0.0
+I (465) efuse_init: Max chip rev:     v3.99
+I (469) efuse_init: Chip rev:         v3.1
+I (473) heap_init: Initializing. RAM available for dynamic allocation:
+I (479) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (484) heap_init: At 3FFB5AB0 len 0002A550 (169 KiB): DRAM
+I (489) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (495) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (500) heap_init: At 4008C904 len 000136FC (77 KiB): IRAM
+I (507) spi_flash: detected chip: generic
+I (509) spi_flash: flash io: dio
+I (514) main_task: Started on CPU0
+I (514) main_task: Calling app_main()
+I (514) ACTUATOR_HAL: Real SSR output on GPIO13. Initial state: OFF (start disconnected).
+I (524) APP: ==============================================
+I (524) APP: ESP32 PPP Cellular Project
+I (534) APP: Phase 1: Integrated Physical SSR + Sensors
+I (534) APP: ==============================================
+I (544) STATE_STORE: Initialising NVS.
+I (584) STATE_STORE: NVS initialised.
+I (584) STATE_STORE: Namespace: solar_state
+I (584) STATE_STORE: Boot count: 99
+I (584) APP: Persistent boot count: 99
+I (584) CMD_MANAGER: Initialising command manager (physical SSR and sensors).
+I (594) SENSOR_HAL: SSR is OFF. Measuring clamp noise floor...
+I (794) main_task: Returned from app_main()
+I (3744) SENSOR_HAL: Clamp noise: average 18.18 mV, SD 0.19 mV, floor used 18.56 mV RMS
+I (3744) SENSOR_HAL: Measuring voltage noise (only valid if mains to ZMPT is OFF)...
+I (6894) SENSOR_HAL: Voltage noise: 18.26 mV RMS (measured, mains off). Put 0.0183 in VOLT_NOISE_DEFAULT
+I (6894) SENSOR_HAL: Real sensors ready: voltage GPIO35, clamp GPIO34.
+I (6894) CMD_MANAGER: hysical actuator and sensors are ready.
+I (6904) CMD_MANAER: NVS confimation persisence enabled.
+I (6904) CMD_MANAGER: Mock debug topic option: DISABLED
+I (6904 CMD_MANAGER: Command processing task started.
+I (6914) EDE_NODE: Edge node started. ackup trip limit 253.0 V (3 readings in a row).
+I (6924) SAFETY: ==============================================
+I (6924) SAFETY: SAFETY MANAGER READY
+I (6934) SAFETY: Trip latch: clear (trips so far: 0)
+I (6934) SAFETY: Persisted OFF intent: none
+W (6934) SAFETY: ON vrification: voltage sensor NOT declared load-side; ON is confirmed only by load current > 0.10 A.
+I (6954) SAFETY: OFF with wek evidence is reported FAILED (off_not_verifiable).
+I (6954) SAFETY: Over-voltage trip: 253 V, 3 readings in a row.
+I (6964) SAFETY: ==============================================
+I (6964) SAFETY: =============================================
+I (6974) SAFETY: STARTUP DECISIO (SSR output is currently OFF)
+I (6984) ACTUATOR_HAL: SSR set to: ON
+I (7334) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (7744) EDGE_NODE: Reconnect executed. Voltage 0.0 V, current 0.03 A
+W (7744) EDGE_NODE: NOTE: current is about 0 A, so the load may be switched off or not connected.
+W (7744) SAFEY: SSR switched ON (startup: no OFF intent and no trip). Voltage 0.0 V, current 0.027 A. Verification: NOT confirmed (on_not_verifiable).
+I (7754) SAFETY: =============================================
+I (7764) APP: PhysicalSSR, sensors nd safety manger initialised.
+I (7774) OTA: Running image: version=1.0.0 slo=ota_1 state=
+I (7774) NET: =================================================
+I (7774) NET: Phase 1 / Stage 3: PPP over UART
+I (7784) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (7784) NET: ==================================================
+I (7794) uart: queue free spaces: 30
+I (7804) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+                                                                   I (7804) APP:I (7804) NET: Connect attempt (rung 1, failed cycles 0)
+I (7814) NET: State: INIT -> MODEM_CHECK
+I (7814) APP: Stage 6 setup task created.
+I (7814) APP: Waiting for PPP IP acquisition...
+W (7824) OTA: First boot after an update (id=ota-8d793d84, 1.0.0 -> 65-study). Waiting for MQTT before marking the image valid (timeout 180 s).
+W (8314) NET: AT sync attempt 1 failed at 496 ms: ESP_ERR_TIMEOUT
+W (9814) NET: AT sync attempt 2 failed at 1996 ms: ESP_ERR_TIMEOUT
+W (11314) NET: AT sync attempt 3 failed at 3496 ms: ESP_ERR_TIMEOUT
+W (11314) NET: No AT answer - sending +++ escape sequence
+I (12344) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.215 A, load=ON
+I (13514) NET: AT sync OK on attempt 4 (5697 ms)
+I (13524) NET: AT> AT+CFUN=1 | ESP_OK |
+I (15554) NET: SIM ready
+I (15554) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN: READY
+I (15554) NET: State: MODEM_CHECK -> REGISTERING
+I (15564) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (17344) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.206 A, load=ON
+I (17584) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (19604) NET: Registration: CEREG=1 CREG=1 (1=home, 5=roaming)
+I (19614) NET: Signal: CSQ=24 BER=99
+I (19624) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (19624) NET: State: REGISTERING -> DIALING
+I (19624) NET: Entering PPP data mode...
+I (19714) NET: PPP up: IP 100.121.143.125  GW 10.64.64.64  mask 255.255.255.255
+I (19714) esp-netif_lwip-ppp: ppp: Connected
+I (19714) NET: DNS main:   202.69.205.2
+I (19714) NET: DNS backup: 202.69.205.1
+I (19714) APP: PPP is UP.
+I (19724) APP: Running the existing network and HTTPS self-test.
+                                                                I (19724) SELFTEST: ==================================================
+I (19734) SELFTEST: STAGE 3.5 + 3.6: NETWORK AND HTTPS TESTS
+I (19734) SELFTEST: Transport: lwIP sockets / esp_http_client over PPP
+I (19744) SELFTEST: CSV columns follow each test's log entry
+I (19724) NET: NET UP via rung 1 after 11914 ms=======================
+I (19764) NET: State: DIALING -> UP
+I (19854) SELFTEST: [PASS] DNS www.google.com -> 142.251.156.119 (104 ms)
+I (19924) SELFTEST: [PASS] DNS example.com -> 104.20.23.154 (63 ms)
+I (19924) SELFTEST: CSV,dns,example.com,PASS,63,104.20.23.154
+I (20614) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=0 ms first-byte=606 ms
+I (20614) SELFTEST: CSV,http,www.google.com,PASS,200,0,606
+I (22354) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.071 A, load=ON
+I (25374) SELFTEST: [PASS] SNTP clock synchronised: 2026-12-12 06:09:17 UTC
+I (25374) SELFTEST: CSV,sntp,PASS,1797055757
+I (25374) SELFTEST: Application time trust established.
+I (27384) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (29694) esp-x509-crt-bundle: Certificate validated
+I (31204) SELFTEST: HTTPS response status: 200
+I (31204) SELFTEST: HTTPS content length: -1
+I (31204) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=5825 ms
+I (31214) SELFTEST: HTTPS total includesDNS/TCP/TLS/HTTP; it is not TLS-handshake-only timing.
+I (31214) SELFTEST: Heap bytes: before=208328 after=206900 minimum-before=200560 minimum-after=163016
+I (31224) SELFTEST: CSV,https,https://example.com/,PASS,200,5825,20838,206900,20I (31234) SELFTEST: ==================================================
+I (31244) SELFTEST: NETWORK/HTTPS RESULT: 5 / 5 passed
+I (31244) SELFTEST: ==================================================
+I (31254) APP: DNS, HTTP, SNTP and HTTPS checks passed.
+I (31264) APP: Starting the continuous MQTT link service.
+I (31264) MQTT_LINK: Broker: mqtt://52.66.140.249:1883
+I (31274) MQTT_LINK: MQTT username: device-001
+I (31274) MQTT_LINK: MQTT client ID: 8857212f1440
+I (31284) MQTT_LINK: MQTT topic prefix: solar/v1/8857212f1440
+I (1284) MQTT_LINK: MQTT input topic: solar/v1/8857212f1440/in
+I (31294) MQTT_LINK: MQTT output topic: solar/v1/8857212f1440/out
+I (31294) MQTT_LINK: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (31304) MQTT_LINK: MQTT status topic: solar/v1/8857212f1440/status
+I (31304) MQTT_LNK: MQTT keepalive: 60 seconds
+I (31314) MQTT_LINK: MQTT session: persistent, expiry=3600 seconds
+                                                                  I (31324) APP: MQTT service started.
+I (31324) CMD_MANAGER: Command topic: solar/v1/8857212f1440/cmd
+                                                               I (31334) CMD_MANAGER: ACK publish topic: solar/v1/8857212f1440/ack
+I (31334) CMD_MANAGER: Event publish topic: solar/v1/8857212f1440/event
+I (31344) CMD_MANAGER: Command subscription registered: solar/v1/8857212f1440/cmd
+I (31354) APP: Command and debug MQTT subscriptions registered.
+I (31354) APP: Retained state topic: solar/v1/8857212f1440/state
+I (31364) APP: Device ID: 8857212f1440r task created.
+I (31374) APP: MQTT input topic: solar/v1/8857212f1440/in
+I (31384) APP: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (31394) APP: MQTT retained status topic: solar/v1/8857212f1440/status
+I (31394) APP: MQTT retained state topic: solar/v1/8857212f1440/state
+I (31404) APP: MQTT Last Will: retained 'offline', QoS 1; connected status: retained 'online', QoS 1
+I (31414) APP: ==============================================
+I (31414) APP: INTEGRATED FIRMWARE READY
+I (31424) APP: Physical SSR and voltage/current sensors are active.
+I (31424) APP: Safety manager:persisted OFF intent, trip latch,
+I (31434) APP: runtime expiry on trusted time, local over-voltage trip.
+I (31434) APP: Existing MQTT/command behavior remains enabled.
+I (31334) MQTT_LINK: MQTT service task started===============
+I (31454) APP: Stage 6.7 retained state reporter started.
+I (31454) MQTT_LINK: PPP is up; creating MQTT client
+I (31474) MQTT_LINK: Starting MQTT client
+I (31704) MQTT_LINK: Connected to broker; connection count=1
+I (31704) MQTT_LINK: Retained status publish queued: solar/v1/8857212f1440/status=online, msg_id=39755
+I (31704) MQTT_LINK: Subscribe requested: solar/v1/8857212f1440/in (QoS 1)
+I (31714) MQTT_LINK: Extra subscribe requested: solar/v1/8857212f1440/cmd (QoS 1)
+I (31814) MQTT_LINK: Publish acknowledged; message ID=39755
+I (31924) MQTT_LINK: SUBACK received; message ID=33371
+I (31924) MQTT_LINK: SUBACK received; message ID=30446
+I (32414) EDGE_NODE: Telemetry: Vrms=15.5 V, Irms=0.000 A, load=ON
+I (32464) APP: State report trigger: MQTT connection/reconnection
+I (32464) APP: ==============================================
+I (32464) APP: PUBLISHING RETAINED DEVICE STATE
+I (32464) APP: Topic : solar/v1/8857212f1440/ste
+I (32464) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":31,"csq":24,"rssi_dbm":-65,"heap_free":193472,"sensors_valid":true,"voltage_v":15.5,"current_a":0.000,"trip_latched":false,"trip_ount":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (32504) APP: QoS   : 1
+I (32504) APP: Retain: true
+I (32514) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=2660
+I (32514) APP: Retained state publish queued; message ID=2660
+I (32524) APP: ==============================================
+I (32524) APP: Stage 6.7 state report queued.
+I (32654) MQTT_LINK: Publish acknowledged; message ID=2660
+I (34984) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/event qos=1 msg_id=5248
+I (34984) OTA: Event queued | id=ota-8d793d84 | status=FAILED reason=rolled_back | msg_id=5248
+I (35114) MQTT_LINK: Publish acknowledged; message ID=5248
+I (37414) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (42464) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.065 A, load=ON
+I (47464) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.077 A, load=ON
+I (52514) EDGE_NODE: Telemetry: Vrms=15.7 V, Irms=0.095 A, load=ON
+I (57514) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.094 A, load=ON
+I (61474) MQTT_LINK: Heartbeat queued: msg_id=42873 count=1 payload={"uptime_s":60,"csq":24,"rssi_dbm":-65,"heap_free":197004,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (61484) MQTT_LINK: CSV,uptime_s,60,heap_free,195056,heap_min,163016,ppp_up,1,net_state,UP,recoveryount,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,1
+I (61614) MQTT_LINK: Publish acknowledged; message ID=42873
+I (62534) APP: State report trigger: 30-second interval
+I (62534) APP: ==============================================
+I (62534) APP: PUBLISHING RETAINED DEVICE STATE
+I (62534) APP: Topic : solar/v1/8857212f1440/state
+I (62534) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":62,"csq":24,"rssi_dbm":-65,"heap_free":196884,"sensors_valid":true,"oltage_v":19.5,"current_a":0.095,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (62564) EDGE_NODE: Telemetry Vrms=18.9 V, Irms=0.095 A, load=ON
+I (62584) APP: QoS   : 1
+I (62584) APP: Retain: true
+I (62584) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msgI (62594) APP: Retained state publish queued; message ID=30995
+I (62594) APP: ==============================================
+I (62604) APP: Stage 6.7 state report queued.
+I (62724) MQTT_LINK: Publish acknowledged; message ID=30995
+I (67584) EDGE_NODE: Telemetry: Vrms=11.9 V, Irms=0.078 A, load=ON
+I (72584) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.142 A, load=ON
+I (77634) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.095 A, load=ON
+I (82634) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.180 A, load=ON
+I (87684) EDGE_NODE: Telemetry: Vrms=13.8 V, Irms=0.110 A, load=ON
+I (91494) MQTT_LINK: Heartbeat queued: msg_id=35018 count=2 payload={"uptime_s":90,"csq":24,"rssi_dbm":-65,"heap_free":196672,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (91504) MQTT_LINK: CSV,uptime_s,91,heap_free,194844,heap_min163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,2
+I (91604) MQTT_LINK: Publish acknowledged; message ID=35018
+I (92604) APP: State report trigger: 30-second interval
+I (92604) APP: ==============================================
+I (92604) APP: Topic : solar/v1/8857212f1440/state
+I (92604) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":92,"csq":24,"rssi_dbm":-65,"heap_free":196672,"sensors_valid":true,"voltage_v":0.0,"current_a":0.112,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (92644) APP: QoS   : 1
+I (92644) APP: Retain: true
+I (92654) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=34620
+I (92664) APP: ==============================================0
+I (92664) APP: Stage 6.7 state report queued.
+I (92684) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.112 A, load=ON
+I (93354) MQTT_LINK: Publish acknowledged; message ID=34620
+I (97734) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.152 A, load=ON
+I (102784) EDGE_NODE: Telemetry: Vrms=10.6 V, Irms=0.119 A, load=ON
+I (107784) EDGE_NODE: Telemetry: Vrms=10.5 V, Irms=0.160 A, load=ON
+I (112834) EDGE_NODE: Telemetry: Vrms=16.4 V, Irms=0.126 A, load=ON
+I (117884) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.163 A, load=ON
+I (121514) MQTT_LINK: Heartbeat queued: msg_id=59111 count=3 payload={"uptime_s":121,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count"I (121524) MQTT_LINK: CSV,uptime_s,121,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,3
+I (121624) MQTT_LINK: Publish acknowledged; message ID=59111
+I (122674) APP: State report trigger: 30-second interval
+I (122674) APP: ==============================================
+I (122674) APP: Topic : solar/v1/8857212f1440/state
+I (122674) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":122,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":18.1,"current_a":0.074,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0"I (122714) APP: Retain: true
+I (122724) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=16791
+I (122724) APP: Retained state publish queued; message ID=16791
+I (122734) APP: ==============================================
+I (122734) APP: Stage 6.7 state report queued.
+I (122864) MQTT_LINK: Publish acknowledged; message ID=16791
+I (122894) EDGE_NODE: Telemetry: Vrms=18.1 V, Irms=0.081 A, load=ON
+I (127944) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.109 A, load=ON
+I (132994) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.123 A, load=ON
+I (137994) EDGE_NODE: Telemetry: Vrms=17.0 V, Irms=0.055 A, load=ON
+I (143044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.071 A, load=ON
+I (148044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (151544) MQTT_LINK: Heartbeat queued: msg_id=15863 count=4 payload={"uptime_s":151,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (151554) MQTT_LINK: CSV,uptime_s,151,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_cI (151664) MQTT_LINK: Publish acknowledged; message ID=15863
+I (152744) APP: State report trigger: 30-second interval
+I (152744) APP: ==============================================
+I (152744) APP: Topic : solar/v1/8857212f1440/state
+I (152744) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":152,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.205,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (152784) APP: QoS   : 1
+I (152784) APP: Retain: true
+I (152794) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=60484
+I (152794) APP: Retained state publish queued; message ID=60484
+I (152804) APP: ==============================================
+I (152804) APP: Stage 6.7 state report queued.
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒152924) MQTT_LINK: Publish acknowledged; message ID=60484
+I (153044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.205 A, load=ON
+I (158044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.142 A, load=ON
+I (163044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (168044) EDGE_NODE: Telemetry: Vrms=15.6 V, Irms=0.000 A, load=ON
+I (173044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (178094) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (181574) MQTT_LINK: Heartbeat queued: msg_id=17571 count=5 payload={"uptime_s":181,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":16016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (181584) MQTT_LINK: CSV,uptime_s,181,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,5
+I (181684) MQTT_LINK: Publish acknowledged; message ID=17571
+I (182814) APP: State report trigger: 30-second interval
+I (182814) APP: ==============================================
+I (182814) APP: PUBLISHING RETAINED DEVICE STATE
+I (182814) APP: Topic : solar/v1/8857212f1440/state
+                                                   I (182814) APP: State : {"device_id":"8857212f1440","actual_state":"ON""desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":182,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":14.7,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (182854) APP: QoS   : 1
+I (182854) APP: Retain: true
+I (182864) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=22608
+I (182864) APP: Retained state publish queued; message ID=22608
+I (182874) APP: ==============================================
+I (182874) APP: Stage 6.7 state report queued.
+I (183004) MQTT_LINK: Publish acknowledged; message ID=22608
+I (183104) EDGE_NODE: Telemetry: Vrms=13.8 V, Irms=0.000 A, load=ON
+I (188154) EDGE_NODE: Telemetry: Vrms=12.9 V, Irms=0.000 A, load=ON
+I (193204) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (198254) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.038 A, load=ON
+I (203254) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.156 A, load=ON
+I (208304) EDGE_NODE: Telemetry: Vrms=14.8 V, Irms=0.000 A, load=ON
+I (211604) MQTT_LINK: Heartbeat queued: msg_id=2209 count=6 payload={"uptime_s":211,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_coun":1,"mqtt_loss_count":0}
+I (211614) MQTT_LINK: CSV,uptime_s,211,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,6
+I (211724) MQTT_LINK: Publish acknowledged; message ID=2209
+I (212884) APP: State report trigger: 30-second interval
+I (212884) APP: ==============================================
+I (212884) APP: PUBLISHING RETAINED DEVICE STATE
+I (212884) APP: Topic : solar/v1/8857212f1440/state
+I (12884) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":212,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.093,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (212924) APP: Retain: true
+I (212934) MQTT_LINK: Publish queued: topic=solar/v1/887212f1440/state qos=1 msg_id=64605
+I (212934) APP: Retained statepublish queued; message ID=64605
+I (212944) APP: ==============================================
+I (212944) APP: Stage 6.7 state report queued.
+I (213064) MQTT_LINK: Publish acknowledged; message ID=64605
+I (213304) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (218304) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (223304) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.045 A, load=ON
+I (228304) EDGE_NODE: Telemetry: Vrms=13.9 V, Irms=0.000 A, load=ON
+I (233354) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.161 A, load=ON
+I (238404) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (241634) MQTT_LINK: Heartbeat queued: msg_id=52055 count=7 payload={"uptime_s":241,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"p_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (241644) MQTT_LINK: CSV,uptime_s,241,heap_free,194452,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,7
+I (241744) MQTT_LINK: Publish acknowledged; message ID=52055
+I (242954) APP: State report trigger: 30-second interval
+I (242954) APP: ==============================================
+I (242954) APP: PUBLISHING RETAINED DEVICE STATE
+I (242954) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":242,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":12.3,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (242994) APP: QoS   : 1
+I (243004) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=15617
+I (243004) APP: Retained state publish queued; message ID=15617
+I (243014) APP: ==============================================
+I (243014) APP: Stage 6.7 state report queued.
+I (243154) MQTT_LINK: Publish acknowledged; message ID=15617
+I (243414) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (248464) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.156 A, load=ON
+I (253514) EDGE_NODE: Telemetry: Vrms=15.4 V, Irms=0.000 A, load=ON
+I (258564) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.154 A, load=ON
+I (263614) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (268614) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (271664) MQTT_LINK: Heartbeat queued: msg_id=37264 count=8 payload={"uptime_s":271,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (271674) MQTT_LINK: CSV,uptime_s,271,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,8
+I (271784) MQTT_LINK: Publish acknowledged; message ID=37264
+I (273024) APP: State report trigger: 30-second interval
+I (273024) APP: ==============================================
+I (273024) APP: PUBLISHING RETAINED DEVICE STATE
+I (273024) APP: Topic : solar/v1/8857212f1440/state
+I (273024) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":272,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.094,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (273064) APP: QoS   : 1
+I (273064) APP: Retain: true
+I (273074) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=21741
+I (273074) APP: Retained state publish queued; message ID=21741
+I (273084) APP: ==============================================
+                                                              I (273084) APP: Stage 6.7 state report queued.
+I (273204) MQTT_LINK: Publish acknowledged; message ID=21741
+I (273664) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.162 A, load=ON
+I (278664) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (283664) EDGE_NODE: Telemetry: Vrms=15.8 V, Irms=0.000 A, load=ON
+I (288664) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.200 A, load=ON
+I (293664) EDGE_NODE: Telemetry: Vrms=15.3 V, Irms=0.000 A, load=ON
+I (298664) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.123 A, load=ON
+I (301694) MQTT_LINK: Heartbeat queued: msg_id=46054 count=9 payload={"uptime_s":301,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (301704) MQTT_LINK: CSV,uptime_s,301,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,9
+I (301804) MQTT_LINK: Publish acknowledged; message ID=46054
+I (303094) APP: State report trigger: 30-second interval
+I (303094) APP: ==============================================
+I (303094) APP: PUBLISHING RETAINED DEVICE STATE
+I (303094) APP: Topic : solar/v1/8857212f1440/state
+I (303094) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":ull,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":302,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (303134) APP: QoS   : 1
+I (303134) APP: Retain: true
+I (303144) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msI (303144) APP: Retained state publish queued; message ID=11818
+I (303154) APP: ==============================================
+I (303154) APP: Stage 6.7 state report queued.
+I (303314) MQTT_LINK: Publish acknowledged; message ID=11818
+I (303674) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (308674) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (313674) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (318724) EDGE_NODE: Telemetry: Vrms=11.7 V, Irms=0.000 A, load=ON
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒(323774) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (328774) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.081 A, load=ON
+I (331724) MQTT_LINK: Heartbeat queued: msg_id=11672 count=10 payload={"uptime_s":331,"csq":24,"rssi_dbm":-65,"heap_free":196268,"hap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (331734) MQTT_LINK: CSV,uptime_s,331,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,10
+I (331844) MQTT_LINK: Publish acknowledged; message ID=11672
+I (333164) APP: State report trigger: 30-second interval
+I (333164) APP: ==============================================
+I (333164) APP: PUBLISHING RETAINED DEVICE STATE
+I (333164) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":32,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.118,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (333204) APP: Retain: true
+I (333214) MQTT_LINK: Publish queued: topic=solar/v1/8857212f140/state qos=1 msgI (333214) APP: Retained state publish queued; message ID=20511
+I (333224) APP: ==============================================
+I (333224) APP: Stage 6.7 state report queued.
+I (333354) MQTT_LINK: Publish acknowledged; message ID=20511
+I (333824) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (338824) EDGE_NODE: Telemetry: Vrms=11.5 V, Irms=0.000 A, load=ON
+I (343874) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.140 A, load=ON
+I (348874) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (353874) EDGE_NODE: Telemetry: Vrms=11.4 V, Irms=0.000 A, load=ON
+I (358924) EDGE_NODE: Telemetry: Vrms=15.4 V, Irms=0.000 A, load=ON
+I (361754) MQTT_LINK: Heartbeat queued: msg_id=31256 count=11 payload={"uptime_s":361,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_countI (361764) MQTT_LINK: CSV,uptime_s,361,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,11
+I (361854) MQTT_LINK: Publish acknowledged; message ID=31256
+I (363234) APP: State report trigger: 30-second interval
+I (363234) APP: ==============================================
+I (363234) APP: PUBLISHING RETAINED DEVICE STATE
+I (363234) APP: Topic : solar/v1/8857212f1440/state
+I (363234) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":362,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":11.1,"current_a":0.011,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (363274) APP: QoS   : 1
+I (363274) APP: Retain: true
+I (363284) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=22268
+I (363284) APP: Retained state publish queued; message ID=22268
+I (363294) APP: Stage 6.7 state report queued.================
+I (363414) MQTT_LINK: Publish acknowledged; message ID=22268
+I (363934) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (368984) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.213 A, load=ON
+I (373984) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.045 A, load=ON
+I (379034) EDGE_NODE: Telemetry: Vrms=16.2 V, Irms=0.042 A, load=ON
+I (384034) EDGE_NODE: Telemetry: Vrms=15.2 V, Irms=0.073 A, load=ON
+I (389084) EDGE_NODE: Telemetry: Vrms=17.8 V, Irms=0.067 A, load=ON
+I (391784) MQTT_LINK: Heartbeat queued: msg_id=34009 count=12 payload={"uptime_s":391,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (391794) MQTT_LINK: CSV,uptime_s,391,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,12
+I (391894) MQTT_LINK: Publish acknowledged; message ID=34009
+I (393304) APP: State report trigger: 30-second interval
+I (393304) APP: ==============================================
+I (393304) APP: Topic : solar/v1/8857212f1440/state
+I (393304) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PAC_RESET","uptime_s":392,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":13.0,"current_a":0.059,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (393344) APP: QoS   : 1
+I (393344) APP: Retain: true
+I (393354) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=43362
+I (393354) APP: Retained state publish queued; message ID=43362
+I (393364) APP: ==============================================
+I (393494) MQTT_LINK: Publish acknowledged; message ID=43362
+I (394084) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.054 A, load=ON
+I (399134) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.169 A, load=ON
+I (404134) EDGE_NODE: Telemetry: Vrms=15.7 V, Irms=0.040 A, load=ON
+I (409184) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.080 A, load=ON
+I (414184) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.115 A, load=ON
+I (419234) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.226 A, load=ON
+I (421814) MQTT_LINK: Heartbeat queued: msg_id=36982 count=13 payload={"uptime_s":421,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_countI (421824) MQTT_LINK: CSV,uptime_s,421,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,13
+I (421914) MQTT_LINK: Publish acknowledged; message ID=36982
+I (423374) APP: State report trigger: 30-second interval
+I (423374) APP: ==============================================
+I (423374) APP: Topic : solar/v1/8857212f1440/state
+I (423374) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":422,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.068,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (423414) APP: QoS   : 1
+I (423414) APP: Retain: true
+I (423424) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=38384
+I (423424) APP: Retained state publish queued; message ID=38384
+I (423434) APP: Stage 6.7 state report queued.================
+I (423584) MQTT_LINK: Publish acknowledged; message ID=38384
+I (424244) EDGE_NODE: Telemetry: Vrms=11.0 V, Irms=0.049 A, load=ON
+I (429244) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.060 A, load=ON
+I (434294) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.157 A, load=ON
+I (439344) EDGE_NODE: Telemetry: Vrms=13.0 V, Irms=0.000 A, load=ON
+I (444394) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.222 A, load=ON
+I (449394) EDGE_NODE: Telemetry: Vrms=17.3 V, Irms=0.052 A, load=ON
+I (451844) MQTT_LINK: Heartbeat queued: msg_id=44212 count=14 payload={"uptime_s":451,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (451854) MQTT_LINK: CSV,uptime_s,451,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,14
+I (451964) MQTT_LINK: Publish acknowledged; message ID=44212
+I (453444) APP: State report trigger: 30-second interval
+I (453444) APP: ==============================================
+I (453444) APP: PUBLISHING RETAINED DEVICE STATE
+I (453444) APP: Topic : solar/v1/8857212f1440/state
+I (453444) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":452,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.131,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (453484) APP: QoS   : 1
+I (453484) APP: Retain: true
+I (453494) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=9494
+I (453494) APP: Retained state publish queued; message ID=9494
+I (453504) APP: Stage 6.7 state report queued.================
+I (453644) MQTT_LINK: Publish acknowledged; message ID=9494
+I (454444) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.211 A, load=ON
+I (459494) EDGE_NODE: Telemetry: Vrms=16.4 V, Irms=0.059 A, load=ON
+I (464544) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.200 A, load=ON
+I (469594) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (474594) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (479594) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (481874) MQTT_LINK: Heartbeat queued: msg_id=46724 count=15 payload={"uptime_s":481,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (481884) MQTT_LINK: CSV,uptime_s,481,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,15
+I (481994) MQTT_LINK: Publish acknowledged; message ID=46724
+I (483514) APP: State report trigger: 30-second interval
+I (483514) APP: ==============================================
+I (483514) APP: Topic : solar/v1/8857212f1440/state
+I (483514) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":483,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (483554) APP: QoS   : 1
+                         I (483554) APP: Retain: true
+I (483564) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=36953
+I (483564) APP: Retained state publish queued; message ID=36953
+                                                               I (483574) APP: ==============================================
+I (483574) APP: Stage 6.7 state report queued.
+I (483694) MQTT_LINK: Publish acknowledged; message ID=36953
+I (484604) EDGE_NODE: Telemetry: Vrms=11.9 V, Irms=0.032 A, load=ON
+I (489604) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.177 A, load=ON
+I (494604) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (499604) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.204 A, load=ON
+I (504654) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (509704) EDGE_NODE: Telemetry: Vrms=14.9 V, Irms=0.000 A, load=ON
+I (511904) MQTT_LINK: Heartbeat queued: msg_id=48888 count=16 payload={"uptime_s":511,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_countI (511914) MQTT_LINK: CSV,uptime_s,511,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,16
+I (512014) MQTT_LINK: Publish acknowledged; message ID=48888
+I (513584) APP: State report trigger: 30-second interval
+I (513584) APP: ==============================================
+I (513584) APP: PUBLISHING RETAINED DEVICE STATE
+I (513584) APP: Topic : solar/v1/8857212f1440/state
+I (513584) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state"null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":513,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":0.0,"current_a":0.022,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (513624) APP: QoS   : 1
+I (513624) APP: Retain: true
+I (513634) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=15690
+I (513634) APP: Retained state publish queued; message ID=15690
+I (513644) APP: ==============================================
+I (513644) APP: Stage 6.7 state report queued.
+I (513834) MQTT_LINK: Publish acknowledged; message ID=15690
+I (514704) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.048 A, load=ON
+I (519754) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.209 A, load=ON
+I (524804) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (529854) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (534904) EDGE_NODE: Telemetry: Vrms=12.7 V, Irms=0.017 A, load=ON
+I (539904) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.054 A, load=ON
+I (541934) MQTT_LINK: Heartbeat queued: msg_id=5571 count=17 payload={"uptime_s":541,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (541944) MQTT_LINK: CSV,uptime_s,541,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_cI (542054) MQTT_LINK: Publish acknowledged; message ID=5571
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒ (543654) APP: State report trigger: 30-second interval
+I (543654) APP: ==============================================
+I (543654) APP: PUBLISHING RETAINED DEVICE STATE
+I (543654) APP: Topic : solar/v1/8857212f1440/state
+I (543654) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":543,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":0.0,"current_a":0.028,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":,"cut_fault":false,"fw":"1.0.0","I (543694) APP: Retain: true
+I (543704) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=12985
+I (543704) APP:Retained state publish queued; message ID=12985
+I (543714) APP: ==============================================
+I (543714) APP: Stage 6.7 state report queued.
+I (543844) MQTT_LINK: Publish acknowledged; message ID=12985
+I (544914) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.100 A, load=ON
+I (549914) EDGE_NODE: Telemetry: Vrms=15.6 V, Irms=0.000 A, load=ON
+I (554964) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.136 A, load=ON
+I (560014) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.073 A, load=ON
+I (565064) EDGE_NODE: Telemetry: Vrms=10.3 V, Irms=0.064 A, load=ON
+I (570064) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.205 A, load=ON
+I (571964) MQTT_LINK: Heartbeat queued: msg_id=65335 count=18 payload={"uptime_s":571,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (571974) MQTT_LINK: CSV,uptime_s,571,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,18
+I (572074) MQTT_LINK: Publish acknowledged; message ID=65335
+I (573724) APP: State report trigger: 30-second interval
+I (573724) APP: ==============================================
+I (573724) APP: PUBLISHING RETAINED DEVICE STATE
+I (573724) APP: Topic : solar/v1/8857212f1440/state
+I (573724) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":573,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":18.2,"current_a":0.047,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (573764) APP: QoS   : 1
+I (573764) APP: Retain: true
+I (573774) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=9368
+I (573774) APP: Retained state publish queued; message ID=9368
+I (573784) APP: ==============================================
+I (573784) APP: Stage 6.7 state report queued.
+I (573914) MQTT_LINK: Publish acknowledged; message ID=9368
+I (575114) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.075 A, load=ON
+I (580114) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.068 A, load=ON
+I (585164) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.140 A, load=ON
+I (590164) EDGE_NODE: Telemetry: Vrms=15.9 V, Irms=0.027 A, load=ON
+I (595214) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.201 A, load=ON
+I (600264) EDGE_NODE: Telemetry: Vrms=14.6 V, Irms=0.034 A, load=ON
+I (601994) MQTT_LINK: Heartbeat queued: msg_id=18521 count=19 payload={"uptime_s":601,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (602004) MQTT_LINK: CSV,uptime_s,601,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_cI (602114) MQTT_LINK: Publish acknowledged; message ID=18521
+I (603794) APP: State report trigger: 30-second interval
+I (603794) APP: ==============================================
+I (603794) APP: PUBLISHING RETAINED DEVICE STATE
+I (603794) APP: Topic : solar/v1/8857212f1440/state
+I (603794) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":603,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idl","ota_pct":0}
+I (603834) APP: QoS   : 1
+I (603834) APP: Retain: true
+I (603844) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=28810
+I (603844) APP: Retained state publish queued; message ID=28810
+I (03854) APP: ==============================================
+                                                             I (603854) APP: Stage 6.7 state report queued.
+I (603974) MQTT_LINK: Publish acknowledged; message ID=28810
+I (605274) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.095 A, load=ON
+I (610324) EDGE_NODE: Telemetry: Vrms=17.1 V, Irms=0.013 A, load=ON
+I (615324) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.071 A, load=ON
+I (620324) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (625374) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.203 A, load=ON
+I (630374) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.206 A, load=ON
+I (632024) MQTT_LINK: Heartbeat queued: msg_id=29961 count=20 payload={"uptime_s":631,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (632034) MQTT_LINK: CSV,uptime_s,631,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,20
+I (632134) MQTT_LINK: Publish acknowledged; message ID=29961
+I (633864) APP: State report trigger: 30-second interval
+I (633864) APP: ==============================================
+I (633864) APP: PUBLISHING RETAINED DEVICE STATE
+I (633864) APP: Topic : solar/v1/8857212f1440/state
+I (633864) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":633,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"volage_v":0.0,"current_a":0.211,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (633904) APP: QoS   : 1
+I (633904) APP: Retain: true
+I (633914) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=7953
+I (633914) APP: Retaied state publish queued; message ID=7953
+I (634054) MQTT_LINK: Publish acknowledged; message ID=7953===
+I (635424) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.219 A, load=ON
+I (640474) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.048 A, load=ON
+I (645524) EDGE_NODE: Telemetry: Vrms=13.8 V, Irms=0.000 A, load=ON
+I (650574) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒(655574) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.175 A, load=ON
+I (660574) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.152 A, load=ON
+I (662054) MQTT_LINK: Heartbeat queued: msg_id=3068 count=21 payload={"uptime_s":661,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","et_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":I (662064) MQTT_LINK: CSV,uptime_s,661,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,21
+I (662184) MQTT_LINK: Publish acknowledged; message ID=3068
+I (663934) APP: State report trigger: 30-second interval
+I (663934) APP: ==============================================
+I (663934) APP: PUBLISHING RETAINED DEVICE STATE
+I (663934) APP: Topic : solar/v1/8857212f1440/state
+I (663934) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":663,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (663974) APP: QoS   : 1
+I (663974) APP: Retain: true
+I (663984) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=12048
+I (663984) APP: Retained state publish queued; message ID=12048
+I (663994) APP: ==============================================
+I (664144) MQTT_LINK: Publish acknowledged; message ID=12048
+I (665584) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (670634) EDGE_NODE: Telemetry: Vrms=14.3 V, Irms=0.000 A, load=ON
+I (675634) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.180 A, load=ON
+I (680634) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (685684) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (690734) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (692084) MQTT_LINK: Heartbeat queued: msg_id=12198 count=22 payload={"uptime_s":691,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recoveryount":0,"mqtt_connect_count":1,"mqtt_loss_count":I (692094) MQTT_LINK: CSV,uptime_s,691,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbea_count,22
+I (692224) MQTT_LINK: Publish acknowledged; message ID=12198
+I (694004) APP: State report trigger: 30-second interval
+I (694004) APP: ==============================================
+I (694004) APP: PUBLISHING RETAINED DEVICE STATE
+I (694004) APP: Topic : solar/v1/8857212f1440/state
+I (694004) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":693,"csq":24,"rssi_dbm":-5,"heap_free":196264,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (694044) APP: Retain: true
+I (694054) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=42930
+I (694054) APP: Retained state publish queued; message ID=42930
+I (694064) APP: ==============================================
+I (694064) APP: Stage 6.7 state report queued.
+I (694194) MQTT_LINK: Publish acknowledged; message ID=42930
+I (695734) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.026 A, load=ON
+I (700784) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.155 A, load=ON
+I (705784) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.210 A, load=ON
+I (710784) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.211 A, load=ON
+I (715834) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.092 A, load=ON
+I (720834) EDGE_NODE: Telemetry: Vrms=15.5 V, Irms=0.045 A, load=ON
+I (722114) MQTT_LINK: Heartbeat queued: msg_id=29516 count=23 payload={"uptime_s":721,"csq":24,"rssi_dbm":-65,"heap_free":196476,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"qtt_loss_count"I (722124) MQTT_LINK: CSV,uptime_s,721,heap_free,194656,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,23
+I (722224) MQTT_LINK: Publish acknowledged; message ID=29516
+I (724074) APP: State report trigger: 30-second interval
+I (724074) APP: ==============================================
+I (724074) APP: PUBLISHING RETAINED DEVICE STATE
+I (724074) APP: Topic : solar/v1/8857212f1440/state
+I (724074) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":723,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":14.3,"current_a":0.011,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (724114) APP: QoS   : 1
+I (724124) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=51159
+I (724124) APP: Retained state publish queued; message ID=51159
+I (724134) APP: ==============================================
+I (724144) APP: Stage 6.7 state report queued.
+I (724254) MQTT_LINK: Publish acknowledged; message ID=51159
+I (725844) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.046 A, load=ON
+I (730844) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.230 A, load=ON
+I (735844) EDGE_NODE: Telemetry: Vrms=17.0 V, Irms=0.056 A, load=ON
+I (740894) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.213 A, load=ON
+I (745894) EDGE_NODE: Telemetry: Vrms=14.3 V, Irms=0.041 A, load=ON
+I (750944) EDGE_NODE: Telemetry: Vrms=15.3 V, Irms=0.055 A, load=ON
+I (752144) MQTT_LINK: Heartbeat queued: msg_id=9700 count=24 payload={"uptime_s":751,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (752154) MQTT_LINK: CSV,uptime_s,751,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,24
+I (752254) MQTT_LINK: Publish acknowledged; message ID=9700
+I (754174) APP: State report trigger: 30-second interval
+I (754174) APP: ==============================================
+I (754174) APP: PUBLISHING RETAINED DEVICE STATE
+I (754174) APP: Topic : solar/v1/8857212f1440/state
+I (754174) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":753,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (754214) APP: QoS   : 1
+I (754214) APP: Retain: true
+I (754224) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msI (754224) APP: Retained state publish queued; message ID=35386
+I (754234) APP: ==============================================
+I (754354) MQTT_LINK: Publish acknowledged; message ID=35386
+I (755994) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.061 A, load=ON
+I (761044) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.233 A, load=ON
+I (766094) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.154 A, load=ON
+I (771144) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.056 A, load=ON
+I (776194) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.051 A, load=ON
+I (781244) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.075 A, load=ON
+I (782174) MQTT_LINK: Heartbeat queued: msg_id=11099 count=25 payload={"uptime_s":781,"csq":24,"rssi_dbm":-65,"heap_free":196476,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_countI (782184) MQTT_LINK: CSV,uptime_s,781,eap_free,194656,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,25
+I (782354) MQTT_LINK: Publish acknowledged; message ID=11099
+I (784244) APP: State report trigger: 30-second interval
+I (784244) APP: ==============================================
+I (784244) APP: PUBLISHING RETAINED DEVICE STATE
+I (784244) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"lst_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":783,"csq":24,"rssi_bm":-65,"heapfree":196264,"sensors_valid":true,"voltage_v":0.0,"current_a":0.206,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (784284) APP: QoS   : 1
+I (784284) APP: Retain: true
+I (784294) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=49930
+I (784294) APP: Retained state publish queued; message ID=49930
+I (784304) APP: ==============================================
+I (784304) APP: Stage 6.7 state report queued.
+I (784544) MQTT_LINK: Publish acknowledged; message ID=49930
+I (786254) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.166 A, load=ON
+I (791304) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.085 A, load=ON
+I (796354) EDGE_NODE: Telemetry: Vrms=14.8 V, Irms=0.000 A, load=ON
+I (801354) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.111 A, load=ON
+I (806404) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.191 A, load=ON
+I (811454) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.191 A, load=ON
+I (812204) MQTT_LINK: Heartbeat queued: msg_id=54193 count=26 payload={"uptime_s":811,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (812214) MQTT_LINK: CSV,uptime_s,811,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,26
+I (812314) MQTT_LINK: Publish acknowledged; message ID=54193
+I (814314) APP: State report trigger: 30-second interval
+I (814314) APP: ==============================================
+I (814314) APP: PUBLISHING RETAINED DEVICE STATE
+I (814314) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":nul,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":813,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":0.0,"current_a":0.191,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (814354) APP: QoS   : 1
+I (814354) APP: Retain: true
+I (814364) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=49993
+I (814364) APP: Retained state publish queued; message ID=49993
+I (814374) APP: Stage 6.7 state report queued.================
+                                              I (814504) MQTT_LINK: Publish acknowledged; message ID=49993
+I (816454) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.187 A, load=ON
+I (821454) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.176 A, load=ON
+I (826504) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.075 A, load=ON
+I (831554) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (836604) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.050 A, load=ON
+I (841604) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (842234) MQTT_LINK: Heartbeat queued: msg_id=31114 count=27 payload={"uptime_s":841,"csq":24,"rssi_dbm":-65,"heap_free":196264,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (842244) MQTT_LINK: CSV,uptime_s,841,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,27
+I (842344) MQTT_LINK: Publish acknowledged; message ID=31114
+I (844384) APP: State report trigger: 30-second interval
+I (844384) APP: ==============================================
+I (844384) APP: PUBLISHING RETAINED DEVICE STATE
+I (844384) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":843,"csq":24,"rssi_dbm":-65,"heap_free":196264,"sensors_valid":true,"voltage_v":14.9,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (844424) APP: QoS   : 1
+I (844424) APP: Retain: true
+I (844434) MQTT_LINK: Publish queued: topic=solar/v1/8857212f144/state qos=1 msg_id=34739
+I (844434) APP: Retained state publish queued; message ID=34739
+I (844444) APP: ==============================================
+I (844454) APP: Stage 6.7 state report queued.
+I (844624) MQTT_LINK: Publish acknowledged; message ID=34739
+I (846614) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (851664) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.086 A, load=ON
+I (856664) EDGE_NODE: Telemetry: Vrms=15.0 V, Irms=0.000 A, load=ON
+I (861714) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (866764) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.186 A, load=ON
+I (871814) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (872264) MQTT_LINK: Heartbeat queued: msg_id=57535 count=28 payload={"uptime_s":871,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (872274) MQTT_LINK: CSV,uptime_s,871,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,28
+I (872734) MQTT_LINK: Publish acknowledged; message ID=57535
+I (874454) APP: State report trigger: 30-second interval
+I (874454) APP: ==============================================
+I (874454) APP: PUBLISHING RETAINED DEVICE STATE
+I (874454) APP: Topic : solar/v1/8857212f1440/state
+I (874454) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":873,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0",I (874494) APP: Retain: true
+I (874504) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=28091
+I (874514) APP: ==============================================1
+I (874514) APP: Stage 6.7 state report queued.
+I (874634) MQTT_LINK: Publish acknowledged; message ID=28091
+I (876864) EDGE_NODE: Telemetry: Vrms=14.0 V, Irms=0.000 A, load=ON
+I (881864) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (886914) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.120 A, load=ON
+I (891914) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.196 A, load=ON
+I (896964) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.070 A, load=ON
+I (902014) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.035 A, load=ON
+I (902294) MQTT_LINK: Heartbeat queued: msg_id=3074 count=29 payload={"uptime_s":901,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (902304) MQTT_LINK: CSV,uptime_s,901,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,29
+I (902414) MQTT_LINK: Publish acknowledged; message ID=3074
+I (904524) APP: State report trigger: 30-second interval
+I (904524) APP: ==============================================
+I (904524) APP: PUBLISHING RETAINED DEVICE STATE
+I (904524) APP: Topic : solar/v1/8857212f1440/state
+I (904524) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":904,"csq":2,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v:0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","oI (904564) APP: QoS   : 1
+I (904564) APP: Retain: true
+I (904574) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=61168
+I (904574) APP: Retained state publish queued; message ID=61168
+I (904584) APP: ==============================================
+I (904584) APP: Stage 6.7 state report queued.
+I (904714) MQTT_LINK: Publish acknowledged; message ID=61168
+I (907024) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (912024) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.167 A, load=ON
+I (917074) EDGE_NODE: Telemetry: Vrms=13.5 V, Irms=0.000 A, load=ON
+I (922124) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.039 A, load=ON
+I (927124) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.156 A, load=ON
+I (932174) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.078 A, load=ON
+I (932324) MQTT_LINK: Heartbeat queued: msg_id=64156 count=30 payload={"uptime_s":931,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (932334) MQTT_LINK: CSV,uptime_s,931,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mtt_loss_coI (932434) MQTT_LINK: Publish acknowledged; message ID=64156
+I (934594) APP: State report trigger: 30-second interval
+I (934594) APP: ==============================================
+I (934594) APP: PUBLISHING RETAINED DEVICE STATE
+I (934594) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":934,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.103,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (934634) APP: Retain: true
+I (934644) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=56923
+I (934644) APP: Retained state publish queued; message ID=56923
+I (934654) APP: =============================================
+I (934654) APP: Stage 6.7 state report queued.
+I (934774) MQTT_LINK: Publish acknowledged; message ID=56923
+I (937174) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.163 A, load=ON
+I (942224) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.029 A, load=ON
+I (947224) EDGE_NODE: Telemetry: Vrms=15.9 V, Irms=0.000 A, load=ON
+I (952274) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.025 A, load=ON
+I (957274) EDGE_NODE: Telemetry: Vrms=15.7 V, Irms=0.000 A, load=ON
+I (962274) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.185 A, load=ON
+I (962354) MQTT_LINK: Heartbeat queued: msg_id=61031 count=31 payload={"uptime_s":961,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (962364) MQTT_LINK: CSV,uptime_s,961,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,31
+I (962464) MQTT_LINK: Publish acknowledged; message ID=61031
+I (964664) APP: State report trigger: 30-second interval
+I (964664) APP: ==============================================
+I (964664) APP: PUBLISHING RETAINED DEVICE STATE
+I (964664) APP: Topic : solar/v1/8857212f1440/state
+I (964664) APP: State : {"device_i":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":964,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.130,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (964704) APP: QoS   : 1
+I (964704) APP: Retain: true
+I (964714) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=51830
+I (964724) APP: ==============================================0
+I (964734) APP: Stage 6.7 state report queued.
+I (964834) MQTT_LINK: Publish acknowledged; message ID=51830
+I (967284) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (972284) EDGE_NODE: Telemetry: Vrms=15.7 V, Irms=0.000 A, load=ON
+I (977334) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (982384) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.185 A, load=ON
+I (987384) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (992384) EDGE_NODE: Telemetry: Vrms=15.9 V, Irms=0.000 A, load=ON
+I (992384) MQTT_LINK: Heartbeat queued: msg_id=57587 count=32 payload={"uptime_s":991,"csq":24,"rssi_dbm":-65,"heap_free":96268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (992404) MQTT_LINK: CSV,uptime_s,991,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,32
+I (992504) MQTT_LINK: Publish acknowledged; message ID=57587
+I (994734) APP: State report trigger: 30-second interval
+I (994734) APP: ==============================================
+I (994734) APP: PUBLISHING RETAINED DEVICE STATE
+I (994734) APP: Topic : solar/v1/88512f1440/state
+I (994734) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":994,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":16.9,"current_a":0.018,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (994774) APP: QoS   : 1
+I (994774) APP: Retain: true
+I (994784) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=22440
+I (994784) APP: Retained state publish queued; message ID=22440
+I (994794) APP: Stage 6.7 state report queued.===============
+I (994954) MQTT_LINK: Publish acknowledged; message ID=22440
+I (997434) EDGE_NODE: Telemetry: Vrms=17.2 V, Irms=0.000 A, load=ON
+I (1002434) EDGE_NODE: Telemetry: Vrms=17.2 V, Irms=0.000 A, load=ON
+I (1007484) EDGE_NODE: Telemetry: Vrms=15.2 V, Irms=0.000 A, load=ON
+I (1012484) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1017534) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.198 A, load=ON
+I (1022414) MQTT_LINK: Heartbeat queued: msg_id=52138 count=33 payload={"uptime_s":1021,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_couI (1022424) MQTT_LINK: CSV,uptime_s,1021,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,33
+I (1022524) MQTT_LINK: Publish acknowledged; message ID=52138
+I (1022544) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.061 A, load=ON
+I (1024804) APP: State report trigger: 30-second interval
+I (1024804) APP: ==============================================
+I (1024804) APP: PUBLISHING RETAINED DEVICE STATE
+I (1024804) APP: Topic : solar/v1/8857212f1440/state
+I (1024804) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET,"uptime_s":1024,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.080,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (1024844) APP: QoS   : 1
+I (1024844) APP: Retain: true
+I (1024854) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=21288
+I (1024854) APP: Retained state publish queued; message ID=21288
+I (1024864) APP: ==============================================
+I (1024874) APP: Stage 6.7 state report queued.
+I (1024984) MQTT_LINK: Publish acknowledged; message ID=21288
+I (1027594) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.150 A, load=ON
+I (1032594) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.210 A, load=ON
+I (1037644) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.211 A, load=ON
+I (1042694) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.184 A, load=ON
+I (1047694) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1052444) MQTT_LINK: Heartbeat queued: msg_id=50596 count=34 payload={"uptime_s":1051,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+      I (1052454) MQTT_LINK: CSV,uptime_s,1051,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,34
+I (1052574) MQTT_LINK: Publish acknowledged; message ID=50596
+I (1052744) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.035 A, load=ON
+I (1054874) APP: State report trigger: 30-second interval
+I (1054874) APP: ==============================================
+I (1054874) APP: PUBLISHING RETAINED DEVICE STATE
+I (1054874) APP: Topic : solar/v1/8857212f1440/state
+I (1054874) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":1054,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.208,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (1054914) APP: QoS   : 1
+I (1054914) AP: Retain: true
+I (1054924) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=47599
+I (1054934) APP: ==============================================
+I (1055094) MQTT_LINK: Publish acknowledged; message ID=47599
+I (1057744) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1062794) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1067794) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.117 A, load=ON
+I (1072794) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1077844) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.146 A, load=ON
+I (1082474) MQTT_LINK: Heartbeat queued: msg_id=15188 count=35 payload={"uptime_s":1081,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (1082484) MQTT_LINK: CSV,uptime_s,1081,heap_free,19448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,35
+I (1082594) MQTT_LINK: Publish acknowledged; message ID=15188
+I (1082854) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.186 A, load=ON
+I (1084944) APP: State report trigger: 30-second interval
+I (1084944) APP: ==============================================
+I (1084944) APP: PUBLISHING RETAINED DEVICE STATE
+I (1084944) APP: Topic : solar/v1/8857212f1440/state
+I (1084944) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":1084,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.079,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct:0}
+I (1084984) APP: QoS   : 1
+I (1084984) APP: Retain: true
+I (1084994) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=15073
+I (1084994) APP: Retained state publish queued; message ID=15073
+I (1085004) APP: ==============================================
+I (1085014) APP: Stage 6.7 state report queued.
+I (1085134) MQTT_LINK: Publish acknowledged; message ID=15073
+I (1087904) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1092904) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1097904) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.185 A, load=ON
+I (1102904) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1107954) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.202 A, load=ON
+I (1112504) MQTT_LINK: Heartbeat queued: msg_id=32969 count=36 payload={"uptime_s":1111,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (1112514) MQTT_LINK: CSV,uptime_s,1112,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,36
+I (1112624) MQTT_LINK: Publish acknowledged; message ID=32969
+I (1113004) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.192 A, load=ON
+I (1115014) APP: State report trigger: 30-second interval
+I (1115014) APP: ==============================================
+I (1115014) APP: PUBLISHING RETAINED DEVICE STATE
+I (1115014) APP: Topic : solar/v1/8857212f1440/state
+I (1115014) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":1114,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (1115054) APP: QoS   : 1
+I (1115064) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=21593
+I (1115074) APP: ==============================================3
+I (1115084) APP: Stage 6.7 state report queued.
+I (1115194) MQTT_LINK: Publish acknowledged; message ID=21593
+I (1118054) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1123104) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1128154) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1133154) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.046 A, load=ON
+I (1138154) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.165 A, load=ON
+I (1142534) MQTT_LINK: Heartbeat queued: msg_id=46749 count=37 payload={"uptime_s":1142,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (112544) MQTT_LINK: CSV,uptime_s,1142,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,37
+I (1142644) MQTT_LINK: Publish acknowledged; message ID=46749
+I (1143164) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1145084) APP: State report trigger: 30-second interval
+I (1145084) APP: ==============================================
+I (1145084) APP: PUBLISHING RETAINED DEVICE STATE
+I (1145084) APP: Topic : solar/v1/8857212f1440/state
+I (1145084) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"rset_reason":"PANIC_RESET","uptime_s":1144,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":16.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (1145124) APP: QoS   : 1
+I (1145124) APP: Retain: true
+I (1145134) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 mI (1145134) APP: Retained state publish queued; message ID=9794
+I (1145144) APP: ==============================================
+I (1145154) APP: Stage 6.7 state report queued.
+I (1145264) MQTT_LINK: Publish acknowledged; message ID=9794
+I (1148164) EDGE_NODE: Telemetry: Vrms=16.2 V, Irms=0.000 A, load=ON
+I (1153214) EDGE_NODE: Telemetry: Vrms=15.2 V, Irms=0.000 A, load=ON
+I (1158264) EDGE_NODE: Telemetry: Vrms=15.3 V, Irms=0.000 A, load=ON
+I (1163264) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.041 A, load=ON
+I (1168314) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.183 A, load=ON
+I (1172564) MQTT_LINK: Heartbeat queued: msg_id=1741 count=38 payload={"uptime_s":1172,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (1172574) MQTT_LINK: CSV,uptime_s,1172,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,38
+I (1172704) MQTT_LINK: Publish acknowledged; message ID=1741
+I (1173314) EDGE_NODE: Telemetry: Vrms=15.9 V, Irms=0.000 A, load=ON
+I (1175154) APP: State report trigger: 30-second interval
+I (1175154) APP: ==============================================
+I (1175154) APP: PUBLISHING RETAINED DEVICE STATE
+I (1175154) APP: Topic : solar/v1/8857212f1440/state
+I (1175154) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":1174,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (1175194) APP: QoS   : 1
+I (1175194) APP: Retain: true
+I (1175204) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=60209
+I (1175204) APP: Retained state publish queued; message ID=60209
+I (1175214) APP: ==============================================
+I (1175224) APP: Stage 6.7 state report queued.
+I (1175334) MQTT_LINK: Publish acknowledged; message ID=60209
+I (1178314) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.024 A, load=ON
+I (1183364) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.028 A, load=ON
+I (1188364) EDGE_NODE: Telemetry: Vrms=17.8 V, Irms=0.000 A, load=ON
+I (1193414) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.199 A, load=ON
+I (1198414) EDGE_NODE: Telemetry: Vrms=14.5 V, Irms=0.032 A, load=ON
+I (1202594) MQTT_LINK: Heartbeat queued: msg_id=44350 count=39 payload={"uptime_s":1202,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (1202604) MQTT_LINK: CSV,uptime_s,1202,heap_free,194448,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,39
+I (1202704) MQTT_LINK: Publish acknowledged; message ID=44350
+I (1203424) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.204 A, load=ON
+I (1205224) APP: State report trigger: 30-second interval
+I (1205224) APP: ==============================================
+I (1205224) APP: PUBLISHING RETAINED DEVICE STATE
+I (1205224) APP: Topic : solar/v1/8857212f1440/state
+I (1205224) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_RESET","uptime_s":1204,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.033,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_a":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (1205264) APP: QoS   : 1
+I (1205264) APP: Retain: true
+                             I (1205274) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=18115
+                                        I (1205274) APP: Retained state publish I (1205284) APP: ==============================================
+I (1205294) APP: Stage 6.7 state report queued.
+I (1205404) MQTT_LINK: Publish acknowledged; message ID=18115
+I (1208474) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1213474) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.052 A, load=ON
+I (1218474) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.145 A, load=ON
+I (1223524) EDGE_NODE: Telemetry: Vrms=14.7 V, Irms=0.025 A, load=ON
+I (1228524) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.033 A, load=ON
+I (1232624) MQTT_LINK: Heartbeat queued: msg_id=16467 count=40 payload={"uptime_s":1232,"csq":24,"rssi_dbm":-65,"heap_free":196268,"heap_min":163016,"ppp_up":true,"net_state":"UP","net_recovery_count":0,"mqtt_connect_count":1,"mqtt_loss_count":0}
+I (1232634) MQTT_LINK: CSV,uptime_s,1232,heap_free,194444,heap_min,163016,ppp_up,1,net_state,UP,recovery_count,0,mqtt_connected,1,mqtt_connect_count,1,mqtt_loss_count,0,heartbeat_count,40
+I (1232734) MQTT_LINK: Publish acknowledged; message ID=16467
+I (1233524) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.119 A, load=ON
+I (1235294) APP: State report trigger: 30-second interval
+I (1235294) APP: ==============================================
+I (1235294) APP: Topic : solar/v1/8857212f1440/state
+I (1235294) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":99,"reset_reason":"PANIC_REST","uptime_s":1234,"csq":24,"rssi_dbm":-65,"heap_free":196268,"sensors_valid":true,"voltage_v":0.0,"current_a":0.016,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":.0.0","ota":"idle","ota_pct":0}
+I (1235334) APP: QoS   : 1
+I (1235334) APP: Retain: true
+I (1235344) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=42742
+I (1235344) APP: Retained state publish queued; message ID=42742
+I (1235504) MQTT_LINK: Publish acknowledged; message ID=42742==
+I (1238574) EDGE_NODE: Telemetry: Vrms=10.9 V, Irms=0.025 A, load=ON
+I (1243624) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (1248674) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.134 A, load=ON
+I (1253724) EDGE_NODE: Telemetry: Vrms=10.7 V, Irms=0.000 A, load=ON
+I (1258724) EDGE_NODE: Telemetry: Vrms=11.5 V, Irms=0.086 A, load=ON

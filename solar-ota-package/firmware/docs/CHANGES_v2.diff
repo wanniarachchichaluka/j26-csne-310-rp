@@ -1,0 +1,93 @@
+--- a/components/edge_node/edge_node.c	2026-12-02 06:54:26.000000000 +0530
++++ b/components/edge_node/edge_node.c	2026-12-04 12:01:51.704253712 +0530
+@@ -70,10 +70,13 @@
+ 
+     sensor_latest_t before;
+     float before_a = 0.0f;
++    float before_v = 0.0f;
+     if (sensor_hal_get_latest(&before) == ESP_OK && before.valid) {
+         before_a = before.current_a;
++        before_v = before.voltage_v;
+     }
+     ev->current_before_a = before_a;
++    ev->voltage_before_v = before_v;
+ 
+     bool confirmed = false;
+     int attempt = attempts_already_made;
+@@ -111,16 +114,24 @@
+     if (confirmed) {
+         s_cut_fault = false;
+         ev->success = true;
+-        ev->warn_no_grid = (ev->voltage_v == 0.0f);
++        /*
++         * Integration fix: "no grid" is judged from the voltage BEFORE the
++         * cut. A voltage module placed after the SSR (as on the bench, where
++         * the lamp side has no source of its own) reads 0 V after every
++         * successful cut, which must not turn a real current drop into
++         * "weak" evidence.
++         */
++        ev->warn_no_grid = (before_v == 0.0f);
+         ev->warn_weak_evidence = (before_a < EDGE_NODE_CUT_VERIFY_LIMIT_A);
+ 
+         ESP_LOGI(TAG, "SUCCESS: load disconnected (attempt %d). "
+-                      "Evidence: current %.2f A -> %.2f A, grid voltage %.1f V",
++                      "Evidence: current %.2f A -> %.2f A, voltage %.1f V -> %.1f V",
+                  ev->attempts, (double)ev->current_before_a,
+-                 (double)ev->current_after_a, (double)ev->voltage_v);
++                 (double)ev->current_after_a,
++                 (double)ev->voltage_before_v, (double)ev->voltage_v);
+ 
+         if (ev->warn_no_grid) {
+-            ESP_LOGW(TAG, "NOTE: grid voltage reads 0 V, so zero current may only mean the mains is off.");
++            ESP_LOGW(TAG, "NOTE: voltage read 0 V before the cut, so zero current may only mean the mains was off.");
+         }
+         if (ev->warn_weak_evidence) {
+             ESP_LOGW(TAG, "NOTE: current was already about 0 A before the cut, so this does not prove the SSR opened. Test with a load that is ON.");
+--- a/components/edge_node/edge_node.h	2026-12-02 06:48:46.000000000 +0530
++++ b/components/edge_node/edge_node.h	2026-12-04 12:01:53.508253777 +0530
+@@ -24,8 +24,9 @@
+     int   attempts;           /* attempt number that succeeded (or last tried) */
+     float current_before_a;   /* current just before the action                */
+     float current_after_a;    /* current measured to prove the result          */
+-    float voltage_v;          /* grid voltage at the time                      */
+-    bool  warn_no_grid;       /* voltage read 0 V: zero current may be a dead grid */
++    float voltage_v;          /* voltage measured after the action             */
++    float voltage_before_v;   /* integration: voltage just before the cut      */
++    bool  warn_no_grid;       /* voltage read 0 V BEFORE the cut: zero current may be a dead grid */
+     bool  warn_weak_evidence; /* current was already about 0 A before the cut */
+     bool  sensor_error;       /* integration: a sensor read failed during the action */
+ } edge_node_evidence_t;
+--- a/components/safety_manager/safety_manager.c	2026-12-02 06:54:26.000000000 +0530
++++ b/components/safety_manager/safety_manager.c	2026-12-04 12:01:56.672253890 +0530
+@@ -359,23 +359,15 @@
+         s_off_active = true;
+         snprintf(s_off_id, sizeof(s_off_id), "unreadable-record");
+         s_off_expires_at = 1;           /* expires as soon as time is trusted */
+-    } else {
+-        /*
+-         * Migration from the pre-integration firmware: an unexpired OFF in
+-         * the last-confirmed record is honoured as an OFF intent.
+-         */
+-        state_store_command_t last = {0};
+-
+-        if (state_store_load_last_confirmed(&last) == ESP_OK &&
+-            !last.desired_on) {
+-            s_off_active = true;
+-            snprintf(s_off_id, sizeof(s_off_id), "%s", last.command_id);
+-            s_off_expires_at = last.expires_at;
+-            ESP_LOGW(TAG, "Using the last confirmed OFF command %s as OFF "
+-                          "intent (expires UTC %lld).",
+-                     s_off_id, (long long)s_off_expires_at);
+-        }
+     }
++    /*
++     * Integration fix: the old "migration from the last-confirmed record"
++     * was removed. That record is never cleared when an OFF expires and the
++     * SSR is restored, so after every later reboot it would recreate an OFF
++     * intent that no longer exists and hold the SSR OFF until SNTP made the
++     * time trusted (for ever without coverage). The OFF intent record above
++     * is the only source of an OFF decision.
++     */
+ }
+ 
+ esp_err_t safety_manager_init(void)

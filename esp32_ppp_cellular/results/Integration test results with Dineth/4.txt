@@ -1,0 +1,2283 @@
+Putty log "ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (477) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=151 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=152 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (984) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=153 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (994) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=154 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (994) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=155 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (994) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=156 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (994) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=157 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (994) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=158 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (984) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=159 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (984) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=160 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=161 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=162 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (984) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=163 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (984) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (477) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=164 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (994) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (814) C4EVT: ev=RECORD boots=165 min_ver=0 fails=0 entries=3
+I (814) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (824) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (824) native_ota_example: Serial commands ready (CURTAIL)
+I (834) example_connect: Start example_connect.
+I (844) wifi:wifi driver task: 3ffc2ee4, prio:23, stack:6656, core=0
+I (854) wifi:wifi firmware version: e12a754
+I (854) wifi:wifi certification version: v7.0
+I (854) wifi:config NVS flash: enabled
+I (854) wifi:config nano formatting: disabled
+I (864) wifi:Init data frame dynamic rx buffer num: 32
+I (864) wifi:Init static rx mgmt buffer num: 5
+I (864) wifi:Init management short buffer num: 32
+I (874) wifi:Init dynamic tx buffer num: 32
+I (874) wifi:Init static rx buffer size: 1600
+I (884) wifi:Init static rx buffer num: 10
+I (884) wifi:Init dynamic rx buffer num: 32
+I (894) wifi_init: rx ba win: 6
+I (894) wifi_init: accept mbox: 6
+I (894) wifi_init: tcpip mbox: 32
+I (894) wifi_init: udp mbox: 6
+I (904) wifi_init: tcp mbox: 6
+I (904) wifi_init: tcp tx win: 5760
+I (904) wifi_init: tcp rx win: 5760
+I (914) wifi_init: tcp mss: 1440
+I (914) wifi_init: WiFi IRAM OP enabled
+I (914) wifi_init: WiFi RX IRAM OP enabled
+I (924) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (1004) wifi:mode : sta (88:57:21:2f:14:40)
+I (1004) wifi:enable tsf
+I (1004) example_connect: Connecting to ...
+E (1004) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=166 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)
+I (1014) wifi:mode : sta (88:57:21:2f:14:40)
+I (1014) wifi:enable tsf
+I (1014) example_connect: Connecting to ...
+E (1014) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=167 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (994) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (476) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=168 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (994) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (477) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=169 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (994) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=21568h (136552) map
+I (148) esp_image: segment 1: paddr=001f1590 vaddr=3ffb0000 size=044b8h ( 17592) load
+I (155) esp_image: segment 2: paddr=001f5a50 vaddr=40080000 size=0a5c8h ( 42440) load
+I (172) esp_image: segment 3: paddr=00200020 vaddr=400d0020 size=917d8h (595928) map
+I (385) esp_image: segment 4: paddr=00291800 vaddr=4008a5c8 size=0a12ch ( 41260) load
+I (402) esp_image: segment 5: paddr=0029b934 vaddr=50000000 size=00028h (    40) load
+I (402) esp_image: segment 6: paddr=0029b964 vaddr=00000000 size=0466ch ( 18028)
+I (423) boot: Loaded app from partition at offset 0x1d0000
+I (423) boot: Disabling RNG early entropy source...
+I (433) cpu_start: Multicore app
+I (442) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (442) cpu_start: Pro cpu start user code
+I (442) cpu_start: cpu freq: 160000000 Hz
+I (444) app_init: Application information:
+I (448) app_init: Project name:     native_ota
+I (452) app_init: App version:      65-study
+I (456) app_init: Compile time:     Dec  6 2026 21:21:47
+I (461) app_init: ELF file SHA256:  621f8c1e9...
+I (465) app_init: ESP-IDF:          v6.1
+I (469) efuse_init: Min chip rev:     v3.1
+I (473) efuse_init: Max chip rev:     v3.99
+I (477) efuse_init: Chip rev:         v3.1
+I (481) heap_init: Initializing. RAM available for dynamic allocation:
+I (487) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (492) heap_init: At 3FFB9F18 len 000260E8 (152 KiB): DRAM
+I (497) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (502) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (508) heap_init: At 400946F4 len 0000B90C (46 KiB): IRAM
+I (515) spi_flash: detected chip: generic
+I (517) spi_flash: flash io: dio
+I (524) main_task: Started on CPU0
+I (524) main_task: Calling app_main()
+I (524) native_ota_example: OTA example app_main start
+I (534) native_ota_example: SHA-256 for the partition table: : da06d07e2d16c3027147e49710bb754f768411d79697eb2bc9a3a7abd1def3a6
+I (544) native_ota_example: SHA-256 for bootloader: : 8f13257a2c85c7f4384628a1e15af3148feff027d394333150f2cef9b2c048bb
+I (764) native_ota_example: SHA-256 for current firmware: : 4d7af168af39782d1d1a7910faed0c807539077c4d959ea51a4f263e8662b64f
+I (794) C4EVT: ev=BOOT ver=65-study slot=ota_1 reset=PANIC state=VALID last_invalid=none
+I (804) C4EVT: ev=RECORD boots=170 min_ver=0 fails=0 entries=3
+I (804) C4EVT: ev=LOG n=1 boot=1 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (804) C4EVT: ev=LOG n=2 boot=2 ver=0 outcome=ROLLBACK reason=SELFTEST
+I (814) C4EVT: ev=LOG n=3 boot=30 ver=0 outcome=CONFIRMED reason=NONE
+I (814) native_ota_example: Serial commands ready (CURTAIL)
+I (824) example_connect: Start example_connect.
+I (834) wifi:wifi driver task: 3ffc2ed8, prio:23, stack:6656, core=0
+I (844) wifi:wifi firmware version: e12a754
+I (844) wifi:wifi certification version: v7.0
+I (844) wifi:config NVS flash: enabled
+I (844) wifi:config nano formatting: disabled
+I (854) wifi:Init data frame dynamic rx buffer num: 32
+I (854) wifi:Init static rx mgmt buffer num: 5
+I (854) wifi:Init management short buffer num: 32
+I (864) wifi:Init dynamic tx buffer num: 32
+I (864) wifi:Init static rx buffer size: 1600
+I (874) wifi:Init static rx buffer num: 10
+I (874) wifi:Init dynamic rx buffer num: 32
+I (884) wifi_init: rx ba win: 6
+I (884) wifi_init: accept mbox: 6
+I (884) wifi_init: tcpip mbox: 32
+I (884) wifi_init: udp mbox: 6
+I (894) wifi_init: tcp mbox: 6
+I (894) wifi_init: tcp tx win: 5760
+I (894) wifi_init: tcp rx win: 5760
+I (904) wifi_init: tcp mss: 1440
+I (904) wifi_init: WiFi IRAM OP enabled
+I (904) wifi_init: WiFi RX IRAM OP enabled
+I (914) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (984) wifi:mode : sta (88:57:21:2f:14:40)
+I (984) wifi:enable tsf
+I (994) example_connect: Connecting to ...
+E (994) example_connect: WiFi connect failed! ret:300a
+ESP_ERROR_CHECK failed: esp_err_t 0xffffffff (ESP_FAIL) at 0x400de23a
+file: "./main/native_ota_example.c" line 1416
+func: app_main
+expression: example_connect()
+
+abort() was called at PC 0x40089502 on core 0
+
+
+Backtrace: 0x40089599:0x3ffbbfa0 0x40089565:0x3ffbbfc0 0x400889cb:0x3ffbbfe0 0x40089502:0x3ffbc050 0x400de23a:0x3ffbc080 0x400d6320:0x3ffbc220
+
+
+
+
+ELF file SHA256: 621f8c1e9
+
+Rebooting...
+ets Jul 29 2019 12:21:46
+
+rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15936
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 13 2026 09:56:07
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ot
+"

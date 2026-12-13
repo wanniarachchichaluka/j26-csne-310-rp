@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "edge_node.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        actuator_hal
+        sensor_hal
+        esp_common
+        esp_timer
+        esp_driver_uart
+        freertos
+        log
+)

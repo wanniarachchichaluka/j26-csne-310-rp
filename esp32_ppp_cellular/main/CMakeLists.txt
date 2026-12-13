@@ -12,5 +12,6 @@ idf_component_register(
         cmd_manager
         edge_node
         safety_manager
+        ota_manager
         nvs_flash
 )

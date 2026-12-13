@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Disconnect Control</title>
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Solar Disconnect <span class="dim">Control</span></div>
+  <div class="topright">
+    <span id="backend-pill" class="pill pill-unknown" title="Backend / MQTT link">backend: …</span>
+    <button id="logout-btn" class="btn btn-ghost" hidden>Log out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Login -->
+  <section id="login-view" class="card narrow" hidden>
+    <h2>Operator login</h2>
+    <form id="login-form" autocomplete="off">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn btn-primary" type="submit">Log in</button>
+      <p id="login-msg" class="msg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="app-view" hidden>
+    <div id="banner" class="banner" hidden></div>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Device <span id="dev-id" class="mono dim"></span></h2>
+        <div class="statusrow">
+          <div>
+            <div class="label">Connection</div>
+            <span id="conn-pill" class="pill pill-unknown">unknown</span>
+            <div id="conn-detail" class="small dim"></div>
+          </div>
+          <div>
+            <div class="label">Actual state</div>
+            <div id="actual" class="bigstate unknown">?</div>
+            <div id="fresh" class="small dim"></div>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Desired state</dt><dd id="f-desired">–</dd>
+          <dt>Last result</dt><dd id="f-result">–</dd>
+          <dt>Last command</dt><dd id="f-lastcmd" class="mono">–</dd>
+          <dt>Signal</dt><dd id="f-signal">–</dd>
+          <dt>Uptime / boots</dt><dd id="f-uptime">–</dd>
+          <dt>Heartbeat</dt><dd id="f-hb">–</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2>Send command</h2>
+        <p class="small dim">Each command is valid for <span id="validity">–</span> s. A command is
+          only a request: the lifecycle below shows what actually happened.</p>
+        <div class="btnrow">
+          <button id="btn-on" class="btn btn-on">Send ON</button>
+          <button id="btn-off" class="btn btn-off">Send OFF</button>
+        </div>
+        <p id="send-msg" class="msg" role="status"></p>
+
+        <h3>Command lifecycle <span id="track-id" class="mono dim"></span></h3>
+        <div id="track-empty" class="small dim">No command selected. Send one, or click a row in the history.</div>
+        <ol id="steps" class="steps" hidden></ol>
+        <div id="track-summary" class="summary" hidden></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="cardhead"><h2>Command history</h2>
+        <span class="small dim">newest first · click a row for details</span></div>
+      <div class="tablewrap">
+        <table id="hist">
+          <thead><tr><th>Created</th><th>Command</th><th>Desired</th><th>Status</th><th>Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="hist-empty" class="small dim" hidden>No commands yet.</div>
+    </section>
+
+    <details class="card" id="events-card">
+      <summary><h2 class="inline">Recent device messages</h2></summary>
+      <div class="tablewrap">
+        <table id="events"><thead><tr><th>Received</th><th>Type</th><th>Command</th><th>Payload</th></tr></thead><tbody></tbody></table>
+      </div>
+    </details>
+
+    <details class="card" id="detail-card" hidden>
+      <summary><h2 class="inline">Command detail</h2></summary>
+      <pre id="detail" class="mono pre"></pre>
+    </details>
+  </div>
+</main>
+
+<dialog id="confirm-off">
+  <form method="dialog">
+    <h3>Send OFF?</h3>
+    <p>This asks the device to switch to <b>OFF</b>. It will be sent to
+      <span id="confirm-dev" class="mono"></span>.</p>
+    <div class="btnrow">
+      <button value="cancel" class="btn btn-ghost">Cancel</button>
+      <button value="ok" class="btn btn-off">Yes, send OFF</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

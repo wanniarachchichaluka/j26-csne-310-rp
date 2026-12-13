@@ -1,0 +1,22 @@
+idf_component_register(
+    SRCS
+        "ota_manager.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        app_update
+        esp_partition
+        esp_app_format
+        esp_http_client
+        esp-tls
+        mbedtls
+        nvs_flash
+        mqtt_link
+        net
+        cjson
+        freertos
+        esp_system
+        log
+    EMBED_TXTFILES
+        "certs/isrg_roots.pem"
+)

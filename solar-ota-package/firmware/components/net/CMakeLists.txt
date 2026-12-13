@@ -1,0 +1,18 @@
+idf_component_register(
+    SRCS
+        "net.c"
+        "net_selftest.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        esp_netif
+        esp_event
+        esp_modem
+        esp_driver_uart
+        esp_driver_gpio
+        esp_http_client
+        esp-tls
+        mbedtls
+        esp_timer
+        lwip
+)

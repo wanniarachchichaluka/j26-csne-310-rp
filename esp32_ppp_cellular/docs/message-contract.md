@@ -327,3 +327,16 @@ This contract is ready for implementation when:
 2. The meanings of `ACKNOWLEDGED`, `EXECUTED`, `CONFIRMED`, and `FAILED` are agreed.
 3. The initial and reboot state decisions have been raised with the supervisor and hardware teammate.
 4. The mock implementation and tests are understood to be a Phase 1 simulation, not proof of real SSR behavior.
+
+## Addendum: firmware update (OTA) messages
+
+Additive; switching commands are unchanged. See `OTA.md` for the full description.
+
+- `cmd` may carry `{"type":"OTA", ...}` instead of a switching command (fields: `command_id`
+  `ota-xxxxxxxx`, `device_id`, `issued_at`, `expires_at`, `version`, `size`, `sha256`, `url`, optional
+  `manifest_url`). The device expiry rules are the same (trusted time required).
+- Replies use the existing `ack` and `event` topics and the existing status names:
+  `ACKNOWLEDGED`, `EXECUTED` (downloaded and verified, rebooting), `CONFIRMED` (new image healthy),
+  `FAILED` + `reason`. OTA replies carry `"type":"OTA"` and extra fields (`version`, `fw_old`, `slot`,
+  `bytes`, `evidence`).
+- `state` gains `fw` (running version), `ota` (idle/downloading/verifying/rebooting) and `ota_pct`.

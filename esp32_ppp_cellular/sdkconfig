@@ -1,6 +1,6 @@
 #
 # Automatically generated file. DO NOT EDIT.
-# Espressif IoT Development Framework (ESP-IDF) 6.1.1 Project Configuration
+# Espressif IoT Development Framework (ESP-IDF) 6.1.0 Project Configuration
 #
 # default:
 CONFIG_SOC_CAPS_ECO_VER_MAX=301
@@ -459,6 +459,8 @@ CONFIG_APP_BUILD_USE_FLASH_SECTIONS=y
 #
 # App Update config
 #
+# default:
+# CONFIG_SECURE_SIGNED_DATA_PARTITION is not set
 # end of App Update config
 
 #
@@ -477,8 +479,9 @@ CONFIG_BOOTLOADER_PROJECT_VER=1
 #
 # Application Rollback
 #
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 # default:
-# CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE is not set
+# CONFIG_BOOTLOADER_APP_ANTI_ROLLBACK is not set
 # end of Application Rollback
 
 #
@@ -580,17 +583,36 @@ CONFIG_BOOTLOADER_RESERVE_RTC_SIZE=0
 # Security features
 #
 # default:
+CONFIG_SECURE_SIGNED_ON_UPDATE=y
+# default:
+CONFIG_SECURE_SIGNED_APPS=y
+# default:
+CONFIG_SECURE_BOOT_V2_RSA_SUPPORTED=y
+# default:
 CONFIG_SECURE_BOOT_V1_SUPPORTED=y
 # default:
-# CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT is not set
+CONFIG_SECURE_BOOT_V2_PREFERRED=y
+CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=y
+# CONFIG_SECURE_SIGNED_APPS_ECDSA_SCHEME is not set
+CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
 # default:
 CONFIG_SECURE_BOOT_IMAGE_DIGEST_LEN=32
 # default:
 CONFIG_SECURE_BOOT_ROM_FAST_WAKE_RESERVE_SIZE=0
+CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
 # default:
 # CONFIG_SECURE_BOOT is not set
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
+CONFIG_SECURE_BOOT_SIGNING_KEY="D:/j26-csne-310-rp/keys/secure_boot_signing_key.pem"
 # default:
 # CONFIG_SECURE_FLASH_ENC_ENABLED is not set
+
+#
+# Potentially insecure options
+#
+# default:
+# CONFIG_SECURE_BOOT_ALLOW_SHORT_APP_PARTITION is not set
+# end of Potentially insecure options
 # end of Security features
 
 #
@@ -670,24 +692,16 @@ CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
 # CONFIG_ESPTOOLPY_FLASHFREQ_20M is not set
 # default:
 CONFIG_ESPTOOLPY_FLASHFREQ="40m"
-# default:
 # CONFIG_ESPTOOLPY_FLASHSIZE_1MB is not set
-# default:
-CONFIG_ESPTOOLPY_FLASHSIZE_2MB=y
-# default:
-# CONFIG_ESPTOOLPY_FLASHSIZE_4MB is not set
-# default:
+# CONFIG_ESPTOOLPY_FLASHSIZE_2MB is not set
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
 # CONFIG_ESPTOOLPY_FLASHSIZE_8MB is not set
-# default:
 # CONFIG_ESPTOOLPY_FLASHSIZE_16MB is not set
-# default:
 # CONFIG_ESPTOOLPY_FLASHSIZE_32MB is not set
-# default:
 # CONFIG_ESPTOOLPY_FLASHSIZE_64MB is not set
-# default:
 # CONFIG_ESPTOOLPY_FLASHSIZE_128MB is not set
 # default:
-CONFIG_ESPTOOLPY_FLASHSIZE="2MB"
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
 # default:
 # CONFIG_ESPTOOLPY_HEADER_FLASHSIZE_UPDATE is not set
 # default:
@@ -709,20 +723,14 @@ CONFIG_ESPTOOLPY_MONITOR_BAUD=115200
 #
 # Partition Table
 #
-# default:
-CONFIG_PARTITION_TABLE_SINGLE_APP=y
-# default:
+# CONFIG_PARTITION_TABLE_SINGLE_APP is not set
 # CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE is not set
-# default:
 # CONFIG_PARTITION_TABLE_TWO_OTA is not set
-# default:
 # CONFIG_PARTITION_TABLE_TWO_OTA_LARGE is not set
-# default:
-# CONFIG_PARTITION_TABLE_CUSTOM is not set
-# default:
+CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 # default:
-CONFIG_PARTITION_TABLE_FILENAME="partitions_singleapp.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
 # default:
 CONFIG_PARTITION_TABLE_OFFSET=0x8000
 # default:
@@ -1157,8 +1165,6 @@ CONFIG_SPI_SLAVE_ISR_IN_IRAM=y
 # default:
 # CONFIG_UHCI_ISR_HANDLER_IN_IRAM is not set
 # default:
-# CONFIG_UHCI_RECV_FUNC_IN_IRAM is not set
-# default:
 # CONFIG_UHCI_ISR_CACHE_SAFE is not set
 # default:
 # CONFIG_UHCI_ENABLE_DEBUG_LOG is not set
@@ -1305,24 +1311,18 @@ CONFIG_ESP_HW_SUPPORT_FUNC_IN_IRAM=y
 #
 # Chip revision
 #
-# default:
-CONFIG_ESP32_REV_MIN_0=y
-# default:
+# CONFIG_ESP32_REV_MIN_0 is not set
 # CONFIG_ESP32_REV_MIN_1 is not set
-# default:
 # CONFIG_ESP32_REV_MIN_1_1 is not set
-# default:
 # CONFIG_ESP32_REV_MIN_2 is not set
-# default:
-# CONFIG_ESP32_REV_MIN_3 is not set
-# default:
+CONFIG_ESP32_REV_MIN_3=y
 # CONFIG_ESP32_REV_MIN_3_1 is not set
 # default:
-CONFIG_ESP32_REV_MIN=0
+CONFIG_ESP32_REV_MIN=3
 # default:
-CONFIG_ESP32_REV_MIN_FULL=0
+CONFIG_ESP32_REV_MIN_FULL=300
 # default:
-CONFIG_ESP_REV_MIN_FULL=0
+CONFIG_ESP_REV_MIN_FULL=300
 
 #
 # Maximum Supported ESP32 Revision (Rev v3.99)
@@ -3135,14 +3135,6 @@ CONFIG_MBEDTLS_HARDWARE_SHA=y
 CONFIG_MBEDTLS_HARDWARE_MPI=y
 # default:
 CONFIG_MBEDTLS_LARGE_KEY_SOFTWARE_MPI=y
-
-#
-# Security hardening
-#
-# default:
-# CONFIG_MBEDTLS_CONSTANT_TIME_PRIME_GEN is not set
-# end of Security hardening
-
 # default:
 CONFIG_MBEDTLS_HARDWARE_AES=y
 # default:
@@ -3256,8 +3248,6 @@ CONFIG_PTHREAD_TASK_NAME_DEFAULT="pthread"
 #
 # default:
 CONFIG_SD_ENABLE_SDIO_SUPPORT=y
-# default:
-CONFIG_SD_READY_POLL_PERIOD_START_US=100
 # end of SD Protocol Layer Configuration
 
 #
@@ -3541,7 +3531,7 @@ CONFIG_EDGE_NODE_TRIP_OVER_COUNT=3
 #
 # MQTT Link Configuration
 #
-CONFIG_MQTT_LINK_BROKER_URI="mqtt://3.110.104.186:1883"
+CONFIG_MQTT_LINK_BROKER_URI="mqtt://solarguard.duckdns.org:1883"
 # default:
 CONFIG_MQTT_LINK_USERNAME="device-001"
 CONFIG_MQTT_LINK_PASSWORD="123"
@@ -3569,6 +3559,25 @@ CONFIG_NET_MODEM_POWER_ACTIVE_HIGH=y
 # default:
 CONFIG_NET_MAX_FAILED_CYCLES=5
 # end of Network Configuration
+
+#
+# OTA firmware update (ota_manager)
+#
+# default:
+CONFIG_OTA_ENABLED=y
+# default:
+# CONFIG_OTA_ALLOW_HTTP is not set
+# default:
+CONFIG_OTA_TLS_PINNED_ISRG=y
+# default:
+# CONFIG_OTA_TLS_CERT_BUNDLE is not set
+# default:
+CONFIG_OTA_HTTP_TIMEOUT_MS=20000
+# default:
+CONFIG_OTA_HEALTH_TIMEOUT_S=180
+# default:
+CONFIG_OTA_TASK_STACK_SIZE=10240
+# end of OTA firmware update (ota_manager)
 
 #
 # Safety manager (physical SSR integration)
@@ -3664,7 +3673,8 @@ CONFIG_MQTT_TRANSPORT_WEBSOCKET_SECURE=y
 # CONFIG_ESP32_NO_BLOBS is not set
 # CONFIG_ESP32_COMPATIBLE_PRE_V2_1_BOOTLOADERS is not set
 # CONFIG_ESP32_COMPATIBLE_PRE_V3_1_BOOTLOADERS is not set
-# CONFIG_APP_ROLLBACK_ENABLE is not set
+CONFIG_APP_ROLLBACK_ENABLE=y
+# CONFIG_APP_ANTI_ROLLBACK is not set
 # CONFIG_BOOTLOADER_COMPILER_OPTIMIZATION_NONE is not set
 # CONFIG_LOG_BOOTLOADER_LEVEL_NONE is not set
 # CONFIG_LOG_BOOTLOADER_LEVEL_ERROR is not set

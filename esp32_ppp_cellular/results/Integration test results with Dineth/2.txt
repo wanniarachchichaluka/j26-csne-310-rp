@@ -1,0 +1,345 @@
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+N
+ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15896
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec 12 2026 10:27:27
+I (28) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 4MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (69) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (75) boot:  3 ota_0            OTA app          00 10 00020000 001b0000
+I (82) boot:  4 ota_1            OTA app          00 11 001d0000 001b0000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=001d0020 vaddr=3f400020 size=37a24h (227876) map
+I (180) esp_image: segment 1: paddr=00207a4c vaddr=3ffb0000 size=02d58h ( 11608) load
+I (185) esp_image: segment 2: paddr=0020a7ac vaddr=40080000 size=0586ch ( 22636) load
+I (195) esp_image: segment 3: paddr=00210020 vaddr=400d0020 size=87d50h (556368) map
+I (393) esp_image: segment 4: paddr=00297d78 vaddr=4008586c size=07098h ( 28824) load
+I (405) esp_image: segment 5: paddr=0029ee18 vaddr=50000000 size=00028h (    40) load
+I (412) boot: Loaded app from partition at offset 0x1d0000
+I (412) boot: Disabling RNG early entropy source...
+I (423) cpu_start: Multicore app
+I (432) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (432) cpu_start: Pro cpu start user code
+I (432) cpu_start: cpu freq: 160000000 Hz
+I (434) app_init: Application information:
+I (438) app_init: Project name:     esp32_ppp_cellular
+I (442) app_init: App version:      1.0.0
+I (446) app_init: Compile time:     Dec 12 2026 10:26:42
+I (451) app_init: ELF file SHA256:  4f7ca615c...
+I (455) app_init: ESP-IDF:          v6.1
+I (459) efuse_init: Min chip rev:     v0.0
+I (463) efuse_init: Max chip rev:     v3.99
+I (467) efuse_init: Chip rev:         v3.1
+I (471) heap_init: Initializing. RAM available for dynamic allocation:
+I (477) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (482) heap_init: At 3FFB5AB0 len 0002A550 (169 KiB): DRAM
+I (487) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (493) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (498) heap_init: At 4008C904 len 000136FC (77 KiB): IRAM
+I (505) spi_flash: detected chip: generic
+I (507) spi_flash: flash io: dio
+I (512) main_task: Started on CPU0
+I (512) main_task: Calling app_main()
+I (512) ACTUATOR_HAL: Real SSR output on GPIO13. Initial state: OFF (start disconnected).
+I (522) APP: ==============================================
+I (522) APP: ESP32 PPP Cellular Project
+I (532) APP: Phase 1: Integrated Physical SSR + Sensors
+I (532) APP: ==============================================
+I (542) STATE_STORE: Initialising NVS.
+I (582) STATE_STORE: NVS initialised.
+I (582) STATE_STORE: Namespace: solar_state
+I (582) STATE_STORE: Boot count: 101
+I (582) APP: Persistent boot count: 101
+I (582) CMD_MANAGER: Initialising command manager (physical SSR and sensors).
+I (592) SENSOR_HAL: SSR is OFF. Measuring clamp noise floor...
+I (792) main_task: Returned from app_main()
+I (3742) SENSOR_HAL: Clamp noise: average 25.76 mV, SD 1.89 mV, floor used 29.54 mV RMS
+I (3742) SENSOR_HAL: Measuring voltage noise (only valid if mains to ZMPT is OFF)...
+I (6892) SENSOR_HAL: Voltage noise: 25.01 mV RMS (measured, mains off). Put 0.0250 in VOLT_NOISE_DEFAULT
+I (6892) SENSOR_HAL: Real sensors ready: voltage GPIO35 clamp GPIO34
+I (6892) CMD_MANAGER: NVS confirmtion persistence enabled.ady.
+I (6902) CMD_MANAGER: Mock debug topic option:DISABLED
+I (6912) EDGE_NODE: Edge node started. Backup trip limit 253.0 V (3 readings in I (6922) SAFET: SAFETY MANAGER READY===========================
+                                    I (6932) AFETY: Trip ltch: clear (trips so far: 0)
+W (6932) SAFETY: ON verification:voltage senso NOT declared load-side; ON is conI (6942) SAFETY: OFF with weak evidence is reported FAILD (off_not_verifiable).
+I (6952) SAFETY: Over-voltage trip: 253 V, 3 readings in a row.
+I (6962) SAFETY: ==============================================
+I (6972) SAFETY: STATUP DECISION SSR output iscurrently OFF)
+I (6972) ACTUATOR_HAL: SSR set to: ON
+I (7332) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (7742) EDGE_NODE: Reconnect executed. Voltage 0.0 V, current 0.00 A
+W (7742) EDGE_NODE: NOTE: current is about 0 A, so the load may be switched off or not connected.
+W (7742) SAFETY: SSR switched ON (startup: no OFF intent ad no trip). Vltage 0.0 V, current 0.000 A. Verification: NOT confirmed (on_not_verifiable).
+I (7752) SAFETY: ==============================================
+I (7762) APP: Physical SSR sensors and afety manager initialised.
+I (7772) OTA: Running image: version=1.0.0 slot=ota_1 state=2
+I (7772) NET: =================================================
+I (7772) NET: Phase1 / Stage 3: PPP over UART
+I (7782) NET: APN: "PPWAP.MNC002.MCC413.GPRS"
+I (7782) NET: ==================================================
+I (7792) uart: queue free spaces: 30
+I (7802) NET: Modem DTE/DCE created (UART1 TX=17 RX=18 115200 baud)
+I (7802) APP: Network manager started.
+I (7802) NET: Connect attempt (rung 1, failed cycles 0)
+I (7812) NET: State: INIT -> MODEM_CHECK
+I (7812) APP: Stage 6 setup task created.
+I (7812) APP: Waiting for PPP IP acquisition...
+W (8312) NET: AT sync attempt 1 failed at 496 ms: ESP_ERR_TIMEOUT
+W (9812) NET: AT sync attempt 2 failed at 1996 ms: ESP_ERR_TIMEOUT
+W (11312) NET: AT sync attempt 3 failed at 3496 ms: ESP_ERR_TIMEOUT
+W (11312) NET: No AT answer - sending +++ escape sequence
+I (12342) EDGE_NODE: Telemetry: Vrms=17.8 V, Irms=0.000 A, load=ON
+I (13512) NET: AT sync OK on attempt 4 (5697 ms)
+I (13522) NET: AT> AT+CFUN=1 | ESP_OK |
+I (15552) NET: SIM ready
+I (15552) NET: AT> AT+CGDCONT=1,"IP","PPWAP.MNC002.MCC413.GPRS" | ESP_OK | +CPIN: READY
+I (15552) NET: State: MODEM_CHECK -> REGISTERING
+I (15562) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (17342) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (17582) NET: Registration: CEREG=-1 CREG=-1 (1=home, 5=roaming)
+I (19602) NET: Registration: CEREG=1 CREG=1 (1=home, 5=roaming)
+I (19612) NET: Signal: CSQ=29 BER=99
+I (19622) NET: AT> AT+COPS? | ESP_OK | +COPS: 0,2,"41302",7
+I (19622) NET: State: REGISTERING -> DIALING
+I (19622) NET: Entering PPP data mode...
+I (19712) NET: PPP up: IP 100.117.238.166  GW 10.64.64.64  mask 255.255.255.255
+I (19712) esp-netif_lwip-ppp: ppp: Connected
+I (19712) NET: DNS main:   202.69.205.2
+I (19712) NET: DNS backup: 202.69.205.1
+I (19722) APP: PPP is UP.
+I (19722) APP: Running the existing network and HTTPS self-test.
+I (19722) SELFTEST: ==================================================
+I (19732) SELFTEST: STAGE 3.5 + 3.6: NETWORK AND HTTPS TESTS
+I (19732) SELFTEST: Transport: lwIP sockets / esp_http_client over PPP
+I (19752) SELFTEST: ==================================================
+I (19732) NET: NET UP via rung 1 after 11924 ms
+I (19762) NET: State: DIALING -> UP
+I (19862) SELFTEST: [PASS] DNS www.google.com -> 142.251.154.119 (103 ms)
+I (19862) SELFTEST: CSV,dns,www.google.com,PASS,103,142.251.154.119
+I (19922) SELFTEST: [PASS] DNS example.com -> 104.20.23.154 (58 ms)
+I (19922) SELFTEST: CSV,dns,example.com,PASS,58,104.20.23.154
+I (20572) SELFTEST: [PASS] HTTP GET www.google.com status=200 DNS=0 ms first-byte=574 ms
+I (20572) SELFTEST: CSV,http,www.google.com,PASS,200,0,574
+I (22352) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (24852) SELFTEST: [PASS] SNTP clock synchronised: 2026-12-12 06:33:09 UTC
+I (24852) SELFTEST: CSV,sntp,PASS,1797057189
+I (24852) SELFTEST: Application time trust established.
+I (27382) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (28812) esp-x509-crt-bundle: Certificate validated
+I (30312) SELFTEST: HTTPS response status: 200
+I (30312) SELFTEST: HTTPS content length: -1
+I (30322) SELFTEST: [PASS] HTTPS GET https://example.com/ status=200 total=5460 ms
+I (30322) SELFTEST: HTTPS total includes DNS/TCP/TLS/HTTP; it is not TLS-handshake-only timing.
+I (30332) SELFTEST: Heap bytes: before=212532 after=211104 minimum-before=204764 minimum-after=167180
+I (30342) SELFTEST: CSV,https,https://example.com/,PASS,200,5460,212532,211104,204764,167180
+I (30342) SELFTEST: ==================================================
+I (30352) SELFTEST: NETWORK/HTTPS RESULT: 5 / 5 passed
+I (30362) SELFTEST: ==================================================
+I (30362) APP: NETWORK AND HTTPS SELF-TEST PASSED
+I (30372) APP: DNS, HTTP, SNTP and HTTPS checks passed.
+I (30372) APP: Starting the continuous MQTT link service.
+I (30382) MQTT_LINK: Broker: mqtt://52.66.140.249:1883
+I (30382) MQTT_LINK: MQTT username: device-001
+I (30392) MQTT_LINK: MQTT client ID: 8857212f1440
+                                                 I (30392) MQTT_LINK: MQTT topic prefix: solar/v1/8857212f1440
+I (30402) MQTT_LINK: MQTT input topic: solar/v1/8857212f1440/in
+I (30402) MQTT_LINK: MQTT output topic: solar/v1/8857212f1440/out
+I (30412) MQTT_LINK: MQTT heartbeat topic: solar/v1/8857212f1440/hb
+I (30412) MQTT_LINK: MQTT status topic: solar/v1/8857212f1440/status
+I (30422) MQTT_LINK: MQTT keepalive: 60 seconds
+I (30422) MQTT_LINK: MQTT protocol: 5.0
+I (30432) MQTT_LINK: MQTT session: persistent, expiry=3600 seconds
+I (3032) APP: MQTT service started.
+I (3442) CMD_MANAGER: Command topic: solar/v1/8857212f1440/cmd
+I (30442) CMD_MANAGER: ACK publish topic: solar/v1/8857212f1440/ack
+I (30452) CMD_MANAGER: Event publish topic: solar/v1/8857212f1440/event
+I (30452) CMD_MANAGER: Command subscription registered: solar/v1/8857212f1440cmd
+I (30462) APP: Command and debug MQTT subscriptions registered.
+I (30472) APP: Stage 6.7 state reporter task created.f1440/state
+I (30482) APP: Device ID: 8857212f1440
+I (30482) APP: Topic prefix: solar/v1/8857212f1440
+I (30482) APP: MQTT input topic: solar/v1/8857212f1440/in
+I (30502) APP: MQTT retained status topic: solar/v1/8857212f1440/status
+I (30512) APP: MQTT retained state topic: solar/v1/8857212f1440/state
+I (30512) APP: MQTT Last Will: retained 'offline', QoS 1; connected status: retaI (30522) APP: ==============================================
+I (30532) APP: INTEGRATED FIRMWARE READY
+I (30532) APP: Physical SSR and voltage/current sensors are active.
+I (30542) APP: Safety manager: persisted OFF intent, trip latch,
+I (30542) APP: runtime expiry on trusted time, local over-voltage trip.
+I (30552) APP: ==============================================.
+I (30442) MQTT_LINK: MQTT service task started
+I (30562) MQTT_LINK: PPP is up; creating MQTT client
+I (30572) MQTT_LINK: Starting MQTT client
+I (30582) APP: Stage 6.7 retained state reporter started.
+I (30782) MQTT_LINK: Connected to broker; connection count=1
+I (30792) MQTT_LINK: Retained status publish queued: solar/v1/8857212f1440/status=online, msg_id=47846
+I (30792) MQTT_LINK: Subscribe requested: solar/v1/8857212f1440/in (QoS 1)
+I (30792) MQTT_LINK: Extra subscribe requested: solar/v1/8857212f1440/cmd (QoS 1)
+I (30872) MQTT_LINK: Publish acknowledged; message ID=47846
+I (30952) MQTT_LINK: SUBACK received; message ID=7532
+I (30952) MQTT_LINK: SUBACK received; message ID=42923
+I (31582) APP: State report trigger: MQTT connection/reconnection
+I (31582) APP: ==============================================
+I (31582) APP: PUBLISHING RETAINED DEVICE STATE
+I (31582) APP: Topic : solar/v1/8857212f1440/state
+I (31582) APP: State : {"device_id":"8857212f1440","actual_state":"ON","desired_state":null,"last_command_id":null,"last_result":"NONE","boot_count":101,"reset_reason":"POWERON_RESET","uptime_s":31,"csq":29,"rsi_dbm":-55,"heap_free":197652,"sensors_valid":true,"voltage_v":0.0,"current_a":0.000,"trip_latched":false,"trip_count":0,"off_active":false,"off_expires_at":0,"cut_fault":false,"fw":"1.0.0","ota":"idle","ota_pct":0}
+I (31622) APP: QoS   : 1
+I (31622) APP: Retain: true
+I (31632) MQTT_LINK: Publish queued: topic=solar/v1/8857212f1440/state qos=1 msg_id=22047
+I (31632) APP: Retained state publish queued; message ID=22047
+I (31642) APP: =============================================
+I (31752) MQTT_LINK: Publish acknowledged; message ID=22047
+I (32432) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (37432) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON
+I (42432) EDGE_NODE: Telemetry: Vrms=0.0 V, Irms=0.000 A, load=ON

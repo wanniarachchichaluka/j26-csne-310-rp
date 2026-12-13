@@ -1,0 +1,28 @@
+menu "Network Configuration"
+
+config NET_APN
+    string "Cellular APN"
+    default ""
+    help
+        APN used by the cellular modem for the PPP data connection.
+        Enter the APN provided by the cellular network operator.
+
+config NET_MODEM_POWER_GPIO
+    int "Modem power-control GPIO (-1 = not wired)"
+    range -1 48
+    default -1
+    help
+        Optional GPIO that switches the modem's power (via a MOSFET or
+        power switch). Used by the recovery ladder for a hardware
+        power-cycle. Leave at -1 if not wired.
+
+config NET_MODEM_POWER_ACTIVE_HIGH
+    bool "Modem is powered when the GPIO is high"
+    default y
+
+config NET_MAX_FAILED_CYCLES
+    int "Failed connect cycles before the ESP32 restarts itself"
+    range 1 20
+    default 5
+
+endmenu

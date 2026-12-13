@@ -1,14 +1,26 @@
 # ==========================================================
 # ESP-IDF / CMake Build Output
 # ==========================================================
+
 build/
-/build/
-build/*/
-/build/*/
+**/build/
+
+# Ignore generated binaries and build artifacts
 *.bin
 *.elf
 *.map
 *.hex
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# ESP-IDF generated configuration and build files
 sdkconfig.old
 sdkconfig.ci
 sdkconfig.*.old
@@ -26,6 +38,8 @@ CMakeScripts/
 cmake_install.cmake
 Makefile
 !*/Makefile
+
+# Preserve CMake source and configuration files
 *.cmake
 !CMakeLists.txt
 !*.cmake.in
@@ -36,46 +50,14 @@ Makefile
 !**/build.cmake
 !**/*.cmake.in
 
-# ESP-IDF generated build folders (catch-all under build/)
-/build/**/bootloader/
-/build/**/partition_table/
-/build/**/config/
-/build/**/esp-idf/
-/build/**/bootloader-prefix/
-/build/**/CMakeFiles/
-/build/**/*.dir/
-/build/**/pkgRedirects/
-/build/**/CMakeScratch/
-/build/**/git-data/
-/build/**/CompilerIdC/
-/build/**/CompilerIdCXX/
-/build/**/CompilerIdASM/
-/build/**/*.stamp
-/build/**/*.o
-/build/**/*.a
-/build/**/*.d
-/build/**/*.obj
-/build/**/*.su
-/build/**/*.dSYM/
-/build/**/x509_crt_bundle
-/build/**/project_elf_src_esp32.c
-/build/**/bootloader.bin
-/build/**/partition-table.bin
-/build/**/ota_data_initial.bin
-/build/**/esp32_ppp_cellular.elf
-/build/**/esp32_ppp_cellular.map
-/build/**/esp32_ppp_cellular.bin
+# ==========================================================
+# ESP-IDF Managed Components & SDK
+# ==========================================================
 
-# ==========================================================
-# ESP-IDF Managed Components (fetched by idf_component_manager)
-# ==========================================================
 managed_components/
 dependencies.lock
-/components/**/managed_components/
+**/managed_components/
 
-# ==========================================================
-# ESP-IDF SDK / Toolchain (should never be tracked)
-# ==========================================================
 esp-idf/
 /esp-idf/
 $IDF_PATH/
@@ -83,14 +65,15 @@ $IDF_PATH/
 esp-idf-*/
 
 # ==========================================================
-# Git internals (nested repo in esp32_ppp_cellular)
+# Git internals
 # ==========================================================
-esp32_ppp_cellular/**/.git/
+
 **/.git/
 
 # ==========================================================
 # VS Code / IDE
 # ==========================================================
+
 .vscode/
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -104,17 +87,9 @@ esp32_ppp_cellular/**/.git/
 *.code-workspace
 
 # ==========================================================
-# Build artifacts & binaries
+# Python
 # ==========================================================
-*.o
-*.obj
-*.a
-*.lib
-*.so
-*.dylib
-*.dll
-*.exe
-*.out
+
 *.pyc
 *.pyo
 __pycache__/
@@ -123,12 +98,26 @@ __pycache__/
 .mypy_cache/
 .coverage
 htmlcov/
+.venv/
+venv/
+env/
 
 # ==========================================================
-# Logs & results (keep .md, ignore raw logs)
+# Node.js
 # ==========================================================
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================================
+# Logs, recordings, and temporary runtime output
+# ==========================================================
+
 *.log
 logs/
+*.mp4
 *.pcap
 *.pcapng
 *.trc
@@ -139,8 +128,9 @@ core.*
 *.core
 
 # ==========================================================
-# Test / coverage
+# Test / Coverage
 # ==========================================================
+
 coverage/
 test-results/
 *.gcda
@@ -149,12 +139,15 @@ test-results/
 unity/
 cmock/
 test/
+
+# Allow component test source directories
 !components/**/test/
 !components/**/tests/
 
 # ==========================================================
 # OS junk
 # ==========================================================
+
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -162,8 +155,9 @@ $RECYCLE.BIN/
 *.lnk
 
 # ==========================================================
-# Temporary / cache
+# Temporary / Cache
 # ==========================================================
+
 tmp/
 temp/
 *.tmp
@@ -177,30 +171,61 @@ temp/
 .piolibdeps/
 
 # ==========================================================
-# Secrets / credentials
+# Secrets / Credentials
 # ==========================================================
-*.pem
-*.key
-*.crt
-!**/certs/*.pem
-!**/certs/*.crt
-!**/test/**/*.pem
-!**/test/**/*.crt
-secrets.h
-wifi_credentials.h
-credentials.h
+
 .env
 .env.*
 !.env.example
 
+*.pem
+*.key
+*.crt
+
+# Allow public certificates in designated certificate folders
+!**/certs/*.pem
+!**/certs/*.crt
+!**/test/**/*.pem
+!**/test/**/*.crt
+
+secrets.h
+wifi_credentials.h
+credentials.h
+
 # ==========================================================
-# Exceptions — KEEP these tracked
+# Archives
 # ==========================================================
+
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bz2
+*.xz
+
+# Explicitly include required project archives
+!Dineth sample firmware update code.zip
+!solar-ota-package.zip
+
+# ==========================================================
+# Local databases and generated data
+# ==========================================================
+
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================================
+# Preserve ESP-IDF configuration and project files
+# ==========================================================
+
 !sdkconfig
 !sdkconfig.defaults
 !sdkconfig.defaults.*
 !partitions.csv
 !partitions*.csv
+
 !CMakeLists.txt
 !**/CMakeLists.txt
 !Kconfig
@@ -219,11 +244,14 @@ credentials.h
 !**/*.cpp
 !**/*.hpp
 !**/*.py
-!**/*.txt
-!**/*.json
-!**/*.yml
-!**/*.yaml
-!**/*.csv
 !**/*.sh
-!**/*.bat
 !**/*.ps1
+!**/*.json
+!**/*.yaml
+!**/*.yml
+!**/*.csv
+!**/*.txt
+!**/*.html
+!**/*.css
+!**/*.js
+!**/*.ts

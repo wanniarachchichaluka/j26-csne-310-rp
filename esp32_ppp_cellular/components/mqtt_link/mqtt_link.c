@@ -27,7 +27,7 @@
 #include "net.h"
 
 #ifndef CONFIG_MQTT_LINK_BROKER_URI
-#define CONFIG_MQTT_LINK_BROKER_URI "mqtt://3.110.104.186:1883"
+#define CONFIG_MQTT_LINK_BROKER_URI "mqtt://52.66.140.249:1883"
 #endif
 
 #ifndef CONFIG_MQTT_LINK_USERNAME

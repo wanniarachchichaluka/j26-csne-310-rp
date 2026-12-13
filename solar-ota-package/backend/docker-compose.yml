@@ -1,0 +1,37 @@
+# Separate Compose project for the backend + HTTPS proxy. It does NOT touch the EMQX container.
+# On the EC2 instance .env must contain MQTT_HOST=host.docker.internal (EMQX publishes 1883 on the host)
+# and SITE_ADDRESS=<your public hostname, e.g. myname.duckdns.org>.
+# Start / update with:  sudo docker compose up -d --build
+name: solar-backend
+services:
+  backend:
+    build: .
+    container_name: solar-backend
+    restart: unless-stopped
+    env_file: .env
+    # Behind Caddy: trust X-Forwarded-For so the login throttle sees real client addresses.
+    # Safe because the backend is reachable only from Caddy (compose network) and 127.0.0.1.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000",
+              "--proxy-headers", "--forwarded-allow-ips", "*"]
+    ports:
+      - "127.0.0.1:8000:8000"   # local only: for SSH-tunnel checks; never published publicly
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: solar-caddy
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in .env}
+    ports:
+      - "80:80"      # certificate validation + redirect to HTTPS
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/data:/data       # certificates: keep, avoids re-issuing
+      - ./caddy/config:/config
+    depends_on:
+      - backend

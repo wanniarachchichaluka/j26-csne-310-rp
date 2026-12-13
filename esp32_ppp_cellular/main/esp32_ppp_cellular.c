@@ -23,6 +23,7 @@
 #include "actuator_hal.h"
 #include "edge_node.h"
 #include "safety_manager.h"
+#include "ota_manager.h"
 
 /* ---------------------------------------------------------
  * Configuration
@@ -269,7 +270,10 @@ static esp_err_t publish_device_state(void)
         "\"trip_count\":%lu,"
         "\"off_active\":%s,"
         "\"off_expires_at\":%lld,"
-        "\"cut_fault\":%s"
+        "\"cut_fault\":%s,"
+        "\"fw\":\"%s\","
+        "\"ota\":\"%s\","
+        "\"ota_pct\":%d"
         "}",
 
         (unsigned long)heap_free,
@@ -280,7 +284,10 @@ static esp_err_t publish_device_state(void)
         (unsigned long)safety.trip_count,
         safety.off_active ? "true" : "false",
         (long long)safety.off_expires_at,
-        safety.cut_fault ? "true" : "false"
+        safety.cut_fault ? "true" : "false",
+        ota_manager_fw_version(),
+        ota_manager_phase_name(),
+        ota_manager_progress_pct()
     );
 
     if (appended < 0 ||
@@ -331,6 +338,7 @@ static void state_report_task(void *arg)
 
     int64_t last_publish_time_ms = 0;
     uint32_t last_change_seq = 0;
+    const char *last_ota_phase = ota_manager_phase_name();
 
     while (true) {
         if (!mqtt_link_is_connected()) {
@@ -362,15 +370,23 @@ static void state_report_task(void *arg)
             (last_publish_time_ms != 0) &&
             ((now_ms - last_publish_time_ms) >= 1500);
 
-        if (new_connection || periodic_report_due || safety_changed) {
+        const char *ota_phase_now = ota_manager_phase_name();
+        bool ota_changed =
+            (ota_phase_now != last_ota_phase) &&
+            (last_publish_time_ms != 0) &&
+            ((now_ms - last_publish_time_ms) >= 1500);
+
+        if (new_connection || periodic_report_due || safety_changed || ota_changed) {
             last_change_seq = safety_now.change_seq;
+            last_ota_phase = ota_phase_now;
 
             ESP_LOGI(TAG,
                      "State report trigger: %s",
                      new_connection ?
                      "MQTT connection/reconnection" :
                      (safety_changed ? "safety/actuator change" :
-                                       "30-second interval"));
+                      (ota_changed ? "firmware update phase change" :
+                                     "30-second interval")));
 
             esp_err_t err = publish_device_state();
 
@@ -662,6 +678,18 @@ static void hardware_start_task(void *arg)
     }
 
     ESP_LOGI(TAG, "Physical SSR, sensors and safety manager initialised.");
+
+    /*
+     * Firmware-update manager. Local safety is already decided above, so a
+     * first boot after an update never depends on the network for the SSR.
+     * It only inspects the OTA slot/NVS record here; the "new image is
+     * healthy" decision waits for MQTT (see ota_manager.c).
+     */
+    err = ota_manager_init();
+
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "OTA manager initialisation failed: %s", esp_err_to_name(err));
+    }
 
     /*
      * Step 3: Start the existing network manager.

@@ -1,0 +1,26 @@
+menu "Component 1: sensors"
+
+    config SENSOR_VOLT_GPIO
+        int "GPIO for the ZMPT101B voltage module (ADC1 pin)"
+        default 35
+        help
+            ESP32 DevKit V1: GPIO35 (ADC1_CH7, input only).
+            ESP32-S3: use an ADC1 pin such as GPIO4.
+            Never an ADC2 pin: ADC2 stops working with Wi-Fi.
+
+    config SENSOR_CURR_GPIO
+        int "GPIO for the SCT-013 clamp signal (ADC1 pin)"
+        default 34
+        help
+            ESP32 DevKit V1: GPIO34 (ADC1_CH6, input only).
+            ESP32-S3: use an ADC1 pin such as GPIO5.
+
+    config SENSOR_ALLOW_MOCK_MODES
+        bool "Allow the STUCK_ON / STUCK_OFF test overrides (bench only)"
+        default n
+        help
+            Production hardware builds must leave this OFF. When off,
+            sensor_hal_set_mock_mode() only accepts NORMAL, so the mock
+            debug topic cannot falsify the physical verification.
+
+endmenu

@@ -2,7 +2,7 @@ menu "MQTT Link Configuration"
 
     config MQTT_LINK_BROKER_URI
         string "MQTT broker URI"
-        default "mqtt://3.110.104.186:1883"
+        default "mqtt://52.66.140.249:1883"
         help
             Address of the AWS EMQX broker.
             Plain TCP is used until TLS is implemented in Phase 2.

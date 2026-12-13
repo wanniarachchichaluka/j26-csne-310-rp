@@ -8,6 +8,7 @@ idf_component_register(
         actuator_hal
         sensor_hal
         safety_manager
+        ota_manager
         state_store
         mqtt_link
         net

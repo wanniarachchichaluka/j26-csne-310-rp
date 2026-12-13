@@ -1,0 +1,17 @@
+# Automatic HTTPS (Let's Encrypt) for the hostname in SITE_ADDRESS.
+{$SITE_ADDRESS} {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+	# Firmware downloads for the ESP32: no compression, so Content-Length is exact.
+	handle /ota/dl/* {
+		reverse_proxy backend:8000
+	}
+	handle {
+		encode gzip
+		reverse_proxy backend:8000
+	}
+}

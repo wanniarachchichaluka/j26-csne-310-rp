@@ -1,0 +1,51 @@
+menu "Safety manager (physical SSR integration)"
+
+    config SAFETY_VOLTAGE_SENSOR_LOAD_SIDE
+        bool "The voltage sensor (ZMPT) measures the LOAD side of the SSR"
+        default n
+        help
+            Set this to y ONLY if the hardware wiring establishes that the
+            voltage module is connected on the load side of the SSR, so
+            that voltage is present there only when the SSR is closed.
+
+            y: ON is CONFIRMED when voltage >= SAFETY_ON_MIN_VOLTAGE_V.
+            n: voltage cannot prove the SSR closed (it may be grid-side),
+               so ON is CONFIRMED only when load current is detected.
+               Otherwise the command is reported FAILED with the reason
+               "on_not_verifiable". The SSR output itself stays ON.
+
+    config SAFETY_ON_MIN_VOLTAGE_V
+        int "Minimum load-side voltage that proves ON (V RMS)"
+        range 50 240
+        default 100
+        depends on SAFETY_VOLTAGE_SENSOR_LOAD_SIDE
+
+    config SAFETY_WEAK_OFF_CONFIRMS
+        bool "Report CONFIRMED for OFF even when the evidence is weak"
+        default n
+        help
+            Weak evidence means the current was already about 0 A before the
+            cut (no load, or a dead grid), so a current reading of 0 A after
+            the cut does not prove that the SSR opened.
+
+            n (default): such an OFF is reported FAILED with the reason
+               "off_not_verifiable". The SSR output is still OFF.
+            y: it is reported CONFIRMED with "evidence":"weak" in the event.
+               Use this only for bench tests without a load.
+
+    config SAFETY_TRIP_CLEAR_TOKEN
+        string "Maintenance token that clears a latched safety trip once"
+        default ""
+        help
+            Empty (default): a latched over-voltage trip can never be
+            cleared by the firmware.
+
+            To clear a trip deliberately after the cause has been fixed:
+            set a NEW non-empty token (max 31 characters, for example
+            "clear-2026-12-02-a"), rebuild and flash once. At the next boot
+            the firmware clears the latch only if this token differs from
+            the last token it used, then stores it. The same token never
+            clears a trip twice, so later reboots and later trips are not
+            affected. Use a different token for every later clearing.
+
+endmenu

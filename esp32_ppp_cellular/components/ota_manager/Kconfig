@@ -1,0 +1,51 @@
+menu "OTA firmware update (ota_manager)"
+
+    config OTA_ENABLED
+        bool "Accept OTA firmware-update commands"
+        default y
+        help
+            When disabled, OTA messages on the command topic are not handled (the existing
+            command manager rejects them like any other invalid command).
+
+    config OTA_ALLOW_HTTP
+        bool "Bench only: allow plain http:// download URLs"
+        default n
+        help
+            Default n: the download URL must be https://. Enable only for a LAN bench test.
+
+    choice OTA_TLS_TRUST
+        prompt "How the device trusts the download server"
+        default OTA_TLS_PINNED_ISRG
+        help
+            The firmware is downloaded from your backend through Caddy (Let's Encrypt).
+            PINNED: trust only the embedded ISRG Root X1 and X2 (public Let's Encrypt roots).
+            BUNDLE: use the ESP-IDF certificate bundle (any public CA). Choose BUNDLE if
+            your site's certificate is not issued by Let's Encrypt.
+
+        config OTA_TLS_PINNED_ISRG
+            bool "Pinned Let's Encrypt roots (ISRG Root X1 + X2)"
+
+        config OTA_TLS_CERT_BUNDLE
+            bool "ESP-IDF certificate bundle"
+    endchoice
+
+    config OTA_HTTP_TIMEOUT_MS
+        int "HTTP network timeout (ms)"
+        default 20000
+        range 5000 120000
+
+    config OTA_HEALTH_TIMEOUT_S
+        int "New image must reach the MQTT broker within (seconds) or it is rolled back"
+        default 180
+        range 60 900
+        help
+            After an update the new image runs in "pending verify" state. It is marked valid
+            once it has connected to MQTT. If that does not happen in this time, the device
+            reboots into the previous image.
+
+    config OTA_TASK_STACK_SIZE
+        int "OTA job task stack size (bytes)"
+        default 10240
+        range 8192 20480
+
+endmenu
