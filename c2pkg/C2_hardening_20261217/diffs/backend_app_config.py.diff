@@ -1,0 +1,22 @@
+--- a/backend/app/config.py
++++ b/backend/app/config.py
+@@ -64,6 +64,10 @@
+     ota_public_base_url: str      # base URL the DEVICE uses to download, e.g. https://name.duckdns.org
+     ota_max_image_bytes: int      # upload size limit (must fit the device's OTA partition)
+ 
++    # Command authentication (Component 2 hardening). Empty = commands are not signed.
++    cmd_auth_master_key_hex: str
++    voltage_sensor_topology: str   # informational: grid | load | unknown (must match the firmware setting)
++
+     # REST / dashboard
+     api_key: str
+     dashboard_password: str   # browser login; empty = dashboard login disabled
+@@ -108,6 +112,8 @@
+                              or (("https://" + os.getenv("SITE_ADDRESS", "").strip())
+                                  if os.getenv("SITE_ADDRESS", "").strip() else "")),
+         ota_max_image_bytes=_int("OTA_MAX_IMAGE_BYTES", 1769472),
++        cmd_auth_master_key_hex=os.getenv("CMD_AUTH_MASTER_KEY_HEX", "").strip().lower(),
++        voltage_sensor_topology=os.getenv("VOLTAGE_SENSOR_TOPOLOGY", "unknown").strip().lower(),
+         api_key=os.getenv("API_KEY", ""),
+         dashboard_password=os.getenv("DASHBOARD_PASSWORD", ""),
+         session_ttl_seconds=_int("SESSION_TTL_SECONDS", 28800),

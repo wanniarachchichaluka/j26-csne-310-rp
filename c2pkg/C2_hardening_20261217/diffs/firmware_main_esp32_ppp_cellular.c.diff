@@ -1,0 +1,38 @@
+--- a/firmware/main/esp32_ppp_cellular.c
++++ b/firmware/main/esp32_ppp_cellular.c
+@@ -254,6 +254,9 @@
+     safety_status_t safety;
+     safety_manager_get_status(&safety);
+ 
++    cmd_hardening_status_t hardening;
++    cmd_manager_get_hardening_status(&hardening);
++
+     /*
+      * Additive hardware-integration fields. Existing fields and their
+      * order are unchanged; consumers that do not know these ignore them.
+@@ -273,7 +276,11 @@
+         "\"cut_fault\":%s,"
+         "\"fw\":\"%s\","
+         "\"ota\":\"%s\","
+-        "\"ota_pct\":%d"
++        "\"ota_pct\":%d,"
++        "\"auth\":\"%s\","
++        "\"auth_rej\":%lu,"
++        "\"auth_uns\":%lu,"
++        "\"jrn\":%lu"
+         "}",
+ 
+         (unsigned long)heap_free,
+@@ -287,7 +294,11 @@
+         safety.cut_fault ? "true" : "false",
+         ota_manager_fw_version(),
+         ota_manager_phase_name(),
+-        ota_manager_progress_pct()
++        ota_manager_progress_pct(),
++        hardening.auth_mode,
++        (unsigned long)hardening.auth_rejected,
++        (unsigned long)hardening.auth_unsigned,
++        (unsigned long)hardening.journal_pending
+     );
+ 
+     if (appended < 0 ||

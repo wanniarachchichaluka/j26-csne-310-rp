@@ -1,0 +1,10 @@
+--- a/firmware/components/safety_manager/CMakeLists.txt
++++ b/firmware/components/safety_manager/CMakeLists.txt
+@@ -10,6 +10,7 @@
+         state_store
+         nvs_flash
+         mqtt_link
++        evt_journal
+         net
+         esp_common
+         esp_timer

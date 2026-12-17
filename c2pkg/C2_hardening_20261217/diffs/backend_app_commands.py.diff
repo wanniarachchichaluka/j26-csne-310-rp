@@ -1,0 +1,25 @@
+--- a/backend/app/commands.py
++++ b/backend/app/commands.py
+@@ -23,6 +23,8 @@
+ 
+ VALID_STATES = ("ON", "OFF")
+ COMMAND_FIELDS = ("command_id", "device_id", "desired_state", "issued_at", "expires_at")
++# Added by app/auth.py when command signing is enabled. Older firmware ignores them.
++OPTIONAL_FIELDS = ("seq", "mac")
+ 
+ _COMMAND_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,39}$")
+ 
+@@ -38,8 +40,11 @@
+ 
+ def validate_command(cmd: Dict[str, Any]) -> None:
+     """Raise ValueError if cmd would not satisfy the firmware's rules."""
+-    if set(cmd.keys()) != set(COMMAND_FIELDS):
+-        raise ValueError(f"command must have exactly the fields {COMMAND_FIELDS}")
++    keys = set(cmd.keys())
++    if not set(COMMAND_FIELDS) <= keys or not keys <= set(COMMAND_FIELDS) | set(OPTIONAL_FIELDS):
++        raise ValueError(f"command must have the fields {COMMAND_FIELDS} (plus optional {OPTIONAL_FIELDS})")
++    if ("seq" in keys) != ("mac" in keys):
++        raise ValueError("seq and mac must be given together")
+     command_id = cmd["command_id"]
+     if not isinstance(command_id, str) or not _COMMAND_ID_RE.match(command_id):
+         raise ValueError("invalid command_id")

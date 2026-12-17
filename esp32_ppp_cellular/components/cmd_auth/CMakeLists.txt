@@ -1,0 +1,15 @@
+idf_component_register(
+    SRCS
+        "cmd_auth.c"
+        "cmd_auth_core.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        mbedtls
+        nvs_flash
+        mqtt_link
+        net
+        cjson
+        freertos
+        log
+)

@@ -1,0 +1,175 @@
+--- a/backend/app/db.py
++++ b/backend/app/db.py
+@@ -19,6 +19,7 @@
+ import logging
+ import os
+ import sqlite3
++import time
+ from contextlib import contextmanager
+ from typing import Any, Dict, Iterator, List, Optional
+ 
+@@ -126,6 +127,25 @@
+     last_hb_at            REAL,
+     last_hb_retained      INTEGER
+ );
++
++-- Command authentication: last sequence number handed to each device (app/auth.py).
++CREATE TABLE IF NOT EXISTS cmd_seq (
++    device_id   TEXT PRIMARY KEY,
++    last_seq    INTEGER NOT NULL
++);
++
++-- Tamper-evident audit log: every row's hash covers the previous row's hash (app/audit use).
++CREATE TABLE IF NOT EXISTS audit_log (
++    id          INTEGER PRIMARY KEY AUTOINCREMENT,
++    at_ms       INTEGER NOT NULL,
++    kind        TEXT    NOT NULL,
++    device_id   TEXT    NOT NULL,
++    ref         TEXT,
++    data        TEXT    NOT NULL,        -- canonical JSON
++    prev_hash   TEXT    NOT NULL,
++    hash        TEXT    NOT NULL,
++    mode        TEXT    NOT NULL         -- 'hmac' (keyed) or 'sha256'
++);
+ """
+ 
+ # (table, column, declaration) added after Step 1. Constants only - never user input.
+@@ -663,3 +683,138 @@
+         raise
+     finally:
+         conn.close()
++
++
++# ---------------------------------------------------------------------------
++# Command authentication: sequence numbers
++# ---------------------------------------------------------------------------
++def allocate_seq(device_id: str, floor: int) -> int:
++    """Next sequence number for a device: max(last + 1, floor). Atomic.
++
++    The floor is the current UTC second, so a lost or restored database can never
++    hand out a number the device has already seen (the device accepts only
++    seq greater than the last one it accepted). Limit: below 2**32.
++    """
++    conn = sqlite3.connect(settings.db_path, timeout=10)
++    try:
++        conn.execute("BEGIN IMMEDIATE")
++        row = conn.execute("SELECT last_seq FROM cmd_seq WHERE device_id=?", (device_id,)).fetchone()
++        nxt = max((row[0] + 1) if row else 0, int(floor))
++        if nxt >= 2 ** 32:
++            conn.rollback()
++            raise ValueError("sequence number space exhausted")
++        conn.execute(
++            "INSERT INTO cmd_seq (device_id, last_seq) VALUES (?, ?) "
++            "ON CONFLICT(device_id) DO UPDATE SET last_seq=excluded.last_seq",
++            (device_id, nxt),
++        )
++        conn.commit()
++        return nxt
++    except Exception:
++        conn.rollback()
++        raise
++    finally:
++        conn.close()
++
++
++# ---------------------------------------------------------------------------
++# Tamper-evident audit log (hash chain)
++# ---------------------------------------------------------------------------
++import hashlib as _hashlib
++import hmac as _hmac
++import json as _json
++
++_GENESIS = "0" * 64
++
++
++def _audit_entry_text(at_ms: int, kind: str, device_id: str, ref: Optional[str], data: Any) -> str:
++    return _json.dumps(
++        {"at_ms": at_ms, "kind": kind, "device_id": device_id, "ref": ref, "data": data},
++        sort_keys=True, separators=(",", ":"), ensure_ascii=True,
++    )
++
++
++def _audit_hash(key: Optional[bytes], prev_hash: str, text: str) -> str:
++    msg = (prev_hash + "|" + text).encode("utf-8")
++    if key:
++        return _hmac.new(key, msg, _hashlib.sha256).hexdigest()
++    return _hashlib.sha256(msg).hexdigest()
++
++
++def audit_append(kind: str, device_id: str, ref: Optional[str], data: Any,
++                 key: Optional[bytes], at: Optional[float] = None) -> int:
++    """Append one audit record; returns its id. The hash covers the previous record."""
++    at_ms = int((time.time() if at is None else at) * 1000)
++    data_text = _json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
++    conn = sqlite3.connect(settings.db_path, timeout=10)
++    try:
++        conn.execute("BEGIN IMMEDIATE")
++        row = conn.execute("SELECT hash FROM audit_log ORDER BY id DESC LIMIT 1").fetchone()
++        prev = row[0] if row else _GENESIS
++        text = _audit_entry_text(at_ms, kind, device_id, ref, _json.loads(data_text))
++        h = _audit_hash(key, prev, text)
++        cur = conn.execute(
++            "INSERT INTO audit_log (at_ms, kind, device_id, ref, data, prev_hash, hash, mode)"
++            " VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
++            (at_ms, kind, device_id, ref, data_text, prev, h, "hmac" if key else "sha256"),
++        )
++        conn.commit()
++        return int(cur.lastrowid)
++    except Exception:
++        conn.rollback()
++        raise
++    finally:
++        conn.close()
++
++
++def audit_verify(key: Optional[bytes]) -> Dict[str, Any]:
++    """Recompute the whole chain. Reports the first record that does not match."""
++    with get_conn() as conn:
++        rows = conn.execute("SELECT * FROM audit_log ORDER BY id ASC").fetchall()
++    prev = _GENESIS
++    for r in rows:
++        if r["prev_hash"] != prev:
++            return {"ok": False, "entries": len(rows), "first_bad_id": r["id"],
++                    "problem": "chain_broken (a record is missing, changed or reordered)"}
++        if r["mode"] == "hmac" and not key:
++            return {"ok": False, "entries": len(rows), "first_bad_id": r["id"],
++                    "problem": "keyed_record_but_no_key_configured"}
++        text = _audit_entry_text(r["at_ms"], r["kind"], r["device_id"], r["ref"], _json.loads(r["data"]))
++        if _audit_hash(key if r["mode"] == "hmac" else None, prev, text) != r["hash"]:
++            return {"ok": False, "entries": len(rows), "first_bad_id": r["id"],
++                    "problem": "record_content_or_hash_changed"}
++        prev = r["hash"]
++    return {"ok": True, "entries": len(rows), "head": prev if rows else None, "first_bad_id": None}
++
++
++def audit_list(limit: int = 50) -> List[Dict[str, Any]]:
++    with get_conn() as conn:
++        rows = conn.execute("SELECT * FROM audit_log ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
++    return [dict(r) for r in rows]
++
++
++def local_event_seen(command_id: str, status: Optional[str]) -> bool:
++    """True if an event with this (local-...) command_id and status is already stored."""
++    with get_conn() as conn:
++        rows = conn.execute(
++            "SELECT payload FROM events WHERE command_id=? AND event_type='event'", (command_id,)
++        ).fetchall()
++    for r in rows:
++        obj = parse_json_or_none(r["payload"])
++        if isinstance(obj, dict) and obj.get("status") == status:
++            return True
++    return False
++
++
++def final_event_for_command(command_id: str) -> Optional[Dict[str, Any]]:
++    """Latest CONFIRMED/FAILED event payload the device sent for this command."""
++    with get_conn() as conn:
++        rows = conn.execute(
++            "SELECT payload FROM events WHERE command_id=? AND event_type='event' ORDER BY id DESC",
++            (command_id,),
++        ).fetchall()
++    for r in rows:
++        obj = parse_json_or_none(r["payload"])
++        if isinstance(obj, dict) and obj.get("status") in ("CONFIRMED", "FAILED"):
++            return obj
++    return None

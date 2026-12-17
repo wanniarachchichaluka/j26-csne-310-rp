@@ -1,0 +1,66 @@
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -23,7 +23,7 @@
+ from fastapi.staticfiles import StaticFiles
+ from pydantic import BaseModel, ConfigDict
+ 
+-from . import commands, db, ota
++from . import audit, auth, commands, db, evidence, ota
+ from .config import configure_logging, settings
+ from .mqtt_service import PUBACK_NO_MATCHING_SUBSCRIBERS, mqtt_service
+ 
+@@ -485,6 +485,11 @@
+                                          settings.command_validity_seconds)
+         except ValueError as exc:
+             raise HTTPException(status_code=500, detail=f"Cannot build command: {exc}")
++        if auth.enabled():
++            try:
++                cmd = auth.sign_message(cmd, settings.device_id)
++            except ValueError as exc:
++                raise HTTPException(status_code=500, detail=f"Cannot sign command: {exc}")
+         payload = commands.to_payload(cmd)
+         try:
+             db.insert_command(cmd["command_id"], cmd["device_id"], cmd["desired_state"],
+@@ -510,6 +515,9 @@
+         return JSONResponse(status_code=503, content=view)
+ 
+     db.mark_command_published(command_id, time.time())
++    audit.record("command_published", settings.device_id, command_id, {
++        "desired_state": cmd["desired_state"], "issued_at": cmd["issued_at"],
++        "expires_at": cmd["expires_at"], "seq": cmd.get("seq"), "signed": "mac" in cmd})
+ 
+     # ---- Stage 2: wait briefly for the broker's PUBACK so the response can show it.
+     if outcome.puback_event is not None:
+@@ -523,6 +531,32 @@
+     return JSONResponse(status_code=202, content=view)
+ 
+ 
++@app.get("/api/audit/verify", dependencies=[Depends(require_api_key)])
++def audit_verify() -> Dict[str, Any]:
++    """Recompute the audit hash chain. ok=false names the first record that does not match.
++
++    Copy 'head' somewhere the server cannot edit (an email to yourself): a later
++    verify must still contain that head, which also detects deleted newest records."""
++    return audit.verify()
++
++
++@app.get("/api/audit", dependencies=[Depends(require_api_key)])
++def audit_list(limit: int = Query(50, ge=1, le=500)) -> Dict[str, Any]:
++    return {"entries": db.audit_list(limit)}
++
++
++@app.get("/api/devices/{device_id}/evidence", dependencies=[Depends(require_api_key)])
++def device_evidence(device_id: str, limit: int = Query(10, ge=1, le=50)) -> Dict[str, Any]:
++    """Proof cards: for each recent command, what the device's evidence does and does not prove."""
++    if device_id != settings.device_id:
++        raise HTTPException(status_code=404, detail="Unknown device")
++    cards = []
++    for row in db.list_commands(device_id, limit):
++        final = db.final_event_for_command(row["command_id"]) if row["status"] in ("CONFIRMED", "FAILED") else None
++        cards.append(evidence.build_card(row, final))
++    return {"device_id": device_id, "cards": cards}
++
++
+ @app.get("/api/commands/{command_id}", dependencies=[Depends(require_api_key)])
+ def get_command(command_id: str) -> Dict[str, Any]:
+     """Stored lifecycle of one command, including device ACK/EXECUTED/CONFIRMED/FAILED."""

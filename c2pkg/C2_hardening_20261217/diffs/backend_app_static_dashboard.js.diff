@@ -1,0 +1,43 @@
+--- a/backend/app/static/dashboard.js
++++ b/backend/app/static/dashboard.js
+@@ -260,6 +260,40 @@
+   }
+   $("events-card").addEventListener("toggle", function () { if (this.open) refreshEvents(); });
+ 
++  function num(v, unit) { return (v === null || v === undefined) ? "–" : v + " " + unit; }
++  async function refreshProof() {
++    var r = await api("/api/devices/" + S.deviceId + "/evidence?limit=8");
++    if (r.status !== 200) return;
++    var box = $("proof-list"); box.textContent = "";
++    r.data.cards.forEach(function (c) {
++      var d = el("div", "proof");
++      var head = el("div");
++      head.appendChild(el("strong", null, c.desired_state + " " + c.status));
++      if (c.proof_level) head.appendChild(el("span", "lvl " + c.proof_level, c.proof_level));
++      head.appendChild(el("span", "mono dim", "  " + c.command_id));
++      d.appendChild(head);
++      d.appendChild(el("div", "small", c.meaning));
++      if (c.current_before_a !== null || c.current_after_a !== null) {
++        var dl = el("dl");
++        [["Current before", num(c.current_before_a, "A")], ["Current after", num(c.current_after_a, "A")],
++         ["Change", num(c.current_delta_a, "A")], ["Voltage", num(c.voltage_v, "V")],
++         ["Attempts", c.attempts === null ? "–" : String(c.attempts)],
++         ["Voltage sensor", c.voltage_sensor_topology]].forEach(function (p) {
++          dl.appendChild(el("dt", null, p[0])); dl.appendChild(el("dd", null, p[1]));
++        });
++        d.appendChild(dl);
++      }
++      (c.warnings || []).forEach(function (w) { d.appendChild(el("div", "small", "⚠ " + w)); });
++      box.appendChild(d);
++    });
++    var a = await api("/api/audit/verify");
++    if (a.status === 200) {
++      $("audit-line").textContent = "Audit log: " + (a.data.ok ? "chain intact" : "CHAIN BROKEN at record " + a.data.first_bad_id) +
++        " (" + a.data.entries + " records" + (a.data.head ? ", head " + a.data.head.slice(0, 12) + "…" : "") + ")";
++    }
++  }
++  $("proof-card").addEventListener("toggle", function () { if (this.open) refreshProof(); });
++
+   function refreshAll() { refreshDevice(); refreshHistory(); }
+ 
+   /* ---------------- start ---------------- */

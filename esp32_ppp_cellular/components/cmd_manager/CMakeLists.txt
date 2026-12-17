@@ -11,6 +11,8 @@ idf_component_register(
         ota_manager
         state_store
         mqtt_link
+        cmd_auth
+        evt_journal
         net
         cjson
         freertos

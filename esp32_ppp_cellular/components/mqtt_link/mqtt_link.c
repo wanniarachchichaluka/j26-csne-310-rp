@@ -27,7 +27,7 @@
 #include "net.h"
 
 #ifndef CONFIG_MQTT_LINK_BROKER_URI
-#define CONFIG_MQTT_LINK_BROKER_URI "mqtt://52.66.140.249:1883"
+#define CONFIG_MQTT_LINK_BROKER_URI "mqtt://3.110.104.186:1883"
 #endif
 
 #ifndef CONFIG_MQTT_LINK_USERNAME
@@ -119,6 +119,7 @@ static mqtt_link_subscription_t s_extra_subs[MQTT_LINK_MAX_EXTRA_SUBS];
 static size_t s_extra_sub_count;
 
 static mqtt_link_message_cb_t s_message_cb;
+static mqtt_link_published_cb_t s_published_cb = NULL;
 
 static char s_rx_topic[MQTT_LINK_TOPIC_SIZE];
 static char s_rx_payload[MQTT_LINK_MAX_RX_PAYLOAD + 1];
@@ -450,6 +451,10 @@ static void mqtt_link_event_handler(
             "Publish acknowledged; message ID=%d",
             event->msg_id
         );
+
+        if (s_published_cb != NULL) {
+            s_published_cb(event->msg_id);
+        }
         break;
 
     case MQTT_EVENT_DATA: {
@@ -983,6 +988,11 @@ int mqtt_link_publish(
     }
 
     return msg_id;
+}
+
+void mqtt_link_set_published_cb(mqtt_link_published_cb_t cb)
+{
+    s_published_cb = cb;
 }
 
 void mqtt_link_set_message_cb(mqtt_link_message_cb_t cb)

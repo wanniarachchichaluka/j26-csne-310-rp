@@ -9,6 +9,7 @@
 #include "state_store.h"
 
 #include "mqtt_link.h"
+#include "evt_journal.h"
 #include "net.h"
 
 #include "esp_log.h"
@@ -162,6 +163,17 @@ static void publish_local_event(const char *kind,
         cut_confirmed ? "true" : "false");
 
     if (n < 0 || (size_t)n >= sizeof(payload)) {
+        return;
+    }
+
+    /*
+     * Journal first: the event is stored in NVS and delivered by the journal's
+     * drain task (in order, erased only after the broker's PUBACK), so it
+     * survives an MQTT outage or a reset. Only if the journal cannot store it
+     * do we fall back to the old direct publish.
+     */
+    if (evt_journal_put(payload)) {
+        ESP_LOGI(TAG, "Local event %s journaled for delivery.", status);
         return;
     }
 

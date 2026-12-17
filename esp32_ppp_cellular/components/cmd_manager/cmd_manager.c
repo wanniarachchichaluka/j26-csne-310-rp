@@ -16,6 +16,8 @@
 #include "ota_manager.h"
 
 #include "mqtt_link.h"
+#include "cmd_auth.h"
+#include "evt_journal.h"
 #include "net.h"
 
 #include "esp_log.h"
@@ -908,6 +910,9 @@ esp_err_t cmd_manager_init(void)
         return err;
     }
 
+    (void)cmd_auth_init();
+    (void)evt_journal_init();
+
     s_message_queue = xQueueCreate(
         CMD_QUEUE_LENGTH,
         sizeof(queued_message_t)
@@ -1058,6 +1063,18 @@ void cmd_manager_handle_mqtt_message(
 
     if (strcmp(topic, s_command_topic) == 0) {
         /*
+         * Component 2 hardening: authenticate and replay-check the message
+         * before ANY handler (switching or OTA) sees it. Mode "off" (the
+         * default) lets everything through unchanged.
+         */
+        const char *auth_reason = "";
+
+        if (cmd_auth_check(payload, payload_len, &auth_reason) == CMD_AUTH_REJECT) {
+            s_rejected_count++;
+            return;
+        }
+
+        /*
          * Firmware-update (OTA) messages share the command topic but are not
          * switching commands: hand them to ota_manager before they reach the
          * switching command queue. Everything else is unchanged.
@@ -1097,6 +1114,20 @@ void cmd_manager_handle_mqtt_message(
                  "Dropped total=%lu",
                  (unsigned long)s_dropped_count);
     }
+}
+
+/* Hardening status (command authentication and event journal) */
+
+void cmd_manager_get_hardening_status(cmd_hardening_status_t *status)
+{
+    if (status == NULL) {
+        return;
+    }
+
+    status->auth_mode = cmd_auth_mode_name();
+    status->auth_rejected = cmd_auth_get_rejected_count();
+    status->auth_unsigned = cmd_auth_get_unsigned_count();
+    status->journal_pending = evt_journal_get_pending();
 }
 
 /* Statistics */

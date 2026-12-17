@@ -1,0 +1,13 @@
+idf_component_register(
+    SRCS
+        "evt_journal.c"
+        "evt_journal_core.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        nvs_flash
+        mqtt_link
+        freertos
+        esp_timer
+        log
+)

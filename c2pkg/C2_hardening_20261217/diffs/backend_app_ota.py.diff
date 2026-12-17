@@ -1,0 +1,41 @@
+--- a/backend/app/ota.py
++++ b/backend/app/ota.py
+@@ -30,7 +30,7 @@
+ from fastapi.responses import FileResponse, JSONResponse
+ from pydantic import BaseModel, ConfigDict
+ 
+-from . import db
++from . import audit, auth, db
+ from .config import settings
+ from .mqtt_service import mqtt_service
+ 
+@@ -139,7 +139,7 @@
+     }
+     if meta.get("manifest_size"):
+         msg["manifest_url"] = build_download_url(command_id, "manifest", dl_expiry)
+-    return msg
++    return auth.sign_message(msg, device_id) if auth.enabled() else msg
+ 
+ 
+ def validate_ota_command(msg: Dict[str, Any]) -> None:
+@@ -149,7 +149,7 @@
+         raise ValueError("OTA_PUBLIC_BASE_URL / SITE_ADDRESS is not set, so no download URL can be built")
+     if msg["issued_at"] < _MIN_PLAUSIBLE_EPOCH:
+         raise ValueError("backend clock looks wrong (before 2024); fix the system time")
+-    if len(json.dumps(msg, separators=(",", ":"))) > 900:
++    if len(json.dumps(msg, separators=(",", ":"))) > 1000:
+         raise ValueError("OTA message would exceed the device's payload limit")
+ 
+ 
+@@ -333,6 +333,11 @@
+             view["error"] = outcome.error
+             return JSONResponse(status_code=503, content=view)
+         db.mark_ota_published(msg["command_id"], time.time())
++        audit.record("ota_published", device_id, msg["command_id"], {
++            "firmware_id": meta.get("firmware_id") if isinstance(meta, dict) else None,
++            "version": msg.get("version"), "size": msg.get("size"), "sha256": msg.get("sha256"),
++            "issued_at": msg.get("issued_at"), "expires_at": msg.get("expires_at"),
++            "seq": msg.get("seq"), "signed": "mac" in msg})
+         if outcome.puback_event is not None:
+             outcome.puback_event.wait(timeout=2.0)
+         log.info("OTA job %s published: firmware=%s version=%s size=%d",

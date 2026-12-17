@@ -1,0 +1,17 @@
+--- a/backend/app/static/index.html
++++ b/backend/app/static/index.html
+@@ -92,6 +92,14 @@
+       </div>
+     </details>
+ 
++    <details class="card" id="proof-card">
++      <summary><h2 class="inline">Actuation proof</h2></summary>
++      <p class="small dim">What each result does and does not prove. STRONG = two independent readings agree; SINGLE_SOURCE = one reading;
++        WEAK / NONE = the sensors cannot show the load really switched.</p>
++      <div id="proof-list"></div>
++      <div id="audit-line" class="small dim"></div>
++    </details>
++
+     <details class="card" id="detail-card" hidden>
+       <summary><h2 class="inline">Command detail</h2></summary>
+       <pre id="detail" class="mono pre"></pre>

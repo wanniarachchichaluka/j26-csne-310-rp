@@ -1,0 +1,11 @@
+menu "Event journal (evt_journal)"
+
+    config EVT_JOURNAL_SELFTEST
+        bool "TEST ONLY: journal one synthetic event at every boot"
+        default n
+        help
+            Queues a harmless event with status JOURNAL_TEST once per boot, before MQTT is
+            up, so you can check store-and-forward without causing a real trip. The
+            backend stores it in the events list only. Never enable in a release build.
+
+endmenu

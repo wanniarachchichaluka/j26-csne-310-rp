@@ -1,0 +1,29 @@
+--- a/backend/app/mqtt_service.py
++++ b/backend/app/mqtt_service.py
+@@ -43,7 +43,7 @@
+ from paho.mqtt.properties import Properties
+ from paho.mqtt.subscribeoptions import SubscribeOptions
+ 
+-from . import db
++from . import audit, db
+ from .config import settings
+ 
+ log = logging.getLogger(__name__)
+@@ -531,8 +531,17 @@
+         command_id = obj.get("command_id")
+         if not isinstance(command_id, str):
+             command_id = None
++        if (suffix == "event" and command_id is not None and command_id.startswith("local-")
++                and db.local_event_seen(command_id, obj.get("status"))):
++            # The device's journal delivers at least once: a repeat after a lost PUBACK is not a new event.
++            log.info("Duplicate local event %s %s ignored", command_id, obj.get("status"))
++            return
+         db.insert_event(settings.device_id, command_id, topic, suffix,
+                         text, received_at, retained, qos)
++        if suffix == "event" and command_id is not None:
++            audit.record("device_event", settings.device_id, command_id, {
++                "status": obj.get("status"), "reason": obj.get("reason"),
++                "evidence": obj.get("evidence"), "journaled": bool(obj.get("journaled"))})
+         status = obj.get("status")
+         reason = obj.get("reason") if isinstance(obj.get("reason"), str) else None
+         actual = obj.get("actual_state") if isinstance(obj.get("actual_state"), str) else None

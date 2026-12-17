@@ -1,0 +1,38 @@
+menu "Command authentication (cmd_auth)"
+
+    choice CMD_AUTH_MODE
+        prompt "Command authentication mode"
+        default CMD_AUTH_MODE_OFF
+        help
+            Roll out in three steps: OFF (today's behaviour), then PERMISSIVE
+            (unsigned commands still accepted and counted, signed ones must be
+            valid), then ENFORCE (unsigned or invalid commands are rejected).
+            See docs/SECURITY_MODEL.md.
+
+        config CMD_AUTH_MODE_OFF
+            bool "off: no authentication (previous behaviour)"
+        config CMD_AUTH_MODE_PERMISSIVE
+            bool "permissive: verify signed commands, still accept unsigned ones"
+        config CMD_AUTH_MODE_ENFORCE
+            bool "enforce: reject unsigned, invalid or replayed commands"
+    endchoice
+
+    config CMD_AUTH_BOOTSTRAP_KEY_HEX
+        string "One-time device key (64 hex characters), written to NVS at boot"
+        default ""
+        help
+            Leave EMPTY in every build that is sent over the air.
+            Set it only in the one build you flash over USB to provision the
+            key: the firmware copies it into NVS (namespace cmd_auth) when NVS
+            has no key yet, then you rebuild with this option empty.
+            The key is never printed; only a short fingerprint is logged.
+            Do not commit this value or share your sdkconfig.
+
+    config CMD_AUTH_BOOTSTRAP_OVERWRITE
+        bool "Overwrite an existing NVS key with the bootstrap key (rotation)"
+        default n
+        depends on CMD_AUTH_BOOTSTRAP_KEY_HEX != ""
+        help
+            Also resets the stored sequence counter to 0.
+
+endmenu

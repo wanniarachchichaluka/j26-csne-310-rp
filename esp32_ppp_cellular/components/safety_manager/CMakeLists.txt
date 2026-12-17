@@ -10,6 +10,7 @@ idf_component_register(
         state_store
         nvs_flash
         mqtt_link
+        evt_journal
         net
         esp_common
         esp_timer

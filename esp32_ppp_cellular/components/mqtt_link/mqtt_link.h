@@ -54,6 +54,13 @@ int mqtt_link_publish(
  */
 void mqtt_link_set_message_cb(mqtt_link_message_cb_t cb);
 
+/**
+ * Register a callback for the broker's PUBACK (QoS 1) of a message published
+ * with mqtt_link_publish(). It runs in the MQTT event task: keep it short.
+ */
+typedef void (*mqtt_link_published_cb_t)(int msg_id);
+void mqtt_link_set_published_cb(mqtt_link_published_cb_t cb);
+
 /* Topic getters: returned strings remain valid for the program lifetime. */
 const char *mqtt_link_get_device_id(void);
 const char *mqtt_link_get_topic_prefix(void);

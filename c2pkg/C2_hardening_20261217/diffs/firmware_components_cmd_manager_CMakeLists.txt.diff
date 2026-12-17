@@ -1,0 +1,11 @@
+--- a/firmware/components/cmd_manager/CMakeLists.txt
++++ b/firmware/components/cmd_manager/CMakeLists.txt
+@@ -11,6 +11,8 @@
+         ota_manager
+         state_store
+         mqtt_link
++        cmd_auth
++        evt_journal
+         net
+         cjson
+         freertos

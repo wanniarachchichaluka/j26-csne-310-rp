@@ -255,3 +255,15 @@ credentials.h
 !**/*.css
 !**/*.js
 !**/*.ts
+# Backups and working copies — not for version control
+bak-1217/
+bench_base_stage/
+
+# Root-level working binaries (already covered by *.bin)
+ours_101.bin
+esp32_ppp_cellular_bench_base.zip
+
+# C2 hardening package: keep only the firmware source already copied
+# into esp32_ppp_cellular/components/, do not duplicate here
+c2pkg/C2_hardening_20261217/files/backend/
+c2pkg/C2_hardening_20261217/files/firmware/

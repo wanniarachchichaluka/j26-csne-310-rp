@@ -1,0 +1,16 @@
+--- a/backend/app/static/dashboard.css
++++ b/backend/app/static/dashboard.css
+@@ -74,5 +74,13 @@
+ td.payload { max-width: 420px; overflow-wrap: anywhere; }
+ .pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; }
+ summary { cursor: pointer; }
++.proof { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin: 10px 0; }
++.proof .lvl { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .8rem; font-weight: 600; margin-left: 6px; }
++.proof .lvl.STRONG { background: var(--ok-bg); color: var(--ok); }
++.proof .lvl.SINGLE_SOURCE { background: var(--info-bg); color: var(--info); }
++.proof .lvl.WEAK { background: var(--warn-bg); color: var(--warn); }
++.proof .lvl.NONE { background: var(--bad-bg); color: var(--bad); }
++.proof dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: .88rem; }
++.proof dt { color: var(--dim); }
+ dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--text); max-width: 380px; }
+ dialog::backdrop { background: rgba(0,0,0,.5); }

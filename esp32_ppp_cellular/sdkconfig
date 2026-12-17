@@ -3508,6 +3508,15 @@ CONFIG_ACTUATOR_SSR_GPIO=13
 # end of Component 1: SSR actuator
 
 #
+# Command authentication (cmd_auth)
+#
+# CONFIG_CMD_AUTH_MODE_OFF is not set
+# CONFIG_CMD_AUTH_MODE_PERMISSIVE is not set
+CONFIG_CMD_AUTH_MODE_ENFORCE=y
+CONFIG_CMD_AUTH_BOOTSTRAP_KEY_HEX=""
+# end of Command authentication (cmd_auth)
+
+#
 # Solar command manager
 #
 # CONFIG_CMD_DEBUG_TOPIC is not set
@@ -3527,6 +3536,13 @@ CONFIG_EDGE_NODE_TRIP_VOLTAGE_V=253
 # default:
 CONFIG_EDGE_NODE_TRIP_OVER_COUNT=3
 # end of Component 1: edge node
+
+#
+# Event journal (evt_journal)
+#
+# default:
+# CONFIG_EVT_JOURNAL_SELFTEST is not set
+# end of Event journal (evt_journal)
 
 #
 # MQTT Link Configuration
